@@ -1,0 +1,2082 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AppIndex — Verified App Directory, Version Tracker &amp; Editorial News</title>
+  <meta name="description" content="Independent Indian app directory, side-by-side APK comparator, live version changelog, device safety handbook, and editorial tech reports." />
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Plus Jakarta Sans (Crisp UI), JetBrains Mono (Versions/Sizes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Structured Data: FAQPage JSON-LD for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does AppIndex host or operate any of the listed apps?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. AppIndex is strictly an independent informational app directory and editorial tech portal. We do not host game servers, manage user accounts, or operate any real-money gaming services."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I verify an APK file before installing it on Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Compare the downloaded file size (in MB) and version string against our Technical Specifications table, ensure Google Play Protect is active, and revoke browser install permissions after setup."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I update an existing app without losing local settings?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Download the newer version build with matching package metadata and install it directly over your current version rather than uninstalling first."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How often is the Version Changelog updated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our editorial desk manually checks public release builds and logs version transitions, file size deltas, and release notes in the Live Version Changelog."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#F6F6F3',
+            surface: '#FFFFFF',
+            subtle: '#EFEFE9',
+            hairline: '#E2E4E9',
+            ink: '#111315',
+            secondary: '#4B5262',
+            muted: '#788090',
+            emerald: {
+              editorial: '#0B5D46',
+              hover: '#084735',
+              tint: '#ECFDF5',
+            },
+            charcoal: {
+              DEFAULT: '#111315',
+              panel: '#14171A',
+              border: '#262930',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F6F6F3;
+      color: #111315;
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbars on horizontal filter bars */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Crisp squircle icon shape */
+    .squircle {
+      border-radius: 22%;
+    }
+
+    /* Editorial article typography */
+    .editorial-prose h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #111315;
+      margin-top: 1.65rem;
+      margin-bottom: 0.55rem;
+      line-height: 1.3;
+    }
+    .editorial-prose p {
+      color: #4B5262;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    .editorial-prose ul {
+      list-style-type: disc;
+      padding-left: 1.25rem;
+      margin-bottom: 1rem;
+      color: #4B5262;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .editorial-prose li {
+      margin-bottom: 0.35rem;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-tint selection:text-emerald-editorial">
+
+  <!-- =========================================================================
+       1. STICKY TOP NAVIGATION BAR
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Wordmark -->
+      <a href="#top" onclick="resetHome(event)" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+        <div class="w-8 h-8 rounded-lg bg-ink group-hover:bg-emerald-editorial transition-colors flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect>
+            <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect>
+            <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect>
+            <path d="M13.5 17.25h7.5M17.25 13.5v7.5"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span id="brandHeaderName" class="font-serif text-xl font-bold tracking-tight text-ink leading-none">AppIndex</span>
+          <span id="brandHeaderTag" class="text-[10px] font-semibold uppercase tracking-widest text-muted mt-0.5">Directory &amp; Desk</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-secondary">
+        <a href="#apps" class="px-3 py-2 rounded-lg hover:bg-subtle hover:text-ink transition-colors">Apps</a>
+        <a href="#compare" class="px-3 py-2 rounded-lg hover:bg-subtle hover:text-ink transition-colors">Compare</a>
+        <a href="#news" class="px-3 py-2 rounded-lg hover:bg-subtle hover:text-ink transition-colors">News</a>
+        <a href="#changelog" class="px-3 py-2 rounded-lg hover:bg-subtle hover:text-ink transition-colors">Changelog</a>
+        <a href="#guides" class="px-3 py-2 rounded-lg hover:bg-subtle hover:text-ink transition-colors">Guides</a>
+        <a href="#faq" class="px-3 py-2 rounded-lg hover:bg-subtle hover:text-ink transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Live Instant Search + Hamburger Button -->
+      <div class="flex items-center gap-2 flex-1 lg:flex-initial justify-end max-w-xs sm:max-w-sm">
+        <div class="relative w-full">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+            </svg>
+          </span>
+          <input
+            id="globalSearch"
+            type="text"
+            autocomplete="off"
+            placeholder="Search apps, versions, reports..."
+            class="w-full pl-9 pr-8 py-2 rounded-lg border border-hairline bg-paper text-xs sm:text-sm text-ink placeholder-muted focus:outline-none focus:bg-surface focus:border-ink transition"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            aria-label="Clear search"
+            class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-muted hover:text-ink"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          <!-- Instant Results Dropdown -->
+          <div
+            id="searchResultsDropdown"
+            class="hidden absolute right-0 left-0 sm:left-auto sm:w-96 mt-2 bg-surface border border-hairline rounded-xl shadow-xl overflow-hidden z-50 max-h-[70vh] overflow-y-auto"
+          ></div>
+        </div>
+
+        <button
+          onclick="openDrawer()"
+          aria-label="Open menu"
+          class="p-2.5 rounded-lg border border-hairline bg-surface hover:bg-subtle text-ink shrink-0 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       SLIDE-OUT MOBILE & FULL NAVIGATION DRAWER
+       ========================================================================= -->
+  <div id="drawerOverlay" onclick="closeDrawer()" class="fixed inset-0 z-50 bg-ink/40 hidden opacity-0 transition-opacity duration-200"></div>
+  <aside id="mobileDrawer" class="fixed top-0 right-0 z-50 h-full w-80 max-w-[88vw] bg-surface border-l border-hairline shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="h-16 px-5 border-b border-hairline flex items-center justify-between">
+      <span class="font-serif text-lg font-bold text-ink">Navigation</span>
+      <button onclick="closeDrawer()" aria-label="Close menu" class="p-2 rounded-lg hover:bg-subtle text-muted hover:text-ink">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="p-4 flex-1 overflow-y-auto space-y-1">
+      <p class="px-3 pt-1 pb-1.5 text-[11px] font-bold uppercase tracking-widest text-muted">Sections</p>
+      <a href="#apps" onclick="closeDrawer()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-subtle">Top Apps Directory</a>
+      <a href="#compare" onclick="closeDrawer()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-subtle">Side-by-Side Compare</a>
+      <a href="#news" onclick="closeDrawer()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-subtle">Editorial News &amp; Reports</a>
+      <a href="#changelog" onclick="closeDrawer()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-subtle">Live Version Changelog</a>
+      <a href="#guides" onclick="closeDrawer()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-subtle">User Handbook &amp; Safety</a>
+      <a href="#faq" onclick="closeDrawer()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-subtle">FAQ Hub</a>
+
+      <div class="my-3 border-t border-hairline"></div>
+      <p class="px-3 pt-1 pb-1.5 text-[11px] font-bold uppercase tracking-widest text-muted">Governance &amp; Legal</p>
+      <button onclick="openPolicyModal('about')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:bg-subtle hover:text-ink">About Us</button>
+      <button onclick="openPolicyModal('contact')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:bg-subtle hover:text-ink">Contact Us</button>
+      <button onclick="openPolicyModal('editorial')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:bg-subtle hover:text-ink">Editorial Policy</button>
+      <button onclick="openPolicyModal('privacy')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:bg-subtle hover:text-ink">Privacy Policy</button>
+      <button onclick="openPolicyModal('disclaimer')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:bg-subtle hover:text-ink">Disclaimer</button>
+      <button onclick="openPolicyModal('dmca')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:bg-subtle hover:text-ink">Report / DMCA</button>
+    </div>
+
+    <div class="p-4 border-t border-hairline bg-paper">
+      <p class="text-[11px] text-muted leading-relaxed">
+        Independent informational directory &amp; editorial portal. No real-money gaming services are hosted or operated here.
+      </p>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================= -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-16 space-y-12">
+
+    <!-- =======================================================================
+         2. COMPACT TOP BANNER SLOT (EDITABLE VIA BANNER_CONFIG)
+         ======================================================================= -->
+    <section id="bannerSlot" aria-label="Featured Announcement"></section>
+
+    <!-- =======================================================================
+         3. PRIMARY ABOVE-THE-FOLD SECTION: TOP APPS DIRECTORY
+         ======================================================================= -->
+    <section id="apps" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3.5 border-b border-hairline">
+        <div class="flex items-baseline gap-2.5 flex-wrap">
+          <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Top Apps Directory</h1>
+          <span id="liveAppCounter" class="font-mono text-xs font-medium px-2 py-0.5 rounded bg-surface border border-hairline text-secondary">12 apps</span>
+        </div>
+
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <label for="sortAppsSelect" class="text-xs font-semibold text-muted">Sort by:</label>
+          <select
+            id="sortAppsSelect"
+            onchange="renderAppsDirectory()"
+            class="text-xs sm:text-sm font-semibold text-ink bg-surface border border-hairline rounded-lg px-3 py-1.5 focus:outline-none focus:border-ink cursor-pointer"
+          >
+            <option value="latest">Latest Updated</option>
+            <option value="size">Smallest Size</option>
+            <option value="alpha">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Category Filter Pills -->
+      <div id="appCategoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-3.5">
+        <button data-cat="All Apps" onclick="selectAppCategory('All Apps')" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-ink text-white">All Apps</button>
+        <button data-cat="Popular" onclick="selectAppCategory('Popular')" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">Popular</button>
+        <button data-cat="New Releases" onclick="selectAppCategory('New Releases')" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">New Releases</button>
+        <button data-cat="Recently Updated" onclick="selectAppCategory('Recently Updated')" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">Recently Updated</button>
+        <button data-cat="Lite Builds" onclick="selectAppCategory('Lite Builds')" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">Lite Builds</button>
+      </div>
+
+      <!-- Apps Grid: High-density rows on mobile, 3-column architectural cards on desktop -->
+      <div id="appsContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-2.5 sm:gap-3.5"></div>
+    </section>
+
+    <!-- =======================================================================
+         4A. INTERACTIVE SIDE-BY-SIDE APP COMPARATOR
+         ======================================================================= -->
+    <section id="compare" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3.5 border-b border-hairline mb-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-editorial">Specification Utility</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">Side-by-Side App Comparator</h2>
+        </div>
+
+        <!-- Highlight Differences Toggle -->
+        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none self-start sm:self-auto bg-surface border border-hairline px-3 py-1.5 rounded-lg">
+          <input id="highlightDiffToggle" type="checkbox" onchange="renderComparator()" class="w-4 h-4 accent-emerald-editorial rounded cursor-pointer" />
+          <span class="text-xs font-semibold text-ink">Highlight Differences</span>
+        </label>
+      </div>
+
+      <div class="bg-surface border border-hairline rounded-xl overflow-hidden">
+        <!-- 3 App Selector Dropdowns -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-subtle/60 border-b border-hairline">
+          <div>
+            <label for="compareSelect0" class="block text-[10px] font-bold uppercase tracking-wider text-muted mb-1">App 1</label>
+            <select id="compareSelect0" onchange="renderComparator()" class="w-full text-xs sm:text-sm font-semibold text-ink bg-surface border border-hairline rounded-lg px-3 py-2 focus:outline-none focus:border-ink"></select>
+          </div>
+          <div>
+            <label for="compareSelect1" class="block text-[10px] font-bold uppercase tracking-wider text-muted mb-1">App 2</label>
+            <select id="compareSelect1" onchange="renderComparator()" class="w-full text-xs sm:text-sm font-semibold text-ink bg-surface border border-hairline rounded-lg px-3 py-2 focus:outline-none focus:border-ink"></select>
+          </div>
+          <div>
+            <label for="compareSelect2" class="block text-[10px] font-bold uppercase tracking-wider text-muted mb-1">App 3 (Optional)</label>
+            <select id="compareSelect2" onchange="renderComparator()" class="w-full text-xs sm:text-sm font-semibold text-ink bg-surface border border-hairline rounded-lg px-3 py-2 focus:outline-none focus:border-ink"></select>
+          </div>
+        </div>
+
+        <!-- Comparison Ledger Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[560px]">
+            <tbody id="comparatorTableBody" class="divide-y divide-hairline text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4B. EDITORIAL NEWS, REPORTS & VERSION ADVISORIES (65/35 ASYMMETRIC)
+         ======================================================================= -->
+    <section id="news" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3.5 border-b border-hairline mb-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-editorial">Editorial Desk</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">News, Reports &amp; Version Advisories</h2>
+        </div>
+
+        <div id="newsCategoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button data-ncat="All Reports" onclick="selectNewsCategory('All Reports')" class="news-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition bg-ink text-white">All Reports</button>
+          <button data-ncat="App Updates" onclick="selectNewsCategory('App Updates')" class="news-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">App Updates</button>
+          <button data-ncat="Guides" onclick="selectNewsCategory('Guides')" class="news-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">Guides</button>
+          <button data-ncat="Device Safety" onclick="selectNewsCategory('Device Safety')" class="news-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">Device Safety</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- 65% Left: Featured Lead Report -->
+        <div id="featuredNewsSlot" class="lg:col-span-8 flex"></div>
+
+        <!-- 35% Right: Vertical News Wire -->
+        <div class="lg:col-span-4 bg-surface border border-hairline rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-hairline">
+              <h3 class="text-xs font-extrabold uppercase tracking-widest text-ink">Latest Wire</h3>
+              <span class="font-mono text-[11px] text-muted">Updated Daily</span>
+            </div>
+            <div id="newsWireSlot" class="divide-y divide-hairline mt-1"></div>
+          </div>
+          <p class="mt-4 pt-3 border-t border-hairline text-[11px] text-muted">
+            Select any report to open the full editorial reader.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4C. LIVE VERSION CHANGELOG & BUILD TRACKER
+         ======================================================================= -->
+    <section id="changelog" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3.5 border-b border-hairline mb-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-editorial">Build Ledger</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">Live Version Changelog</h2>
+        </div>
+
+        <div id="changelogFilterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button data-cl="All Updates" onclick="selectChangelogFilter('All Updates')" class="cl-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition bg-ink text-white">All Updates</button>
+          <button data-cl="Major Builds" onclick="selectChangelogFilter('Major Builds')" class="cl-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">Major Builds</button>
+          <button data-cl="Bug Fixes" onclick="selectChangelogFilter('Bug Fixes')" class="cl-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">Bug Fixes</button>
+        </div>
+      </div>
+
+      <div class="bg-surface border border-hairline rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-subtle/70 border-b border-hairline text-[11px] font-bold uppercase tracking-wider text-secondary">
+                <th class="py-3 px-4">App</th>
+                <th class="py-3 px-4">Version Transition</th>
+                <th class="py-3 px-4 hidden sm:table-cell">Size</th>
+                <th class="py-3 px-4 hidden md:table-cell">Release Date</th>
+                <th class="py-3 px-4">Change Notes</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="changelogTableBody" class="divide-y divide-hairline text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4D. PRACTICAL USER HANDBOOK & SAFETY CHECKLIST
+         ======================================================================= -->
+    <section id="guides" class="scroll-mt-20">
+      <div class="pb-3.5 border-b border-hairline mb-5">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-editorial">User Handbook</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">Installation &amp; Device Safety Checklist</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Card 1 -->
+        <article class="bg-surface border border-hairline rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-emerald-editorial mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                <path stroke-linecap="round" d="M12 18h.01"></path>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-ink">1. Before You Install</h3>
+            <p class="text-xs text-muted mt-1">Quick compatibility check before downloading any package.</p>
+            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-secondary">
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-emerald-editorial font-bold">01</span>
+                <span>Verify your phone meets the listed minimum Android version (typically Android 7.0 or 8.0+).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-emerald-editorial font-bold">02</span>
+                <span>Keep at least 200 MB of free internal storage for smooth unpacking and cache files.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-emerald-editorial font-bold">03</span>
+                <span>Use a stable 4G/5G or Wi-Fi connection to prevent corrupted APK downloads.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="bg-surface border border-hairline rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-emerald-editorial mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"></path>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-ink">2. Clean APK Setup Steps</h3>
+            <p class="text-xs text-muted mt-1">Standard Android sideloading hygiene in three steps.</p>
+            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-secondary">
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-emerald-editorial font-bold">01</span>
+                <span>Confirm the downloaded file size (MB) and version string match our directory listing.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-emerald-editorial font-bold">02</span>
+                <span>Allow <em>Install unknown apps</em> only for your primary browser when prompted.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-emerald-editorial font-bold">03</span>
+                <span>Turn off the browser's install permission again immediately after setup finishes.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="bg-surface border border-hairline rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-emerald-editorial mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-ink">3. Device &amp; Account Safety</h3>
+            <p class="text-xs text-muted mt-1">Non-negotiable digital safety rules for every user.</p>
+            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-secondary">
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-emerald-editorial font-bold">01</span>
+                <span>Never share SMS OTPs, UPI PINs, or banking passwords with anyone claiming to be support.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-emerald-editorial font-bold">02</span>
+                <span>Deny unnecessary permissions such as Contacts, SMS reading, or Accessibility Services.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-emerald-editorial font-bold">03</span>
+                <span>Verify official URLs and check your Indian state's local laws before using third-party platforms.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4E. CATEGORIZED FAQ HUB
+         ======================================================================= -->
+    <section id="faq" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3.5 border-b border-hairline mb-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-editorial">Support Reference</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">Frequently Asked Questions</h2>
+        </div>
+
+        <div id="faqFilterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button data-faq="All" onclick="selectFaqCategory('All')" class="faq-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition bg-ink text-white">All</button>
+          <button data-faq="Downloads & APK" onclick="selectFaqCategory('Downloads & APK')" class="faq-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">Downloads &amp; APK</button>
+          <button data-faq="Updates" onclick="selectFaqCategory('Updates')" class="faq-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">Updates</button>
+          <button data-faq="Safety & Legal" onclick="selectFaqCategory('Safety & Legal')" class="faq-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">Safety &amp; Legal</button>
+        </div>
+      </div>
+
+      <div id="faqAccordionList" class="space-y-2.5 max-w-4xl"></div>
+    </section>
+
+    <!-- =======================================================================
+         4F. EDITORIAL STANDARDS & VERIFICATION BAR
+         ======================================================================= -->
+    <section aria-label="Editorial Standards" class="bg-subtle border border-hairline rounded-xl p-5 sm:p-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-surface border border-hairline flex items-center justify-center text-emerald-editorial shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold text-ink">Manual Version Verification</h3>
+            <p class="text-[11px] text-secondary mt-0.5 leading-relaxed">Version strings, MB sizes, and Android specs are logged manually.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-surface border border-hairline flex items-center justify-center text-emerald-editorial shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold text-ink">Lightweight WebP Assets</h3>
+            <p class="text-[11px] text-secondary mt-0.5 leading-relaxed">Engineered for instant mobile loading on 4G and low-bandwidth networks.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-surface border border-hairline flex items-center justify-center text-emerald-editorial shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold text-ink">Independent Directory</h3>
+            <p class="text-[11px] text-secondary mt-0.5 leading-relaxed">Strictly informational coverage with zero paid rankings or fake star ratings.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-surface border border-hairline flex items-center justify-center text-emerald-editorial shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold text-ink">No Game Server Hosting</h3>
+            <p class="text-[11px] text-secondary mt-0.5 leading-relaxed">We do not host third-party servers, handle deposits, or operate gaming apps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       5. WORLD-CLASS DARK CHARCOAL 4-COLUMN EDITORIAL FOOTER
+       ========================================================================= -->
+  <footer class="bg-charcoal text-[#E5E7EB] border-t border-charcoal-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+        <!-- Col 1: Brand & Desk -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-emerald-editorial flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect>
+                <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect>
+                <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect>
+                <path d="M13.5 17.25h7.5M17.25 13.5v7.5"></path>
+              </svg>
+            </div>
+            <span id="brandFooterName" class="font-serif text-xl font-bold text-white tracking-tight">AppIndex</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
+            An independent Indian app information directory, APK version tracker, and editorial tech desk. We publish factual specifications, release logs, and practical device safety guides.
+          </p>
+          <div class="pt-1">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B7280]">Editorial Desk Email</p>
+            <button onclick="copyEmailFromFooter()" id="footerEmailDisplay" class="font-mono text-xs text-[#E5E7EB] hover:text-emerald-400 transition mt-1">
+              support@yourdomain.com
+            </button>
+          </div>
+        </div>
+
+        <!-- Col 2: Directory & Tools -->
+        <div class="lg:col-span-2">
+          <h3 class="text-[11px] font-bold uppercase tracking-widest text-white mb-4">Directory &amp; Tools</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-[#9CA3AF]">
+            <li><a href="#apps" onclick="selectAppCategory('All Apps')" class="hover:text-white transition-colors">Top Apps</a></li>
+            <li><a href="#apps" onclick="selectAppCategory('Popular')" class="hover:text-white transition-colors">Popular Picks</a></li>
+            <li><a href="#apps" onclick="selectAppCategory('Lite Builds')" class="hover:text-white transition-colors">Lite Builds</a></li>
+            <li><a href="#compare" class="hover:text-white transition-colors">Side-by-Side Compare</a></li>
+            <li><a href="#changelog" class="hover:text-white transition-colors">Live Changelog</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: News & Guides -->
+        <div class="lg:col-span-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-widest text-white mb-4">News &amp; Guides</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-[#9CA3AF]">
+            <li><a href="#news" onclick="selectNewsCategory('All Reports')" class="hover:text-white transition-colors">Latest Reports</a></li>
+            <li><a href="#news" onclick="selectNewsCategory('App Updates')" class="hover:text-white transition-colors">App Update Notes</a></li>
+            <li><a href="#guides" class="hover:text-white transition-colors">Install Handbook</a></li>
+            <li><a href="#news" onclick="selectNewsCategory('Device Safety')" class="hover:text-white transition-colors">Device Safety</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">FAQ Hub</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Governance & Legal -->
+        <div class="lg:col-span-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-widest text-white mb-4">Governance &amp; Legal</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-[#9CA3AF]">
+            <li><button onclick="openPolicyModal('about')" class="hover:text-white transition-colors">About Us</button></li>
+            <li><button onclick="openPolicyModal('contact')" class="hover:text-white transition-colors">Contact Us</button></li>
+            <li><button onclick="openPolicyModal('editorial')" class="hover:text-white transition-colors">Editorial Policy</button></li>
+            <li><button onclick="openPolicyModal('privacy')" class="hover:text-white transition-colors">Privacy Policy</button></li>
+            <li><button onclick="openPolicyModal('disclaimer')" class="hover:text-white transition-colors">Disclaimer</button></li>
+            <li><button onclick="openPolicyModal('dmca')" class="hover:text-white transition-colors">Report / DMCA</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Legal Strip + Back to Top -->
+      <div class="mt-12 pt-6 border-t border-charcoal-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#9CA3AF]">
+        <div class="space-y-1">
+          <p>&copy; <span id="footerYear">2026</span> <span id="brandFooterCopy">AppIndex</span>. All trademarks belong to their respective owners.</p>
+          <p class="text-[11px] text-[#6B7280]">Independent Informational Portal — No Real-Money Gaming Hosted.</p>
+        </div>
+
+        <button
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-charcoal-panel border border-charcoal-border hover:border-[#4B5262] text-xs font-semibold text-white transition shrink-0"
+        >
+          <span>Back to Top</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MODAL 1: APP DETAIL MODAL
+       ========================================================================= -->
+  <div id="appDetailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-ink/55" onclick="backdropClose(event, 'appDetailModal')">
+    <div class="bg-surface w-full sm:max-w-2xl max-h-[92vh] rounded-t-2xl sm:rounded-xl border border-hairline shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-hairline flex items-center justify-between bg-paper">
+        <span id="appModalCrumb" class="font-mono text-xs text-muted truncate">Apps / Details</span>
+        <button onclick="closeModal('appDetailModal')" aria-label="Close app details" class="p-1.5 rounded-lg hover:bg-subtle text-muted hover:text-ink">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="appModalContent" class="p-5 sm:p-6 overflow-y-auto space-y-6"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: EDITORIAL ARTICLE READER MODAL
+       ========================================================================= -->
+  <div id="articleReaderModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-ink/55" onclick="backdropClose(event, 'articleReaderModal')">
+    <div class="bg-surface w-full sm:max-w-3xl max-h-[92vh] rounded-t-2xl sm:rounded-xl border border-hairline shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-hairline flex items-center justify-between bg-paper">
+        <span id="articleModalCrumb" class="font-mono text-xs text-muted truncate">Editorial / Report</span>
+        <div class="flex items-center gap-2">
+          <button id="copyArticleBtn" class="px-2.5 py-1.5 rounded-lg border border-hairline bg-surface hover:bg-subtle text-xs font-semibold text-ink transition">Copy Link</button>
+          <button onclick="closeModal('articleReaderModal')" aria-label="Close article" class="p-1.5 rounded-lg hover:bg-subtle text-muted hover:text-ink">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="articleModalContent" class="p-5 sm:p-8 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: POLICY & GOVERNANCE MODAL
+       ========================================================================= -->
+  <div id="policyModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-ink/55" onclick="backdropClose(event, 'policyModal')">
+    <div class="bg-surface w-full sm:max-w-xl max-h-[88vh] rounded-t-2xl sm:rounded-xl border border-hairline shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-hairline flex items-center justify-between bg-paper">
+        <h3 id="policyModalTitle" class="font-serif text-lg font-bold text-ink">Policy</h3>
+        <button onclick="closeModal('policyModal')" aria-label="Close policy" class="p-1.5 rounded-lg hover:bg-subtle text-muted hover:text-ink">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="policyModalContent" class="p-5 sm:p-6 overflow-y-auto text-sm text-secondary space-y-4 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (No alert() used anywhere) -->
+  <div id="toastBar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-ink text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-xl border border-charcoal-border">
+    Notification
+  </div>
+
+  <!-- =========================================================================
+       JAVASCRIPT: BEGINNER-FRIENDLY CONFIGURATION & APPLICATION ENGINE
+       ========================================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * EASY CONFIGURATION BLOCK — EDIT EVERYTHING HERE (NO HTML/CSS NEEDED)
+     * =========================================================================
+     * 1. SITE_CONFIG    : Brand name, tagline, and editorial email.
+     * 2. BANNER_CONFIG  : Drop your .webp banner path into `imageUrl` or leave
+     *                     empty ("") for the sleek dark announcement strip.
+     * 3. APPS_DATA      : Add/edit apps, versions, sizes, .webp icons & links.
+     * 4. NEWS_DATA      : Add/edit editorial reports & guides.
+     * 5. CHANGELOG_DATA : Track version jumps & release notes.
+     * 6. FAQ_DATA       : Categorized FAQs.
+     * 7. INFO_PAGES     : Legal & governance documents.
+     * =========================================================================
+     */
+
+    const SITE_CONFIG = {
+      siteName: "AppIndex",
+      tagline: "Directory & Desk",
+      contactEmail: "support@yourdomain.com"
+    };
+
+    const BANNER_CONFIG = {
+      enabled: true,
+      // Paste your .webp banner image URL here (e.g., "images/top-banner.webp").
+      // Leave empty ("") to show the sleek dark editorial announcement strip.
+      imageUrl: "",
+      linkUrl: "#changelog",
+      altText: "December 2026 Verified Android App Builds",
+      badge: "DEC 2026 LEDGER",
+      text: "12 Android app builds verified — inspect latest versions, APK sizes, and side-by-side specs.",
+      ctaText: "View Changelog"
+    };
+
+    const APPS_DATA = [
+      {
+        id: "spin-101",
+        name: "Spin 101",
+        developer: "Spin Interactive India",
+        iconUrl: "", // e.g., "images/spin-101.webp"
+        accent: "#0B5D46",
+        shape: "diamond",
+        version: "v3.4.2",
+        sizeMB: 46.2,
+        minAndroid: "Android 8.0+",
+        updated: "Dec 2026",
+        lastChecked: "30 Dec 2026",
+        order: 12,
+        category: "Card & Strategy",
+        tags: ["Popular", "Recently Updated"],
+        updateFreq: "Monthly",
+        buildType: "Standard APK",
+        downloadUrl: "#download-spin-101",
+        summary: "Lightweight card and casual Android client tuned for fast lobby startup and low memory footprint.",
+        whatsNew: [
+          "Resolved an orientation freeze observed on Android 14 and Android 15 devices.",
+          "Compressed lobby UI assets to trim 2.4 MB from the base package.",
+          "Improved reconnect stability when switching between 4G and Wi-Fi."
+        ],
+        faqs: [
+          { q: "What is the verified APK size of Spin 101 v3.4.2?", a: "The v3.4.2 build measures 46.2 MB." },
+          { q: "Does Spin 101 run smoothly on Android 15?", a: "Yes, v3.4.2 includes specific Android 15 stability patches." }
+        ]
+      },
+      {
+        id: "jaiho-rummy",
+        name: "Jaiho Rummy",
+        developer: "Jaiho Digital Labs",
+        iconUrl: "",
+        accent: "#1E3A5F",
+        shape: "hex",
+        version: "v2.9.0",
+        sizeMB: 51.0,
+        minAndroid: "Android 7.1+",
+        updated: "Dec 2026",
+        lastChecked: "30 Dec 2026",
+        order: 11,
+        category: "Card & Strategy",
+        tags: ["Popular", "Recently Updated"],
+        updateFreq: "Monthly",
+        buildType: "Standard APK",
+        downloadUrl: "#download-jaiho-rummy",
+        summary: "Structured card client featuring Hindi and English interface toggles and clean table typography.",
+        whatsNew: [
+          "Added one-tap Hindi & English interface switcher in top settings.",
+          "Refined card-sorting touch response on 90Hz and 120Hz displays."
+        ],
+        faqs: [
+          { q: "Does Jaiho Rummy support Hindi labels?", a: "Yes, language switching is available inside the Settings menu." }
+        ]
+      },
+      {
+        id: "yono-arcade",
+        name: "Yono Arcade",
+        developer: "Yono SoftTech",
+        iconUrl: "",
+        accent: "#7C2D12",
+        shape: "grid",
+        version: "v4.1.0",
+        sizeMB: 56.8,
+        minAndroid: "Android 8.0+",
+        updated: "Dec 2026",
+        lastChecked: "29 Dec 2026",
+        order: 10,
+        category: "Casual Hub",
+        tags: ["Popular", "Recently Updated"],
+        updateFreq: "Bi-Weekly",
+        buildType: "Modular APK",
+        downloadUrl: "#download-yono-arcade",
+        summary: "Multi-mode casual hub that loads individual game modules on demand to conserve internal storage.",
+        whatsNew: [
+          "Migrated home-screen banners to WebP format, cutting initial load time by ~28%.",
+          "Reduced background cache retention during idle states."
+        ],
+        faqs: [
+          { q: "Why is Yono Arcade 56.8 MB?", a: "It bundles multiple casual game launchers inside one modular package." }
+        ]
+      },
+      {
+        id: "spin-winner",
+        name: "Spin Winner",
+        developer: "WinnerGrid Studios",
+        iconUrl: "",
+        accent: "#1F2937",
+        shape: "circle",
+        version: "v2.5.4",
+        sizeMB: 44.8,
+        minAndroid: "Android 8.0+",
+        updated: "Dec 2026",
+        lastChecked: "29 Dec 2026",
+        order: 9,
+        category: "Casual",
+        tags: ["Popular", "Recently Updated"],
+        updateFreq: "Monthly",
+        buildType: "Standard APK",
+        downloadUrl: "#download-spin-winner",
+        summary: "Minimalist casual Android client focused on quick cold starts and low battery consumption.",
+        whatsNew: [
+          "Fixed delayed notification delivery on Android 15 devices.",
+          "Added battery-saver frame pacing for extended sessions."
+        ],
+        faqs: [
+          { q: "Can I install v2.5.4 over my older build?", a: "Yes, installing directly over v2.4.9 preserves local preferences." }
+        ]
+      },
+      {
+        id: "rummy-gold-pro",
+        name: "Rummy Gold Pro",
+        developer: "GoldDeck Networks",
+        iconUrl: "",
+        accent: "#92400E",
+        shape: "card",
+        version: "v3.1.2",
+        sizeMB: 48.5,
+        minAndroid: "Android 7.0+",
+        updated: "Dec 2026",
+        lastChecked: "28 Dec 2026",
+        order: 8,
+        category: "Card & Strategy",
+        tags: ["Popular"],
+        updateFreq: "Monthly",
+        buildType: "Standard APK",
+        downloadUrl: "#download-rummy-gold-pro",
+        summary: "Broad-compatibility card client supporting older Android 7.0 devices with crisp high-contrast cards.",
+        whatsNew: [
+          "Renewed TLS/SSL transport certificates for 2027.",
+          "Improved low-bandwidth table synchronization."
+        ],
+        faqs: [
+          { q: "Does Rummy Gold Pro work on Android 7.0?", a: "Yes, v3.1.2 officially supports Android 7.0 and above." }
+        ]
+      },
+      {
+        id: "slots-master",
+        name: "Slots Master",
+        developer: "MasterPlay Labs",
+        iconUrl: "",
+        accent: "#4C1D95",
+        shape: "bars",
+        version: "v1.9.6",
+        sizeMB: 52.4,
+        minAndroid: "Android 8.0+",
+        updated: "Dec 2026",
+        lastChecked: "28 Dec 2026",
+        order: 7,
+        category: "Casual Hub",
+        tags: ["New Releases"],
+        updateFreq: "Monthly",
+        buildType: "Standard APK",
+        downloadUrl: "#download-slots-master",
+        summary: "Compact arcade-style casual client with updated winter UI assets and smooth 60fps animations.",
+        whatsNew: [
+          "Introduced cleaner settings drawer with one-tap cache clear.",
+          "Optimized audio asset compression."
+        ],
+        faqs: [
+          { q: "How much free storage is recommended?", a: "Keep at least 200 MB free before installing." }
+        ]
+      },
+      {
+        id: "ever-777",
+        name: "Ever 777",
+        developer: "EverPlay SoftTech",
+        iconUrl: "",
+        accent: "#9A3412",
+        shape: "diamond",
+        version: "v1.9.3",
+        sizeMB: 49.4,
+        minAndroid: "Android 8.0+",
+        updated: "Dec 2026",
+        lastChecked: "27 Dec 2026",
+        order: 6,
+        category: "Casual",
+        tags: ["New Releases", "Recently Updated"],
+        updateFreq: "Monthly",
+        buildType: "Standard APK",
+        downloadUrl: "#download-ever-777",
+        summary: "All-in-one casual mini-game client with fast navigation and compressed WebP lobby graphics.",
+        whatsNew: [
+          "Refreshed home navigation bar for single-hand thumb reach.",
+          "Fixed minor font scaling clipping on compact screens."
+        ],
+        faqs: [
+          { q: "What is the minimum RAM requirement?", a: "2 GB RAM or higher is recommended." }
+        ]
+      },
+      {
+        id: "hi-rummy",
+        name: "Hi Rummy",
+        developer: "HiCard Technologies",
+        iconUrl: "",
+        accent: "#065F46",
+        shape: "shield",
+        version: "v2.1.5",
+        sizeMB: 43.9,
+        minAndroid: "Android 7.1+",
+        updated: "Dec 2026",
+        lastChecked: "26 Dec 2026",
+        order: 5,
+        category: "Card & Strategy",
+        tags: ["New Releases", "Lite Builds"],
+        updateFreq: "Bi-Monthly",
+        buildType: "Lite APK",
+        downloadUrl: "#download-hi-rummy",
+        summary: "Compact 43.9 MB card build engineered for budget smartphones and minimal background data usage.",
+        whatsNew: [
+          "Trimmed unused localization files to reduce installer footprint.",
+          "Faster table-join transition animations."
+        ],
+        faqs: [
+          { q: "Is Hi Rummy suitable for low-storage phones?", a: "Yes, its 43.9 MB Lite APK is designed for compact storage." }
+        ]
+      },
+      {
+        id: "joy-rummy",
+        name: "Joy Rummy",
+        developer: "JoyDeck Studios",
+        iconUrl: "",
+        accent: "#0F766E",
+        shape: "circle",
+        version: "v1.8.4",
+        sizeMB: 41.6,
+        minAndroid: "Android 7.1+",
+        updated: "Dec 2026",
+        lastChecked: "25 Dec 2026",
+        order: 4,
+        category: "Card & Strategy",
+        tags: ["Lite Builds"],
+        updateFreq: "Bi-Monthly",
+        buildType: "Lite APK",
+        downloadUrl: "#download-joy-rummy",
+        summary: "Our smallest verified listing at 41.6 MB, prioritizing oversized legible card fonts and zero clutter.",
+        whatsNew: [
+          "Improved touch target spacing on 6-inch screens.",
+          "Reduced cold-start RAM usage by 14%."
+        ],
+        faqs: [
+          { q: "Why is Joy Rummy smaller than other builds?", a: "It omits heavy animated banners in favor of a lightweight UI." }
+        ]
+      },
+      {
+        id: "max-rummy",
+        name: "Max Rummy",
+        developer: "MaxDeck Interactive",
+        iconUrl: "",
+        accent: "#3730A3",
+        shape: "card",
+        version: "v2.4.1",
+        sizeMB: 52.3,
+        minAndroid: "Android 8.0+",
+        updated: "Dec 2026",
+        lastChecked: "24 Dec 2026",
+        order: 3,
+        category: "Card & Strategy",
+        tags: ["New Releases"],
+        updateFreq: "Monthly",
+        buildType: "Standard APK",
+        downloadUrl: "#download-max-rummy",
+        summary: "High-contrast card client designed for 6.5-inch+ AMOLED displays with crisp gesture controls.",
+        whatsNew: [
+          "Added built-in cache cleaner under Settings > Storage.",
+          "Updated card typography for high-DPI screens."
+        ],
+        faqs: [
+          { q: "What is the verified size of Max Rummy v2.4.1?", a: "The package size is 52.3 MB." }
+        ]
+      },
+      {
+        id: "ok-rummy",
+        name: "OK Rummy",
+        developer: "OK Card Networks",
+        iconUrl: "",
+        accent: "#115E59",
+        shape: "hex",
+        version: "v3.0.8",
+        sizeMB: 45.6,
+        minAndroid: "Android 7.0+",
+        updated: "Dec 2026",
+        lastChecked: "22 Dec 2026",
+        order: 2,
+        category: "Card & Strategy",
+        tags: ["Popular", "Lite Builds"],
+        updateFreq: "Monthly",
+        buildType: "Standard APK",
+        downloadUrl: "#download-ok-rummy",
+        summary: "Reliable, low-footprint card client with broad compatibility down to Android 7.0 handsets.",
+        whatsNew: [
+          "Patched minor audio stutter after incoming phone calls.",
+          "Updated in-app help documentation."
+        ],
+        faqs: [
+          { q: "Does OK Rummy support Android 7.0?", a: "Yes, Android 7.0 and higher are supported." }
+        ]
+      },
+      {
+        id: "spin-crush",
+        name: "Spin Crush",
+        developer: "CrushPlay Technologies",
+        iconUrl: "",
+        accent: "#0E7490",
+        shape: "bars",
+        version: "v2.0.5",
+        sizeMB: 42.9,
+        minAndroid: "Android 8.0+",
+        updated: "Dec 2026",
+        lastChecked: "20 Dec 2026",
+        order: 1,
+        category: "Casual",
+        tags: ["Lite Builds", "New Releases"],
+        updateFreq: "Bi-Monthly",
+        buildType: "Lite APK",
+        downloadUrl: "#download-spin-crush",
+        summary: "Streamlined casual client with responsive tablet scaling and minimal storage overhead.",
+        whatsNew: [
+          "Fixed wide-screen layout overlap on Android tablets.",
+          "Optimized initial splash screen load."
+        ],
+        faqs: [
+          { q: "Does Spin Crush work on Android tablets?", a: "Yes, v2.0.5 includes responsive tablet layout adjustments." }
+        ]
+      }
+    ];
+
+    const NEWS_DATA = [
+      {
+        id: "dec-2026-build-audit",
+        featured: true,
+        category: "App Updates",
+        title: "December 2026 Build Audit: Smaller WebP Packages & Android 15 Stability Fixes",
+        summary: "Our desk tracked 12 Android app builds this month—documenting a clear shift toward compressed WebP lobby assets, sub-50 MB Lite builds, and patches for Android 14/15 orientation freezes.",
+        author: "AppIndex Research Desk",
+        date: "30 Dec 2026",
+        readTime: "4 min read",
+        takeaways: [
+          "Base APK sizes across 12 tracked builds remained compact between 41.6 MB and 56.8 MB.",
+          "Yono Arcade v4.1.0 and Ever 777 v1.9.3 adopted WebP graphics, cutting 4G lobby load times by ~28%.",
+          "Spin 101 v3.4.2 and Spin Winner v2.5.4 specifically address Android 15 orientation and push-alert bugs."
+        ],
+        bodyHtml: `
+          <p>Throughout December 2026, our editorial desk logged version transitions across twelve widely searched Indian card and casual Android clients. Rather than inflating packages with heavy promotional graphics, publishers focused on storage efficiency and Android 15 compatibility.</p>
+          <h3>1. WebP Assets Cut Mobile Data Overhead</h3>
+          <p>Multiple publishers replaced legacy PNG lobby artwork with compressed WebP images. On standard 4G connections, home-screen rendering became noticeably faster while keeping base installers well under 57 MB.</p>
+          <h3>2. Android 14 &amp; 15 Compatibility Patches</h3>
+          <p>Users on newer Android handsets previously reported occasional screen freezes when rotating displays or delayed push notifications. Releases like Spin 101 (v3.4.2) and Spin Winner (v2.5.4) directly patch these OS-level edge cases.</p>
+          <h3>3. Pre-Update Verification Routine</h3>
+          <ul>
+            <li>Check the version string and MB size in our directory before opening a downloaded APK.</li>
+            <li>Install updates directly over your existing build to keep local preferences intact.</li>
+            <li>Avoid modified packages circulated in unverified messaging groups.</li>
+          </ul>
+        `
+      },
+      {
+        id: "apk-size-verification-guide",
+        category: "Guides",
+        title: "How to Verify APK File Sizes & Permissions Before Installing on Android",
+        summary: "A practical 3-step routine to confirm an Android package matches official release metadata.",
+        author: "Rohan Verma, Tech Desk",
+        date: "29 Dec 2026",
+        readTime: "3 min read",
+        takeaways: [
+          "Authentic card & casual APKs typically measure 40–58 MB; tiny 2–5 MB files are often adware wrappers.",
+          "Standard gaming clients never require Contacts, SMS, or Accessibility permissions.",
+          "Keep Google Play Protect enabled to scan sideloaded APKs automatically."
+        ],
+        bodyHtml: `
+          <p>Checking basic file metadata before tapping Install takes less than 20 seconds and prevents most common Android security issues.</p>
+          <h3>Check the File Size First</h3>
+          <p>Compare the downloaded file in your Downloads folder against the MB figure listed in our Technical Specifications table. A 46 MB app should never download as a 3 MB file.</p>
+          <h3>Audit Requested Permissions</h3>
+          <p>Network access and local cache storage are normal. Immediately deny requests for SMS reading, Contacts, or Accessibility Services.</p>
+        `
+      },
+      {
+        id: "upi-account-safety-advisory",
+        category: "Device Safety",
+        title: "Device & Account Safety Advisory: Spotting Fake Support Numbers",
+        summary: "Essential digital hygiene rules to protect your OTPs, UPI PIN, and mobile number from impersonators.",
+        author: "AppIndex Safety Desk",
+        date: "28 Dec 2026",
+        readTime: "3 min read",
+        takeaways: [
+          "Never enter your UPI PIN to 'receive' money—UPI PINs are strictly for sending funds.",
+          "Ignore customer-support phone numbers posted in public comment sections or random groups.",
+          "Informational directories like AppIndex cannot access or modify third-party accounts."
+        ],
+        bodyHtml: `
+          <p>Impersonation scams frequently rely on fake helpline numbers posted on social media. Following three simple habits keeps your device and financial accounts protected.</p>
+          <h3>Core Protection Habits</h3>
+          <ul>
+            <li><strong>Never share SMS OTPs:</strong> No legitimate developer or directory will ever ask for your verification code.</li>
+            <li><strong>Use In-App Help Only:</strong> Raise support tickets strictly inside the official application.</li>
+            <li><strong>Check Local Regulations:</strong> Always verify your Indian state's laws before using third-party gaming apps (18+).</li>
+          </ul>
+        `
+      },
+      {
+        id: "spin-101-v342-notes",
+        category: "App Updates",
+        title: "Spin 101 v3.4.2 Release Breakdown: 2.4 MB Smaller Build & Android 15 Fix",
+        summary: "Detailed look at what changed between v3.3.8 and v3.4.2, plus who should update immediately.",
+        author: "AppIndex Build Tracker",
+        date: "27 Dec 2026",
+        readTime: "2 min read",
+        takeaways: [
+          "Version jumped from v3.3.8 to v3.4.2 with a 46.2 MB installer.",
+          "Resolves orientation freeze on Android 14/15 and improves 4G-to-Wi-Fi handoff."
+        ],
+        bodyHtml: `
+          <p>Spin Interactive India released Spin 101 v3.4.2 in late December 2026. The build trims 2.4 MB from the previous package and resolves an orientation freeze reported on Android 14 and 15 devices.</p>
+          <h3>Upgrade Recommendation</h3>
+          <p>Users on Android 14 or 15 should update directly over v3.3.8 without uninstalling.</p>
+        `
+      },
+      {
+        id: "fix-android-cache-crashes",
+        category: "Guides",
+        title: "Fixing Black Screen & Loading Freezes After an Android App Update",
+        summary: "How clearing App Cache (without wiping data) resolves most post-update launch freezes.",
+        author: "Rohan Verma, Tech Desk",
+        date: "25 Dec 2026",
+        readTime: "2 min read",
+        takeaways: [
+          "Clearing App Cache (not Clear Storage) fixes most post-update loading stalls.",
+          "Keep at least 200 MB of free internal storage before launching updated apps."
+        ],
+        bodyHtml: `
+          <p>Stale cached assets occasionally conflict with newly updated layouts, causing an infinite loading bar or blank screen.</p>
+          <h3>Quick 4-Step Fix</h3>
+          <ul>
+            <li>Long-press the app icon and select <strong>App Info</strong>.</li>
+            <li>Tap <strong>Storage &amp; cache</strong>.</li>
+            <li>Select <strong>Clear cache</strong>.</li>
+            <li>Relaunch the app on a stable connection.</li>
+          </ul>
+        `
+      },
+      {
+        id: "revoke-unknown-apps-permission",
+        category: "Device Safety",
+        title: "Why You Should Revoke 'Install Unknown Apps' Right After Setup",
+        summary: "A 10-second Android privacy habit that prevents accidental background installs from mobile browsers.",
+        author: "AppIndex Safety Desk",
+        date: "23 Dec 2026",
+        readTime: "2 min read",
+        takeaways: [
+          "Leaving browser install permissions permanently enabled increases accidental install risks.",
+          "Toggle 'Allow from this source' off under Settings > Apps > Special app access."
+        ],
+        bodyHtml: `
+          <p>Android allows you to grant sideloading permission per browser. Once your chosen app is installed, turning that toggle back off takes 10 seconds and keeps your device locked down against accidental taps.</p>
+        `
+      }
+    ];
+
+    const CHANGELOG_DATA = [
+      { appId: "spin-101", appName: "Spin 101", from: "v3.3.8", to: "v3.4.2", size: "46.2 MB", date: "30 Dec 2026", type: "Bug Fixes", note: "Fixed Android 14/15 orientation freeze; trimmed 2.4 MB from APK." },
+      { appId: "jaiho-rummy", appName: "Jaiho Rummy", from: "v2.8.1", to: "v2.9.0", size: "51.0 MB", date: "30 Dec 2026", type: "Major Builds", note: "Added Hindi & English UI toggle and 90Hz/120Hz card-sorting polish." },
+      { appId: "yono-arcade", appName: "Yono Arcade", from: "v4.0.4", to: "v4.1.0", size: "56.8 MB", date: "29 Dec 2026", type: "Major Builds", note: "Switched lobby artwork to WebP, improving 4G load speed by ~28%." },
+      { appId: "spin-winner", appName: "Spin Winner", from: "v2.4.9", to: "v2.5.4", size: "44.8 MB", date: "29 Dec 2026", type: "Bug Fixes", note: "Resolved delayed push notifications on Android 15; battery-saver mode." },
+      { appId: "rummy-gold-pro", appName: "Rummy Gold Pro", from: "v3.0.9", to: "v3.1.2", size: "48.5 MB", date: "28 Dec 2026", type: "Bug Fixes", note: "Renewed TLS/SSL certificates and improved low-bandwidth reconnects." },
+      { appId: "ever-777", appName: "Ever 777", from: "v1.8.7", to: "v1.9.3", size: "49.4 MB", date: "27 Dec 2026", type: "Major Builds", note: "Refreshed single-hand navigation bar and fixed compact screen font clipping." }
+    ];
+
+    const FAQ_DATA = [
+      { category: "Safety & Legal", q: "Does AppIndex host or operate any of the listed apps?", a: "No. AppIndex is strictly an independent informational app directory and editorial tech portal. We do not host game servers, manage user accounts, or operate any real-money gaming services." },
+      { category: "Downloads & APK", q: "How can I verify an APK file before installing it on Android?", a: "Compare the downloaded file size (in MB) and version string against our Technical Specifications table, keep Google Play Protect active, and revoke browser install permissions right after setup." },
+      { category: "Updates", q: "How do I update an existing app without losing local settings?", a: "Download the newer version build with matching package metadata and install it directly over your current version rather than uninstalling first." },
+      { category: "Updates", q: "How often is the Live Version Changelog updated?", a: "Our editorial desk manually checks public release builds and logs version transitions, file size changes, and release notes in the Live Version Changelog." },
+      { category: "Downloads & APK", q: "Why does an APK say 'App not installed' on my phone?", a: "This usually happens when internal storage is under 200 MB, your Android version is below the minimum requirement, or a conflicting modified package is already installed." },
+      { category: "Safety & Legal", q: "Can AppIndex help with my third-party app login or account issue?", a: "No. Because we are an independent informational directory, we have zero access to third-party accounts. Always contact support inside the official application." }
+    ];
+
+    const INFO_PAGES = {
+      about: {
+        title: "About Us",
+        updated: "Updated: 30 Dec 2026",
+        html: `
+          <p><strong>${SITE_CONFIG.siteName}</strong> is an independent Indian app information directory, APK version tracker, and editorial tech portal.</p>
+          <p>Our goal is straightforward: publish accurate version strings, verified file sizes, side-by-side technical comparisons, and plain-language Android safety guides without promotional clutter or fake ratings.</p>
+        `
+      },
+      contact: {
+        title: "Contact Us",
+        updated: "Updated: 30 Dec 2026",
+        html: `
+          <p>Spotted an outdated version number, broken link, or have a technical report tip? Contact our editorial desk:</p>
+          <div class="p-3.5 rounded-lg bg-paper border border-hairline flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-muted">Editorial Email</p>
+              <p class="font-mono text-sm font-semibold text-ink mt-0.5">${SITE_CONFIG.contactEmail}</p>
+            </div>
+            <button onclick="copyToClipboard('${SITE_CONFIG.contactEmail}', 'Editorial email copied!')" class="px-3 py-1.5 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-semibold transition">Copy</button>
+          </div>
+          <p class="text-xs text-muted">Please note: We cannot assist with third-party app logins, deposits, or account recovery.</p>
+        `
+      },
+      editorial: {
+        title: "Editorial Policy",
+        updated: "Updated: 30 Dec 2026",
+        html: `
+          <p>Every listing on <strong>${SITE_CONFIG.siteName}</strong> is maintained independently. We do not accept payment to alter version metadata, inflate rankings, or publish synthetic user star ratings.</p>
+          <p>Version numbers, file sizes, and Android requirements are manually checked against public release notes and logged transparently in our Live Version Changelog.</p>
+        `
+      },
+      privacy: {
+        title: "Privacy Policy",
+        updated: "Updated: 30 Dec 2026",
+        html: `
+          <p><strong>${SITE_CONFIG.siteName}</strong> respects your privacy. No account registration, login, or financial information is required to browse our directory, use the comparator, or read editorial reports.</p>
+          <p>External links direct you to third-party websites governed by their own privacy policies. Always review a third-party publisher's policy before downloading files or creating accounts.</p>
+        `
+      },
+      disclaimer: {
+        title: "Disclaimer",
+        updated: "Updated: 30 Dec 2026",
+        html: `
+          <p><strong>Independent Informational Portal Only:</strong> ${SITE_CONFIG.siteName} is strictly an informational app directory and tech news publication. We do not own, host, or operate any real-money gaming, betting, or gambling services.</p>
+          <p>All app names, logos, and trademarks belong to their respective owners. Readers are responsible for checking local Indian state laws before using any third-party gaming application (18+).</p>
+        `
+      },
+      dmca: {
+        title: "Report / DMCA",
+        updated: "Updated: 30 Dec 2026",
+        html: `
+          <p>We respect intellectual property rights. Official developers or authorized representatives may request listing corrections or removal by emailing:</p>
+          <div class="p-3.5 rounded-lg bg-paper border border-hairline flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-muted">Compliance Desk</p>
+              <p class="font-mono text-sm font-semibold text-ink mt-0.5">${SITE_CONFIG.contactEmail}</p>
+            </div>
+            <button onclick="copyToClipboard('${SITE_CONFIG.contactEmail}', 'Compliance email copied!')" class="px-3 py-1.5 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-semibold transition">Copy</button>
+          </div>
+          <p class="text-xs text-muted">Include the exact app name and proof of authorization for prompt review (24–48 hours).</p>
+        `
+      }
+    };
+
+    // =========================================================================
+    // STATE VARIABLES
+    // =========================================================================
+    let activeAppCategory = "All Apps";
+    let activeNewsCategory = "All Reports";
+    let activeChangelogFilter = "All Updates";
+    let activeFaqCategory = "All";
+    let bannerDismissed = false;
+
+    // =========================================================================
+    // INIT BRANDING
+    // =========================================================================
+    function initBranding() {
+      document.title = `${SITE_CONFIG.siteName} — Verified App Directory, Version Tracker & Editorial News`;
+      document.getElementById("brandHeaderName").textContent = SITE_CONFIG.siteName;
+      document.getElementById("brandHeaderTag").textContent = SITE_CONFIG.tagline;
+      document.getElementById("brandFooterName").textContent = SITE_CONFIG.siteName;
+      document.getElementById("brandFooterCopy").textContent = SITE_CONFIG.siteName;
+      document.getElementById("footerEmailDisplay").textContent = SITE_CONFIG.contactEmail;
+      document.getElementById("footerYear").textContent = new Date().getFullYear();
+    }
+
+    // =========================================================================
+    // 2. RENDER TOP BANNER SLOT (WITH DISMISS OPTION)
+    // =========================================================================
+    function renderBanner() {
+      const slot = document.getElementById("bannerSlot");
+      if (!BANNER_CONFIG.enabled || bannerDismissed) {
+        slot.classList.add("hidden");
+        return;
+      }
+      slot.classList.remove("hidden");
+
+      if (BANNER_CONFIG.imageUrl && BANNER_CONFIG.imageUrl.trim() !== "") {
+        slot.innerHTML = `
+          <div class="relative rounded-xl overflow-hidden border border-hairline bg-surface">
+            <a href="${BANNER_CONFIG.linkUrl || '#'}" class="block hover:opacity-95 transition">
+              <img src="${BANNER_CONFIG.imageUrl}" alt="${BANNER_CONFIG.altText || 'Featured Banner'}" class="w-full h-24 sm:h-32 md:h-36 object-cover block" />
+            </a>
+            <button onclick="dismissBanner()" aria-label="Dismiss banner" class="absolute top-2 right-2 p-1.5 rounded-lg bg-ink/70 hover:bg-ink text-white transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        `;
+      } else {
+        slot.innerHTML = `
+          <div class="relative overflow-hidden rounded-xl bg-charcoal-panel border border-charcoal-border px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 600 120" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="topBannerGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#9CA3AF" stroke-width="0.6"/>
+                </pattern>
+              </defs>
+              <rect width="600" height="120" fill="url(#topBannerGrid)"/>
+            </svg>
+
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0 pr-6 sm:pr-0">
+              <span class="self-start sm:self-auto px-2 py-0.5 rounded bg-emerald-editorial text-white font-mono text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                ${BANNER_CONFIG.badge}
+              </span>
+              <p class="text-xs sm:text-sm font-medium text-[#F3F4F6] leading-snug">
+                ${BANNER_CONFIG.text}
+              </p>
+            </div>
+
+            <div class="relative z-10 flex items-center gap-2 self-start sm:self-auto shrink-0">
+              <a href="${BANNER_CONFIG.linkUrl || '#changelog'}" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-subtle text-ink text-xs font-bold transition">
+                ${BANNER_CONFIG.ctaText}
+              </a>
+              <button onclick="dismissBanner()" aria-label="Dismiss announcement" class="p-1.5 rounded-lg text-[#9CA3AF] hover:text-white hover:bg-white/10 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function dismissBanner() {
+      bannerDismissed = true;
+      renderBanner();
+    }
+
+    // =========================================================================
+    // CUSTOM GEOMETRIC SVG APP ICON (FALLBACK WHEN iconUrl IS EMPTY)
+    // =========================================================================
+    function getAppInitials(name) {
+      return name.split(" ").map(w => w[0]).join("").substring(0, 2).toUpperCase();
+    }
+
+    function renderAppIcon(app, sizeClass = "w-12 h-12") {
+      const initials = getAppInitials(app.name);
+      const shapes = {
+        diamond: `<path d="M24 6 L42 24 L24 42 L6 24 Z" fill="white" fill-opacity="0.14"/>`,
+        hex: `<polygon points="24,6 40,15 40,33 24,42 8,33 8,15" fill="white" fill-opacity="0.14"/>`,
+        grid: `<rect x="8" y="8" width="14" height="14" rx="3" fill="white" fill-opacity="0.15"/><rect x="26" y="26" width="14" height="14" rx="3" fill="white" fill-opacity="0.15"/>`,
+        circle: `<circle cx="34" cy="14" r="12" fill="white" fill-opacity="0.14"/><circle cx="12" cy="36" r="8" fill="white" fill-opacity="0.1"/>`,
+        bars: `<rect x="8" y="10" width="32" height="6" rx="3" fill="white" fill-opacity="0.14"/><rect x="8" y="32" width="20" height="6" rx="3" fill="white" fill-opacity="0.14"/>`,
+        card: `<rect x="10" y="7" width="28" height="34" rx="4" fill="white" fill-opacity="0.14"/>`,
+        shield: `<path d="M24 6 L39 12 V24 C39 33 32 39 24 42 C16 39 9 33 9 24 V12 Z" fill="white" fill-opacity="0.14"/>`
+      };
+      const svgFallback = `
+        <svg viewBox="0 0 48 48" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" fill="${app.accent}"/>
+          ${shapes[app.shape] || shapes.diamond}
+          <text x="24" y="29.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" letter-spacing="-0.5">${initials}</text>
+        </svg>
+      `;
+
+      if (app.iconUrl && app.iconUrl.trim() !== "") {
+        return `
+          <div class="${sizeClass} squircle overflow-hidden shrink-0 border border-hairline bg-paper">
+            <img src="${app.iconUrl}" alt="${app.name}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div style="display:none;" class="w-full h-full">${svgFallback}</div>
+          </div>
+        `;
+      }
+      return `<div class="${sizeClass} squircle overflow-hidden shrink-0 border border-black/10">${svgFallback}</div>`;
+    }
+
+    // =========================================================================
+    // 3. RENDER TOP APPS DIRECTORY
+    // =========================================================================
+    function selectAppCategory(cat) {
+      activeAppCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        const isActive = btn.dataset.cat === cat;
+        btn.className = isActive
+          ? "cat-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-ink text-white"
+          : "cat-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink";
+      });
+      renderAppsDirectory();
+    }
+
+    function renderAppsDirectory() {
+      const sortMode = document.getElementById("sortAppsSelect").value;
+      let filtered = APPS_DATA.filter(app =>
+        activeAppCategory === "All Apps" || (app.tags && app.tags.includes(activeAppCategory))
+      );
+
+      if (sortMode === "latest") {
+        filtered.sort((a, b) => b.order - a.order);
+      } else if (sortMode === "size") {
+        filtered.sort((a, b) => a.sizeMB - b.sizeMB);
+      } else if (sortMode === "alpha") {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      document.getElementById("liveAppCounter").textContent = `${filtered.length} ${filtered.length === 1 ? "app" : "apps"}`;
+
+      document.getElementById("appsContainer").innerHTML = filtered.map(app => `
+        <article class="bg-surface border border-hairline rounded-xl p-3 sm:p-4 hover:border-[#C5C9D2] transition-colors flex flex-col justify-between gap-3">
+          <!-- Top Row: Icon + Name + Mobile Actions -->
+          <div class="flex items-center justify-between gap-3">
+            <div onclick="openAppDetailModal('${app.id}')" class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
+              ${renderAppIcon(app, "w-11 h-11 sm:w-12 sm:h-12")}
+              <div class="min-w-0">
+                <h2 class="text-sm sm:text-base font-bold text-ink truncate">${app.name}</h2>
+                <p class="text-[11px] text-muted truncate">${app.developer} &bull; ${app.category}</p>
+              </div>
+            </div>
+
+            <!-- Mobile Compact Buttons -->
+            <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+              <button onclick="openAppDetailModal('${app.id}')" class="px-2.5 py-1.5 rounded-lg border border-hairline bg-paper text-ink text-xs font-semibold">Details</button>
+              <a href="${app.downloadUrl}" onclick="handleDownloadClick(event, '${app.name}', '${app.downloadUrl}')" class="px-3 py-1.5 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-bold transition">Download</a>
+            </div>
+          </div>
+
+          <!-- Dedicated Monospace Technical Strip Under Every App -->
+          <div class="px-2.5 py-1.5 rounded-lg bg-paper border border-hairline font-mono text-[10px] sm:text-[11px] text-secondary flex items-center flex-wrap gap-x-2 gap-y-1">
+            <span class="font-semibold text-ink">${app.version}</span>
+            <span class="text-hairline">|</span>
+            <span>${app.sizeMB.toFixed(1)} MB</span>
+            <span class="text-hairline">|</span>
+            <span>${app.minAndroid}</span>
+            <span class="text-hairline hidden sm:inline">|</span>
+            <span class="text-muted hidden sm:inline">Updated ${app.updated}</span>
+          </div>
+
+          <!-- Desktop Footer Actions -->
+          <div class="hidden lg:grid grid-cols-2 gap-2 pt-1">
+            <button onclick="openAppDetailModal('${app.id}')" class="py-2 px-3 rounded-lg border border-hairline bg-surface hover:bg-subtle text-ink text-xs font-bold transition">
+              Details
+            </button>
+            <a href="${app.downloadUrl}" onclick="handleDownloadClick(event, '${app.name}', '${app.downloadUrl}')" class="py-2 px-3 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-bold text-center transition">
+              Download
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 4A. INTERACTIVE SIDE-BY-SIDE APP COMPARATOR
+    // =========================================================================
+    function initComparatorSelects() {
+      const defaults = ["spin-101", "jaiho-rummy", "yono-arcade"];
+      [0, 1, 2].forEach(idx => {
+        const sel = document.getElementById(`compareSelect${idx}`);
+        let optionsHtml = idx === 2 ? `<option value="">— None (Compare 2) —</option>` : "";
+        optionsHtml += APPS_DATA.map(a => `<option value="${a.id}" ${a.id === defaults[idx] ? "selected" : ""}>${a.name} (${a.version})</option>`).join("");
+        sel.innerHTML = optionsHtml;
+      });
+      renderComparator();
+    }
+
+    function renderComparator() {
+      const ids = [
+        document.getElementById("compareSelect0").value,
+        document.getElementById("compareSelect1").value,
+        document.getElementById("compareSelect2").value
+      ].filter(Boolean);
+
+      const selectedApps = ids.map(id => APPS_DATA.find(a => a.id === id)).filter(Boolean);
+      const highlightDiff = document.getElementById("highlightDiffToggle").checked;
+
+      const rows = [
+        { label: "Current Version", mono: true, get: a => a.version },
+        { label: "APK Size", mono: true, get: a => `${a.sizeMB.toFixed(1)} MB` },
+        { label: "Minimum Android", mono: true, get: a => a.minAndroid },
+        { label: "Category", mono: false, get: a => a.category },
+        { label: "Update Frequency", mono: false, get: a => a.updateFreq },
+        { label: "Build Type", mono: false, get: a => a.buildType }
+      ];
+
+      let html = `
+        <tr class="bg-paper/60">
+          <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-muted w-40">Specification</th>
+          ${selectedApps.map(a => `
+            <th class="py-3.5 px-4">
+              <div class="flex items-center gap-2.5">
+                ${renderAppIcon(a, "w-8 h-8")}
+                <div>
+                  <p class="text-xs sm:text-sm font-bold text-ink">${a.name}</p>
+                  <p class="text-[10px] font-normal text-muted">${a.developer}</p>
+                </div>
+              </div>
+            </th>
+          `).join("")}
+        </tr>
+      `;
+
+      rows.forEach(row => {
+        const vals = selectedApps.map(row.get);
+        const isDifferent = new Set(vals).size > 1;
+        const rowBg = highlightDiff && isDifferent ? "bg-emerald-tint/80" : "";
+
+        html += `
+          <tr class="${rowBg}">
+            <td class="py-3 px-4 font-semibold text-secondary text-xs">${row.label}</td>
+            ${vals.map(v => `
+              <td class="py-3 px-4 ${row.mono ? 'font-mono text-xs font-medium' : 'text-xs sm:text-sm'} text-ink">
+                ${v}
+              </td>
+            `).join("")}
+          </tr>
+        `;
+      });
+
+      // Action row
+      html += `
+        <tr class="bg-paper/40">
+          <td class="py-3.5 px-4 font-semibold text-secondary text-xs">Inspect Build</td>
+          ${selectedApps.map(a => `
+            <td class="py-3.5 px-4">
+              <button onclick="openAppDetailModal('${a.id}')" class="px-3 py-1.5 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-bold transition">
+                Open Details
+              </button>
+            </td>
+          `).join("")}
+        </tr>
+      `;
+
+      document.getElementById("comparatorTableBody").innerHTML = html;
+    }
+
+    // =========================================================================
+    // 4B. EDITORIAL NEWS, REPORTS & ADVISORIES (65/35)
+    // =========================================================================
+    function selectNewsCategory(cat) {
+      activeNewsCategory = cat;
+      document.querySelectorAll(".news-tab").forEach(btn => {
+        const isActive = btn.dataset.ncat === cat;
+        btn.className = isActive
+          ? "news-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition bg-ink text-white"
+          : "news-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink";
+      });
+      renderNewsDesk();
+    }
+
+    function renderNewsDesk() {
+      const filtered = NEWS_DATA.filter(n =>
+        activeNewsCategory === "All Reports" || n.category === activeNewsCategory
+      );
+      const lead = filtered.find(n => n.featured) || filtered[0];
+      const wire = filtered.filter(n => !lead || n.id !== lead.id);
+
+      const leadSlot = document.getElementById("featuredNewsSlot");
+      if (lead) {
+        leadSlot.innerHTML = `
+          <article onclick="openArticleModal('${lead.id}')" class="bg-surface border border-hairline rounded-xl overflow-hidden hover:border-[#C5C9D2] transition-colors cursor-pointer flex flex-col justify-between w-full group">
+            <div class="relative bg-charcoal p-6 sm:p-7 flex flex-col justify-between min-h-[210px] overflow-hidden">
+              <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="editorialGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#9CA3AF" stroke-width="0.6"/>
+                  </pattern>
+                </defs>
+                <rect width="600" height="220" fill="url(#editorialGrid)"/>
+              </svg>
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-emerald-editorial text-white text-[10px] font-bold uppercase tracking-wider">${lead.category}</span>
+                <span class="font-mono text-[11px] text-[#9CA3AF]">${lead.date} &bull; ${lead.readTime}</span>
+              </div>
+              <h3 class="relative z-10 font-serif text-2xl sm:text-3xl font-semibold text-white leading-snug mt-5 group-hover:underline decoration-emerald-400 underline-offset-4">
+                ${lead.title}
+              </h3>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <p class="text-sm text-secondary leading-relaxed">${lead.summary}</p>
+              <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between text-xs">
+                <span class="font-semibold text-ink">${lead.author}</span>
+                <span class="font-bold text-emerald-editorial group-hover:underline">Read Full Report &rarr;</span>
+              </div>
+            </div>
+          </article>
+        `;
+      } else {
+        leadSlot.innerHTML = `<div class="p-6 bg-surface border border-hairline rounded-xl text-sm text-muted w-full">No reports found in this category.</div>`;
+      }
+
+      document.getElementById("newsWireSlot").innerHTML = wire.length
+        ? wire.map(item => `
+            <article onclick="openArticleModal('${item.id}')" class="py-3 first:pt-2 last:pb-1 cursor-pointer group">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-editorial">${item.category}</span>
+                <span class="font-mono text-[10px] text-muted">${item.date}</span>
+              </div>
+              <h4 class="text-xs sm:text-sm font-bold text-ink leading-snug group-hover:text-emerald-editorial transition-colors">
+                ${item.title}
+              </h4>
+            </article>
+          `).join("")
+        : `<p class="py-4 text-xs text-muted">Showing featured report on the left.</p>`;
+    }
+
+    // =========================================================================
+    // 4C. LIVE VERSION CHANGELOG
+    // =========================================================================
+    function selectChangelogFilter(filter) {
+      activeChangelogFilter = filter;
+      document.querySelectorAll(".cl-pill").forEach(btn => {
+        const isActive = btn.dataset.cl === filter;
+        btn.className = isActive
+          ? "cl-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition bg-ink text-white"
+          : "cl-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink";
+      });
+      renderChangelogTable();
+    }
+
+    function renderChangelogTable() {
+      const rows = CHANGELOG_DATA.filter(item =>
+        activeChangelogFilter === "All Updates" || item.type === activeChangelogFilter
+      );
+      document.getElementById("changelogTableBody").innerHTML = rows.map(item => `
+        <tr class="hover:bg-paper/70 transition-colors">
+          <td class="py-3 px-4 font-bold text-ink whitespace-nowrap">${item.appName}</td>
+          <td class="py-3 px-4 font-mono text-xs whitespace-nowrap">
+            <span class="text-muted">${item.from}</span>
+            <span class="text-muted mx-1">&rarr;</span>
+            <span class="font-semibold text-emerald-editorial">${item.to}</span>
+          </td>
+          <td class="py-3 px-4 font-mono text-xs text-secondary whitespace-nowrap hidden sm:table-cell">${item.size}</td>
+          <td class="py-3 px-4 font-mono text-xs text-muted whitespace-nowrap hidden md:table-cell">${item.date}</td>
+          <td class="py-3 px-4 text-xs text-secondary min-w-[200px]">${item.note}</td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            <button onclick="openAppDetailModal('${item.appId}')" class="text-xs font-bold text-emerald-editorial hover:underline">Inspect</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 4E. CATEGORIZED FAQ HUB
+    // =========================================================================
+    function selectFaqCategory(cat) {
+      activeFaqCategory = cat;
+      document.querySelectorAll(".faq-pill").forEach(btn => {
+        const isActive = btn.dataset.faq === cat;
+        btn.className = isActive
+          ? "faq-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition bg-ink text-white"
+          : "faq-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink";
+      });
+      renderFaqHub();
+    }
+
+    function renderFaqHub() {
+      const list = FAQ_DATA.filter(f => activeFaqCategory === "All" || f.category === activeFaqCategory);
+      document.getElementById("faqAccordionList").innerHTML = list.map(faq => `
+        <div class="bg-surface border border-hairline rounded-xl overflow-hidden">
+          <button type="button" onclick="toggleAccordion(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-paper/60 transition-colors">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-editorial block mb-0.5">${faq.category}</span>
+              <span class="text-xs sm:text-sm font-bold text-ink">${faq.q}</span>
+            </div>
+            <svg class="w-4 h-4 text-muted shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="hidden px-5 pb-4 pt-2 text-xs sm:text-sm text-secondary leading-relaxed border-t border-hairline bg-paper/40">
+            ${faq.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleAccordion(btn) {
+      const panel = btn.nextElementSibling;
+      const icon = btn.querySelector("svg");
+      const open = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !open);
+      icon.style.transform = open ? "rotate(180deg)" : "rotate(0deg)";
+    }
+
+    // =========================================================================
+    // LIVE INSTANT SEARCH (APPS + NEWS)
+    // =========================================================================
+    const searchInput = document.getElementById("globalSearch");
+    const searchDropdown = document.getElementById("searchResultsDropdown");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle("hidden", !q);
+      if (!q) {
+        searchDropdown.classList.add("hidden");
+        return;
+      }
+
+      const matchedApps = APPS_DATA.filter(a =>
+        a.name.toLowerCase().includes(q) || a.version.toLowerCase().includes(q) || a.category.toLowerCase().includes(q)
+      ).slice(0, 5);
+
+      const matchedNews = NEWS_DATA.filter(n =>
+        n.title.toLowerCase().includes(q) || n.category.toLowerCase().includes(q)
+      ).slice(0, 3);
+
+      if (!matchedApps.length && !matchedNews.length) {
+        searchDropdown.innerHTML = `<div class="p-4 text-xs text-muted text-center">No matches for "<strong>${q}</strong>".</div>`;
+      } else {
+        let html = "";
+        if (matchedApps.length) {
+          html += `<div class="px-3 py-2 bg-paper border-b border-hairline text-[10px] font-bold uppercase tracking-wider text-muted">Apps</div>`;
+          html += matchedApps.map(a => `
+            <button onclick="openAppDetailModal('${a.id}'); hideSearch();" class="w-full px-3 py-2.5 text-left hover:bg-paper flex items-center justify-between gap-2 border-b border-hairline last:border-b-0">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${renderAppIcon(a, "w-7 h-7")}
+                <div class="truncate">
+                  <p class="text-xs font-bold text-ink truncate">${a.name}</p>
+                  <p class="font-mono text-[10px] text-muted">${a.version} &bull; ${a.sizeMB.toFixed(1)} MB</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold text-emerald-editorial shrink-0">Inspect</span>
+            </button>
+          `).join("");
+        }
+        if (matchedNews.length) {
+          html += `<div class="px-3 py-2 bg-paper border-b border-hairline text-[10px] font-bold uppercase tracking-wider text-muted">Editorial Reports</div>`;
+          html += matchedNews.map(n => `
+            <button onclick="openArticleModal('${n.id}'); hideSearch();" class="w-full px-3 py-2.5 text-left hover:bg-paper border-b border-hairline last:border-b-0">
+              <p class="text-[10px] font-bold uppercase text-emerald-editorial">${n.category}</p>
+              <p class="text-xs font-semibold text-ink line-clamp-1 mt-0.5">${n.title}</p>
+            </button>
+          `).join("");
+        }
+        searchDropdown.innerHTML = html;
+      }
+      searchDropdown.classList.remove("hidden");
+    });
+
+    function clearSearch() {
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      searchDropdown.classList.add("hidden");
+    }
+
+    function hideSearch() {
+      searchDropdown.classList.add("hidden");
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) hideSearch();
+    });
+
+    // =========================================================================
+    // MODALS: APP DETAIL, ARTICLE READER & POLICY
+    // =========================================================================
+    function openAppDetailModal(appId) {
+      const app = APPS_DATA.find(a => a.id === appId);
+      if (!app) return;
+
+      const similar = APPS_DATA.filter(a => a.id !== app.id && a.category === app.category).slice(0, 3);
+      document.getElementById("appModalCrumb").textContent = `Apps / ${app.name} (${app.version})`;
+      document.getElementById("appModalContent").innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            ${renderAppIcon(app, "w-16 h-16")}
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-ink leading-tight">${app.name}</h2>
+              <p class="text-xs text-muted mt-0.5">${app.developer}</p>
+              <div class="mt-2 flex items-center gap-1.5 font-mono text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-emerald-tint text-emerald-editorial font-semibold">${app.version}</span>
+                <span class="px-2 py-0.5 rounded bg-paper border border-hairline text-secondary">${app.sizeMB.toFixed(1)} MB</span>
+              </div>
+            </div>
+          </div>
+          <a href="${app.downloadUrl}" onclick="handleDownloadClick(event, '${app.name}', '${app.downloadUrl}')" class="px-5 py-3 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs sm:text-sm font-bold text-center transition shrink-0">
+            Download APK
+          </a>
+        </div>
+
+        <p class="text-xs sm:text-sm text-secondary leading-relaxed">${app.summary}</p>
+
+        <!-- Technical Specifications Table -->
+        <div>
+          <h3 class="text-[11px] font-bold uppercase tracking-widest text-muted mb-2">Technical Specifications</h3>
+          <div class="grid grid-cols-2 border border-hairline rounded-lg overflow-hidden text-xs">
+            <div class="p-2.5 bg-paper font-semibold text-secondary border-b border-r border-hairline">Version</div>
+            <div class="p-2.5 bg-surface font-mono font-semibold text-ink border-b border-hairline">${app.version}</div>
+
+            <div class="p-2.5 bg-paper font-semibold text-secondary border-b border-r border-hairline">File Size</div>
+            <div class="p-2.5 bg-surface font-mono font-semibold text-ink border-b border-hairline">${app.sizeMB.toFixed(1)} MB</div>
+
+            <div class="p-2.5 bg-paper font-semibold text-secondary border-b border-r border-hairline">Min Android</div>
+            <div class="p-2.5 bg-surface font-mono text-ink border-b border-hairline">${app.minAndroid}</div>
+
+            <div class="p-2.5 bg-paper font-semibold text-secondary border-b border-r border-hairline">Package Format</div>
+            <div class="p-2.5 bg-surface text-ink border-b border-hairline">${app.buildType}</div>
+
+            <div class="p-2.5 bg-paper font-semibold text-secondary border-b border-r border-hairline">Last Checked</div>
+            <div class="p-2.5 bg-surface font-mono text-ink border-b border-hairline">${app.lastChecked}</div>
+
+            <div class="p-2.5 bg-paper font-semibold text-secondary border-r border-hairline">Category</div>
+            <div class="p-2.5 bg-surface font-semibold text-emerald-editorial">${app.category}</div>
+          </div>
+        </div>
+
+        <!-- What's New Bullet List -->
+        <div class="p-4 rounded-lg bg-emerald-tint border border-emerald-editorial/15">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-editorial mb-2">What's New in This Build</p>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-ink list-disc pl-4">
+            ${app.whatsNew.map(w => `<li>${w}</li>`).join("")}
+          </ul>
+        </div>
+
+        <!-- 3-Step Safe Installation Summary -->
+        <div>
+          <h3 class="text-sm font-bold text-ink mb-2">3-Step Safe Installation</h3>
+          <ol class="space-y-1.5 text-xs sm:text-sm text-secondary list-decimal pl-5">
+            <li>Verify the downloaded APK measures roughly <strong>${app.sizeMB.toFixed(1)} MB</strong>.</li>
+            <li>Enable <em>Install unknown apps</em> for your browser when prompted by Android.</li>
+            <li>Install the build, then toggle the browser's install permission back off.</li>
+          </ol>
+        </div>
+
+        <!-- App-Specific FAQs -->
+        ${app.faqs && app.faqs.length ? `
+          <div>
+            <h3 class="text-sm font-bold text-ink mb-2">App FAQs</h3>
+            <div class="space-y-2">
+              ${app.faqs.map(fq => `
+                <div class="border border-hairline rounded-lg overflow-hidden">
+                  <button type="button" onclick="toggleAccordion(this)" class="w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-2 bg-paper hover:bg-subtle transition">
+                    <span class="text-xs font-bold text-ink">${fq.q}</span>
+                    <svg class="w-3.5 h-3.5 text-muted shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </button>
+                  <div class="hidden px-3.5 py-2.5 text-xs text-secondary bg-surface border-t border-hairline">${fq.a}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <!-- Similar Apps (Strictly Below Main Content) -->
+        ${similar.length ? `
+          <div class="pt-4 border-t border-hairline">
+            <h3 class="text-[11px] font-bold uppercase tracking-widest text-muted mb-2.5">Similar Apps</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              ${similar.map(sim => `
+                <button onclick="openAppDetailModal('${sim.id}')" class="p-2.5 rounded-lg bg-paper border border-hairline hover:border-[#C5C9D2] flex items-center gap-2.5 text-left transition">
+                  ${renderAppIcon(sim, "w-9 h-9")}
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-ink truncate">${sim.name}</p>
+                    <p class="font-mono text-[10px] text-muted">${sim.version} &bull; ${sim.sizeMB.toFixed(1)} MB</p>
+                  </div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+      `;
+      openModal("appDetailModal");
+    }
+
+    function openArticleModal(articleId) {
+      const article = NEWS_DATA.find(n => n.id === articleId);
+      if (!article) return;
+
+      const related = NEWS_DATA.filter(n => n.id !== article.id).slice(0, 2);
+      document.getElementById("articleModalCrumb").textContent = `Editorial / ${article.category}`;
+      document.getElementById("copyArticleBtn").onclick = () => {
+        copyToClipboard(`${window.location.origin}${window.location.pathname}#${article.id}`, "Report link copied!");
+      };
+
+      document.getElementById("articleModalContent").innerHTML = `
+        <div class="max-w-2xl mx-auto">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded bg-emerald-tint text-emerald-editorial text-[10px] font-bold uppercase tracking-wider">${article.category}</span>
+            <span class="font-mono text-xs text-muted">${article.readTime}</span>
+          </div>
+
+          <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-tight">${article.title}</h1>
+          <p class="mt-3 text-sm sm:text-base text-secondary leading-relaxed">${article.summary}</p>
+
+          <div class="mt-4 pb-4 border-b border-hairline flex items-center justify-between text-xs text-muted">
+            <span class="font-bold text-ink">By ${article.author}</span>
+            <span class="font-mono">${article.date}</span>
+          </div>
+
+          <div class="my-6 p-4 rounded-lg bg-paper border-l-4 border-emerald-editorial">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-editorial mb-2">Key Takeaways</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-ink list-disc pl-4">
+              ${article.takeaways.map(t => `<li>${t}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="editorial-prose">${article.bodyHtml}</div>
+
+          <div class="mt-8 pt-6 border-t border-hairline">
+            <h4 class="text-[11px] font-bold uppercase tracking-widest text-muted mb-3">Related Reports</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${related.map(rel => `
+                <button onclick="openArticleModal('${rel.id}')" class="p-3.5 rounded-lg bg-paper border border-hairline hover:border-[#C5C9D2] text-left transition">
+                  <span class="text-[10px] font-bold uppercase text-emerald-editorial">${rel.category}</span>
+                  <p class="text-xs font-bold text-ink mt-1 line-clamp-2">${rel.title}</p>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+      openModal("articleReaderModal");
+    }
+
+    function openPolicyModal(key) {
+      closeDrawer();
+      const doc = INFO_PAGES[key];
+      if (!doc) return;
+      document.getElementById("policyModalTitle").textContent = doc.title;
+      document.getElementById("policyModalContent").innerHTML = `
+        <p class="font-mono text-[11px] text-muted">${doc.updated}</p>
+        ${doc.html}
+      `;
+      openModal("policyModal");
+    }
+
+    // =========================================================================
+    // MODAL, DRAWER & UTILITY HELPERS
+    // =========================================================================
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function openDrawer() {
+      const overlay = document.getElementById("drawerOverlay");
+      const drawer = document.getElementById("mobileDrawer");
+      overlay.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        overlay.classList.remove("opacity-0");
+        drawer.classList.remove("translate-x-full");
+      });
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDrawer() {
+      const overlay = document.getElementById("drawerOverlay");
+      const drawer = document.getElementById("mobileDrawer");
+      overlay.classList.add("opacity-0");
+      drawer.classList.add("translate-x-full");
+      setTimeout(() => {
+        overlay.classList.add("hidden");
+        document.body.style.overflow = "";
+      }, 200);
+    }
+
+    function resetHome(e) {
+      if (e) e.preventDefault();
+      selectAppCategory("All Apps");
+      selectNewsCategory("All Reports");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleDownloadClick(e, appName, url) {
+      if (url.startsWith("#")) {
+        e.preventDefault();
+        showToast(`Demo link: Set your downloadUrl for ${appName} in APPS_DATA.`);
+      } else {
+        showToast(`Opening ${appName} download...`);
+      }
+    }
+
+    function copyEmailFromFooter() {
+      copyToClipboard(SITE_CONFIG.contactEmail, "Editorial email copied!");
+    }
+
+    function copyToClipboard(text, message) {
+      const input = document.createElement("input");
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand("copy");
+        showToast(message || "Copied!");
+      } catch (err) {
+        showToast(text);
+      }
+      document.body.removeChild(input);
+    }
+
+    function showToast(msg) {
+      const bar = document.getElementById("toastBar");
+      bar.textContent = msg;
+      bar.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => bar.classList.add("hidden"), 2500);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal("appDetailModal");
+        closeModal("articleReaderModal");
+        closeModal("policyModal");
+        closeDrawer();
+      }
+    });
+
+    // Boot Application
+    initBranding();
+    renderBanner();
+    renderAppsDirectory();
+    initComparatorSelects();
+    renderNewsDesk();
+    renderChangelogTable();
+    renderFaqHub();
+  </script>
+</body>
+</html>
+```
