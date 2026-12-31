@@ -1,11 +1,13 @@
-```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AppIndex — Verified App Directory, Version Tracker &amp; Editorial News</title>
-  <meta name="description" content="Independent Indian app directory, side-by-side APK comparator, live version changelog, device safety handbook, and editorial tech reports." />
+  <title>YonoRummyOne — Verified App Directory, Version Tracker &amp; Editorial News</title>
+  <meta name="description" content="YonoRummyOne is an independent Indian app directory, side-by-side APK comparator, live version changelog, device safety handbook, and editorial tech portal." />
+
+  <!-- Default Brand SVG Favicon (Replace href with your .webp/.png logo anytime) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B5D46'/%3E%3Crect x='6' y='6' width='8' height='8' rx='1.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Crect x='18' y='6' width='8' height='8' rx='1.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Crect x='6' y='18' width='8' height='8' rx='1.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M18 22h8M22 18v8' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Newsreader (Editorial Serif), Plus Jakarta Sans (Crisp UI), JetBrains Mono (Versions/Sizes) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,10 +22,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Does AppIndex host or operate any of the listed apps?",
+        "name": "Does YonoRummyOne host or operate any of the listed apps?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. AppIndex is strictly an independent informational app directory and editorial tech portal. We do not host game servers, manage user accounts, or operate any real-money gaming services."
+          "text": "No. YonoRummyOne is strictly an independent informational app directory and editorial tech portal. We do not host game servers, manage user accounts, or operate any real-money gaming services."
         }
       },
       {
@@ -96,7 +98,6 @@
       overflow-x: hidden;
     }
 
-    /* Hide scrollbars on horizontal filter bars */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -105,12 +106,10 @@
       scrollbar-width: none;
     }
 
-    /* Crisp squircle icon shape */
     .squircle {
       border-radius: 22%;
     }
 
-    /* Editorial article typography */
     .editorial-prose h3 {
       font-family: 'Newsreader', Georgia, serif;
       font-size: 1.35rem;
@@ -157,7 +156,7 @@
           </svg>
         </div>
         <div class="flex flex-col">
-          <span id="brandHeaderName" class="font-serif text-xl font-bold tracking-tight text-ink leading-none">AppIndex</span>
+          <span id="brandHeaderName" class="font-serif text-lg sm:text-xl font-bold tracking-tight text-ink leading-none">YonoRummyOne</span>
           <span id="brandHeaderTag" class="text-[10px] font-semibold uppercase tracking-widest text-muted mt-0.5">Directory &amp; Desk</span>
         </div>
       </a>
@@ -185,7 +184,7 @@
             id="globalSearch"
             type="text"
             autocomplete="off"
-            placeholder="Search apps, versions, reports..."
+            placeholder="Search apps, guides..."
             class="w-full pl-9 pr-8 py-2 rounded-lg border border-hairline bg-paper text-xs sm:text-sm text-ink placeholder-muted focus:outline-none focus:bg-surface focus:border-ink transition"
           />
           <button
@@ -276,7 +275,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3.5 border-b border-hairline">
         <div class="flex items-baseline gap-2.5 flex-wrap">
           <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Top Apps Directory</h1>
-          <span id="liveAppCounter" class="font-mono text-xs font-medium px-2 py-0.5 rounded bg-surface border border-hairline text-secondary">12 apps</span>
+          <span id="liveAppCounter" class="font-mono text-xs font-medium px-2 py-0.5 rounded bg-surface border border-hairline text-secondary">0 apps</span>
         </div>
 
         <div class="flex items-center gap-2 self-start sm:self-auto">
@@ -302,8 +301,9 @@
         <button data-cat="Lite Builds" onclick="selectAppCategory('Lite Builds')" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">Lite Builds</button>
       </div>
 
-      <!-- Apps Grid: High-density rows on mobile, 3-column architectural cards on desktop -->
+      <!-- Apps Grid -->
       <div id="appsContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-2.5 sm:gap-3.5"></div>
+      <div id="appsPaginationSlot" class="mt-4 text-center hidden"></div>
     </section>
 
     <!-- =======================================================================
@@ -316,15 +316,27 @@
           <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">Side-by-Side App Comparator</h2>
         </div>
 
-        <!-- Highlight Differences Toggle -->
-        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none self-start sm:self-auto bg-surface border border-hairline px-3 py-1.5 rounded-lg">
+        <label id="highlightDiffLabel" class="inline-flex items-center gap-2.5 cursor-pointer select-none self-start sm:self-auto bg-surface border border-hairline px-3 py-1.5 rounded-lg">
           <input id="highlightDiffToggle" type="checkbox" onchange="renderComparator()" class="w-4 h-4 accent-emerald-editorial rounded cursor-pointer" />
           <span class="text-xs font-semibold text-ink">Highlight Differences</span>
         </label>
       </div>
 
-      <div class="bg-surface border border-hairline rounded-xl overflow-hidden">
-        <!-- 3 App Selector Dropdowns -->
+      <!-- Empty State when fewer than 2 apps exist -->
+      <div id="comparatorEmptyState" class="hidden bg-surface border border-hairline rounded-xl p-6 sm:p-8 text-center">
+        <div class="w-10 h-10 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-emerald-editorial mx-auto mb-3">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+          </svg>
+        </div>
+        <h3 class="text-sm sm:text-base font-bold text-ink">Comparator Ready for Live Listings</h3>
+        <p class="text-xs sm:text-sm text-secondary mt-1 max-w-md mx-auto">
+          Side-by-side specification comparisons will activate automatically once at least 2 verified apps are published in the directory.
+        </p>
+      </div>
+
+      <div id="comparatorControlsWrap" class="bg-surface border border-hairline rounded-xl overflow-hidden">
+        <!-- App Selector Dropdowns -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-subtle/60 border-b border-hairline">
           <div>
             <label for="compareSelect0" class="block text-[10px] font-bold uppercase tracking-wider text-muted mb-1">App 1</label>
@@ -342,7 +354,7 @@
 
         <!-- Comparison Ledger Table -->
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[560px]">
+          <table class="w-full text-left border-collapse">
             <tbody id="comparatorTableBody" class="divide-y divide-hairline text-xs sm:text-sm"></tbody>
           </table>
         </div>
@@ -376,7 +388,7 @@
           <div>
             <div class="flex items-center justify-between pb-3 border-b border-hairline">
               <h3 class="text-xs font-extrabold uppercase tracking-widest text-ink">Latest Wire</h3>
-              <span class="font-mono text-[11px] text-muted">Updated Daily</span>
+              <span class="font-mono text-[11px] text-muted">Editorial Desk</span>
             </div>
             <div id="newsWireSlot" class="divide-y divide-hairline mt-1"></div>
           </div>
@@ -404,14 +416,23 @@
         </div>
       </div>
 
-      <div class="bg-surface border border-hairline rounded-xl overflow-hidden">
+      <!-- Empty State -->
+      <div id="changelogEmptyState" class="hidden bg-surface border border-hairline rounded-xl p-6 sm:p-8 text-center">
+        <p class="text-sm font-bold text-ink">No Version Updates Logged Yet</p>
+        <p class="text-xs sm:text-sm text-secondary mt-1 max-w-md mx-auto">
+          Every verified APK build jump, MB size change, and bug fix will appear in this ledger as apps are published and updated.
+        </p>
+      </div>
+
+      <!-- Desktop Table View -->
+      <div id="changelogTableWrap" class="hidden sm:block bg-surface border border-hairline rounded-xl overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-subtle/70 border-b border-hairline text-[11px] font-bold uppercase tracking-wider text-secondary">
                 <th class="py-3 px-4">App</th>
                 <th class="py-3 px-4">Version Transition</th>
-                <th class="py-3 px-4 hidden sm:table-cell">Size</th>
+                <th class="py-3 px-4">Size</th>
                 <th class="py-3 px-4 hidden md:table-cell">Release Date</th>
                 <th class="py-3 px-4">Change Notes</th>
                 <th class="py-3 px-4 text-right">Action</th>
@@ -421,6 +442,9 @@
           </table>
         </div>
       </div>
+
+      <!-- Mobile Card View (No cut-off buttons) -->
+      <div id="changelogMobileCards" class="sm:hidden space-y-2.5"></div>
     </section>
 
     <!-- =======================================================================
@@ -433,7 +457,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- Card 1 -->
         <article class="bg-surface border border-hairline rounded-xl p-5 flex flex-col justify-between">
           <div>
             <div class="w-9 h-9 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-emerald-editorial mb-4">
@@ -461,7 +484,6 @@
           </div>
         </article>
 
-        <!-- Card 2 -->
         <article class="bg-surface border border-hairline rounded-xl p-5 flex flex-col justify-between">
           <div>
             <div class="w-9 h-9 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-emerald-editorial mb-4">
@@ -488,7 +510,6 @@
           </div>
         </article>
 
-        <!-- Card 3 -->
         <article class="bg-surface border border-hairline rounded-xl p-5 flex flex-col justify-between">
           <div>
             <div class="w-9 h-9 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-emerald-editorial mb-4">
@@ -588,7 +609,7 @@
   </main>
 
   <!-- =========================================================================
-       5. WORLD-CLASS DARK CHARCOAL 4-COLUMN EDITORIAL FOOTER
+       5. DARK CHARCOAL 4-COLUMN EDITORIAL FOOTER
        ========================================================================= -->
   <footer class="bg-charcoal text-[#E5E7EB] border-t border-charcoal-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-10">
@@ -604,7 +625,7 @@
                 <path d="M13.5 17.25h7.5M17.25 13.5v7.5"></path>
               </svg>
             </div>
-            <span id="brandFooterName" class="font-serif text-xl font-bold text-white tracking-tight">AppIndex</span>
+            <span id="brandFooterName" class="font-serif text-xl font-bold text-white tracking-tight">YonoRummyOne</span>
           </div>
           <p class="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
             An independent Indian app information directory, APK version tracker, and editorial tech desk. We publish factual specifications, release logs, and practical device safety guides.
@@ -612,7 +633,7 @@
           <div class="pt-1">
             <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B7280]">Editorial Desk Email</p>
             <button onclick="copyEmailFromFooter()" id="footerEmailDisplay" class="font-mono text-xs text-[#E5E7EB] hover:text-emerald-400 transition mt-1">
-              support@yourdomain.com
+              support@yonorummyone.com
             </button>
           </div>
         </div>
@@ -658,7 +679,7 @@
       <!-- Bottom Legal Strip + Back to Top -->
       <div class="mt-12 pt-6 border-t border-charcoal-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#9CA3AF]">
         <div class="space-y-1">
-          <p>&copy; <span id="footerYear">2026</span> <span id="brandFooterCopy">AppIndex</span>. All trademarks belong to their respective owners.</p>
+          <p>&copy; <span id="footerYear">2026</span> <span id="brandFooterCopy">YonoRummyOne</span>. All trademarks belong to their respective owners.</p>
           <p class="text-[11px] text-[#6B7280]">Independent Informational Portal — No Real-Money Gaming Hosted.</p>
         </div>
 
@@ -723,425 +744,121 @@
     </div>
   </div>
 
-  <!-- Toast Notification (No alert() used anywhere) -->
+  <!-- Toast Notification -->
   <div id="toastBar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-ink text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-xl border border-charcoal-border">
     Notification
   </div>
 
   <!-- =========================================================================
-       JAVASCRIPT: BEGINNER-FRIENDLY CONFIGURATION & APPLICATION ENGINE
+       JAVASCRIPT: EASY CONFIGURATION BLOCK — ADD APPS GRADUALLY HERE
        ========================================================================= -->
   <script>
-    /**
-     * =========================================================================
-     * EASY CONFIGURATION BLOCK — EDIT EVERYTHING HERE (NO HTML/CSS NEEDED)
-     * =========================================================================
-     * 1. SITE_CONFIG    : Brand name, tagline, and editorial email.
-     * 2. BANNER_CONFIG  : Drop your .webp banner path into `imageUrl` or leave
-     *                     empty ("") for the sleek dark announcement strip.
-     * 3. APPS_DATA      : Add/edit apps, versions, sizes, .webp icons & links.
-     * 4. NEWS_DATA      : Add/edit editorial reports & guides.
-     * 5. CHANGELOG_DATA : Track version jumps & release notes.
-     * 6. FAQ_DATA       : Categorized FAQs.
-     * 7. INFO_PAGES     : Legal & governance documents.
-     * =========================================================================
-     */
-
     const SITE_CONFIG = {
-      siteName: "AppIndex",
+      siteName: "YonoRummyOne",
       tagline: "Directory & Desk",
-      contactEmail: "support@yourdomain.com"
+      contactEmail: "support@yonorummyone.com"
     };
 
     const BANNER_CONFIG = {
       enabled: true,
-      // Paste your .webp banner image URL here (e.g., "images/top-banner.webp").
-      // Leave empty ("") to show the sleek dark editorial announcement strip.
+      // Apna .webp banner lagane ke liye neeche path daalein (e.g., "images/top-banner.webp")
       imageUrl: "",
-      linkUrl: "#changelog",
-      altText: "December 2026 Verified Android App Builds",
-      badge: "DEC 2026 LEDGER",
-      text: "12 Android app builds verified — inspect latest versions, APK sizes, and side-by-side specs.",
-      ctaText: "View Changelog"
+      linkUrl: "#guides",
+      altText: "YonoRummyOne Verified Android App Directory",
+      badge: "VERIFIED DESK",
+      text: "Independent Android APK version directory, side-by-side specs, and device safety handbook.",
+      ctaText: "Safety Guides"
     };
 
+    /**
+     * =========================================================================
+     * APPS_DATA — ABHI BILKUL CLEAN HAI (0 FAKE APPS)
+     * Jab bhi naya app add karna ho, neeche diye gaye sample block ko copy karke
+     * [ ... ] ke andar paste karein aur apni real details bhar dein.
+     * =========================================================================
+     */
     const APPS_DATA = [
+      /*
       {
-        id: "spin-101",
-        name: "Spin 101",
-        developer: "Spin Interactive India",
-        iconUrl: "", // e.g., "images/spin-101.webp"
+        id: "app-slug-1",
+        name: "App Ka Asli Naam",
+        developer: "Publisher Name",
+        iconUrl: "images/app-icon.webp",
         accent: "#0B5D46",
         shape: "diamond",
-        version: "v3.4.2",
-        sizeMB: 46.2,
+        version: "v1.0.0",
+        sizeMB: 45.0,
         minAndroid: "Android 8.0+",
-        updated: "Dec 2026",
-        lastChecked: "30 Dec 2026",
-        order: 12,
-        category: "Card & Strategy",
-        tags: ["Popular", "Recently Updated"],
-        updateFreq: "Monthly",
-        buildType: "Standard APK",
-        downloadUrl: "#download-spin-101",
-        summary: "Lightweight card and casual Android client tuned for fast lobby startup and low memory footprint.",
-        whatsNew: [
-          "Resolved an orientation freeze observed on Android 14 and Android 15 devices.",
-          "Compressed lobby UI assets to trim 2.4 MB from the base package.",
-          "Improved reconnect stability when switching between 4G and Wi-Fi."
-        ],
-        faqs: [
-          { q: "What is the verified APK size of Spin 101 v3.4.2?", a: "The v3.4.2 build measures 46.2 MB." },
-          { q: "Does Spin 101 run smoothly on Android 15?", a: "Yes, v3.4.2 includes specific Android 15 stability patches." }
-        ]
-      },
-      {
-        id: "jaiho-rummy",
-        name: "Jaiho Rummy",
-        developer: "Jaiho Digital Labs",
-        iconUrl: "",
-        accent: "#1E3A5F",
-        shape: "hex",
-        version: "v2.9.0",
-        sizeMB: 51.0,
-        minAndroid: "Android 7.1+",
-        updated: "Dec 2026",
-        lastChecked: "30 Dec 2026",
-        order: 11,
-        category: "Card & Strategy",
-        tags: ["Popular", "Recently Updated"],
-        updateFreq: "Monthly",
-        buildType: "Standard APK",
-        downloadUrl: "#download-jaiho-rummy",
-        summary: "Structured card client featuring Hindi and English interface toggles and clean table typography.",
-        whatsNew: [
-          "Added one-tap Hindi & English interface switcher in top settings.",
-          "Refined card-sorting touch response on 90Hz and 120Hz displays."
-        ],
-        faqs: [
-          { q: "Does Jaiho Rummy support Hindi labels?", a: "Yes, language switching is available inside the Settings menu." }
-        ]
-      },
-      {
-        id: "yono-arcade",
-        name: "Yono Arcade",
-        developer: "Yono SoftTech",
-        iconUrl: "",
-        accent: "#7C2D12",
-        shape: "grid",
-        version: "v4.1.0",
-        sizeMB: 56.8,
-        minAndroid: "Android 8.0+",
-        updated: "Dec 2026",
-        lastChecked: "29 Dec 2026",
-        order: 10,
-        category: "Casual Hub",
-        tags: ["Popular", "Recently Updated"],
-        updateFreq: "Bi-Weekly",
-        buildType: "Modular APK",
-        downloadUrl: "#download-yono-arcade",
-        summary: "Multi-mode casual hub that loads individual game modules on demand to conserve internal storage.",
-        whatsNew: [
-          "Migrated home-screen banners to WebP format, cutting initial load time by ~28%.",
-          "Reduced background cache retention during idle states."
-        ],
-        faqs: [
-          { q: "Why is Yono Arcade 56.8 MB?", a: "It bundles multiple casual game launchers inside one modular package." }
-        ]
-      },
-      {
-        id: "spin-winner",
-        name: "Spin Winner",
-        developer: "WinnerGrid Studios",
-        iconUrl: "",
-        accent: "#1F2937",
-        shape: "circle",
-        version: "v2.5.4",
-        sizeMB: 44.8,
-        minAndroid: "Android 8.0+",
-        updated: "Dec 2026",
-        lastChecked: "29 Dec 2026",
-        order: 9,
-        category: "Casual",
-        tags: ["Popular", "Recently Updated"],
-        updateFreq: "Monthly",
-        buildType: "Standard APK",
-        downloadUrl: "#download-spin-winner",
-        summary: "Minimalist casual Android client focused on quick cold starts and low battery consumption.",
-        whatsNew: [
-          "Fixed delayed notification delivery on Android 15 devices.",
-          "Added battery-saver frame pacing for extended sessions."
-        ],
-        faqs: [
-          { q: "Can I install v2.5.4 over my older build?", a: "Yes, installing directly over v2.4.9 preserves local preferences." }
-        ]
-      },
-      {
-        id: "rummy-gold-pro",
-        name: "Rummy Gold Pro",
-        developer: "GoldDeck Networks",
-        iconUrl: "",
-        accent: "#92400E",
-        shape: "card",
-        version: "v3.1.2",
-        sizeMB: 48.5,
-        minAndroid: "Android 7.0+",
-        updated: "Dec 2026",
-        lastChecked: "28 Dec 2026",
-        order: 8,
-        category: "Card & Strategy",
-        tags: ["Popular"],
-        updateFreq: "Monthly",
-        buildType: "Standard APK",
-        downloadUrl: "#download-rummy-gold-pro",
-        summary: "Broad-compatibility card client supporting older Android 7.0 devices with crisp high-contrast cards.",
-        whatsNew: [
-          "Renewed TLS/SSL transport certificates for 2027.",
-          "Improved low-bandwidth table synchronization."
-        ],
-        faqs: [
-          { q: "Does Rummy Gold Pro work on Android 7.0?", a: "Yes, v3.1.2 officially supports Android 7.0 and above." }
-        ]
-      },
-      {
-        id: "slots-master",
-        name: "Slots Master",
-        developer: "MasterPlay Labs",
-        iconUrl: "",
-        accent: "#4C1D95",
-        shape: "bars",
-        version: "v1.9.6",
-        sizeMB: 52.4,
-        minAndroid: "Android 8.0+",
-        updated: "Dec 2026",
-        lastChecked: "28 Dec 2026",
-        order: 7,
-        category: "Casual Hub",
-        tags: ["New Releases"],
-        updateFreq: "Monthly",
-        buildType: "Standard APK",
-        downloadUrl: "#download-slots-master",
-        summary: "Compact arcade-style casual client with updated winter UI assets and smooth 60fps animations.",
-        whatsNew: [
-          "Introduced cleaner settings drawer with one-tap cache clear.",
-          "Optimized audio asset compression."
-        ],
-        faqs: [
-          { q: "How much free storage is recommended?", a: "Keep at least 200 MB free before installing." }
-        ]
-      },
-      {
-        id: "ever-777",
-        name: "Ever 777",
-        developer: "EverPlay SoftTech",
-        iconUrl: "",
-        accent: "#9A3412",
-        shape: "diamond",
-        version: "v1.9.3",
-        sizeMB: 49.4,
-        minAndroid: "Android 8.0+",
-        updated: "Dec 2026",
-        lastChecked: "27 Dec 2026",
-        order: 6,
-        category: "Casual",
-        tags: ["New Releases", "Recently Updated"],
-        updateFreq: "Monthly",
-        buildType: "Standard APK",
-        downloadUrl: "#download-ever-777",
-        summary: "All-in-one casual mini-game client with fast navigation and compressed WebP lobby graphics.",
-        whatsNew: [
-          "Refreshed home navigation bar for single-hand thumb reach.",
-          "Fixed minor font scaling clipping on compact screens."
-        ],
-        faqs: [
-          { q: "What is the minimum RAM requirement?", a: "2 GB RAM or higher is recommended." }
-        ]
-      },
-      {
-        id: "hi-rummy",
-        name: "Hi Rummy",
-        developer: "HiCard Technologies",
-        iconUrl: "",
-        accent: "#065F46",
-        shape: "shield",
-        version: "v2.1.5",
-        sizeMB: 43.9,
-        minAndroid: "Android 7.1+",
-        updated: "Dec 2026",
-        lastChecked: "26 Dec 2026",
-        order: 5,
-        category: "Card & Strategy",
-        tags: ["New Releases", "Lite Builds"],
-        updateFreq: "Bi-Monthly",
-        buildType: "Lite APK",
-        downloadUrl: "#download-hi-rummy",
-        summary: "Compact 43.9 MB card build engineered for budget smartphones and minimal background data usage.",
-        whatsNew: [
-          "Trimmed unused localization files to reduce installer footprint.",
-          "Faster table-join transition animations."
-        ],
-        faqs: [
-          { q: "Is Hi Rummy suitable for low-storage phones?", a: "Yes, its 43.9 MB Lite APK is designed for compact storage." }
-        ]
-      },
-      {
-        id: "joy-rummy",
-        name: "Joy Rummy",
-        developer: "JoyDeck Studios",
-        iconUrl: "",
-        accent: "#0F766E",
-        shape: "circle",
-        version: "v1.8.4",
-        sizeMB: 41.6,
-        minAndroid: "Android 7.1+",
-        updated: "Dec 2026",
-        lastChecked: "25 Dec 2026",
-        order: 4,
-        category: "Card & Strategy",
-        tags: ["Lite Builds"],
-        updateFreq: "Bi-Monthly",
-        buildType: "Lite APK",
-        downloadUrl: "#download-joy-rummy",
-        summary: "Our smallest verified listing at 41.6 MB, prioritizing oversized legible card fonts and zero clutter.",
-        whatsNew: [
-          "Improved touch target spacing on 6-inch screens.",
-          "Reduced cold-start RAM usage by 14%."
-        ],
-        faqs: [
-          { q: "Why is Joy Rummy smaller than other builds?", a: "It omits heavy animated banners in favor of a lightweight UI." }
-        ]
-      },
-      {
-        id: "max-rummy",
-        name: "Max Rummy",
-        developer: "MaxDeck Interactive",
-        iconUrl: "",
-        accent: "#3730A3",
-        shape: "card",
-        version: "v2.4.1",
-        sizeMB: 52.3,
-        minAndroid: "Android 8.0+",
-        updated: "Dec 2026",
-        lastChecked: "24 Dec 2026",
-        order: 3,
-        category: "Card & Strategy",
-        tags: ["New Releases"],
-        updateFreq: "Monthly",
-        buildType: "Standard APK",
-        downloadUrl: "#download-max-rummy",
-        summary: "High-contrast card client designed for 6.5-inch+ AMOLED displays with crisp gesture controls.",
-        whatsNew: [
-          "Added built-in cache cleaner under Settings > Storage.",
-          "Updated card typography for high-DPI screens."
-        ],
-        faqs: [
-          { q: "What is the verified size of Max Rummy v2.4.1?", a: "The package size is 52.3 MB." }
-        ]
-      },
-      {
-        id: "ok-rummy",
-        name: "OK Rummy",
-        developer: "OK Card Networks",
-        iconUrl: "",
-        accent: "#115E59",
-        shape: "hex",
-        version: "v3.0.8",
-        sizeMB: 45.6,
-        minAndroid: "Android 7.0+",
-        updated: "Dec 2026",
-        lastChecked: "22 Dec 2026",
-        order: 2,
-        category: "Card & Strategy",
-        tags: ["Popular", "Lite Builds"],
-        updateFreq: "Monthly",
-        buildType: "Standard APK",
-        downloadUrl: "#download-ok-rummy",
-        summary: "Reliable, low-footprint card client with broad compatibility down to Android 7.0 handsets.",
-        whatsNew: [
-          "Patched minor audio stutter after incoming phone calls.",
-          "Updated in-app help documentation."
-        ],
-        faqs: [
-          { q: "Does OK Rummy support Android 7.0?", a: "Yes, Android 7.0 and higher are supported." }
-        ]
-      },
-      {
-        id: "spin-crush",
-        name: "Spin Crush",
-        developer: "CrushPlay Technologies",
-        iconUrl: "",
-        accent: "#0E7490",
-        shape: "bars",
-        version: "v2.0.5",
-        sizeMB: 42.9,
-        minAndroid: "Android 8.0+",
-        updated: "Dec 2026",
-        lastChecked: "20 Dec 2026",
+        updated: "Jan 2027",
+        lastChecked: "01 Jan 2027",
         order: 1,
-        category: "Casual",
-        tags: ["Lite Builds", "New Releases"],
-        updateFreq: "Bi-Monthly",
-        buildType: "Lite APK",
-        downloadUrl: "#download-spin-crush",
-        summary: "Streamlined casual client with responsive tablet scaling and minimal storage overhead.",
+        category: "Card & Strategy",
+        tags: ["Popular", "New Releases"],
+        updateFreq: "Monthly",
+        buildType: "Standard APK",
+        downloadUrl: "https://your-real-download-link.com",
+        summary: "Short factual description of the Android app build.",
         whatsNew: [
-          "Fixed wide-screen layout overlap on Android tablets.",
-          "Optimized initial splash screen load."
+          "Initial verified build added to YonoRummyOne."
         ],
         faqs: [
-          { q: "Does Spin Crush work on Android tablets?", a: "Yes, v2.0.5 includes responsive tablet layout adjustments." }
+          { q: "What is the verified APK size?", a: "The verified package measures 45.0 MB." }
         ]
       }
+      */
     ];
 
+    /**
+     * =========================================================================
+     * CHANGELOG_DATA — JAISE-JAISE APPS UPDATE HON, YAHAN LOG ADD KAREIN
+     * =========================================================================
+     */
+    const CHANGELOG_DATA = [
+      /*
+      {
+        appId: "app-slug-1",
+        appName: "App Ka Asli Naam",
+        from: "v1.0.0",
+        to: "v1.1.0",
+        size: "45.0 MB",
+        date: "01 Jan 2027",
+        type: "Major Builds", // "Major Builds" or "Bug Fixes"
+        note: "Performance improvements and Android 15 compatibility patch."
+      }
+      */
+    ];
+
+    /**
+     * =========================================================================
+     * NEWS_DATA — EVERGREEN GUIDES & DEVICE SAFETY ADVISORIES (READY DAY 1)
+     * =========================================================================
+     */
     const NEWS_DATA = [
       {
-        id: "dec-2026-build-audit",
-        featured: true,
-        category: "App Updates",
-        title: "December 2026 Build Audit: Smaller WebP Packages & Android 15 Stability Fixes",
-        summary: "Our desk tracked 12 Android app builds this month—documenting a clear shift toward compressed WebP lobby assets, sub-50 MB Lite builds, and patches for Android 14/15 orientation freezes.",
-        author: "AppIndex Research Desk",
-        date: "30 Dec 2026",
-        readTime: "4 min read",
-        takeaways: [
-          "Base APK sizes across 12 tracked builds remained compact between 41.6 MB and 56.8 MB.",
-          "Yono Arcade v4.1.0 and Ever 777 v1.9.3 adopted WebP graphics, cutting 4G lobby load times by ~28%.",
-          "Spin 101 v3.4.2 and Spin Winner v2.5.4 specifically address Android 15 orientation and push-alert bugs."
-        ],
-        bodyHtml: `
-          <p>Throughout December 2026, our editorial desk logged version transitions across twelve widely searched Indian card and casual Android clients. Rather than inflating packages with heavy promotional graphics, publishers focused on storage efficiency and Android 15 compatibility.</p>
-          <h3>1. WebP Assets Cut Mobile Data Overhead</h3>
-          <p>Multiple publishers replaced legacy PNG lobby artwork with compressed WebP images. On standard 4G connections, home-screen rendering became noticeably faster while keeping base installers well under 57 MB.</p>
-          <h3>2. Android 14 &amp; 15 Compatibility Patches</h3>
-          <p>Users on newer Android handsets previously reported occasional screen freezes when rotating displays or delayed push notifications. Releases like Spin 101 (v3.4.2) and Spin Winner (v2.5.4) directly patch these OS-level edge cases.</p>
-          <h3>3. Pre-Update Verification Routine</h3>
-          <ul>
-            <li>Check the version string and MB size in our directory before opening a downloaded APK.</li>
-            <li>Install updates directly over your existing build to keep local preferences intact.</li>
-            <li>Avoid modified packages circulated in unverified messaging groups.</li>
-          </ul>
-        `
-      },
-      {
         id: "apk-size-verification-guide",
+        featured: true,
         category: "Guides",
         title: "How to Verify APK File Sizes & Permissions Before Installing on Android",
-        summary: "A practical 3-step routine to confirm an Android package matches official release metadata.",
-        author: "Rohan Verma, Tech Desk",
-        date: "29 Dec 2026",
+        summary: "A practical 3-step routine to confirm an Android package matches official release metadata before you tap install.",
+        author: "YonoRummyOne Tech Desk",
+        date: "31 Dec 2026",
         readTime: "3 min read",
         takeaways: [
-          "Authentic card & casual APKs typically measure 40–58 MB; tiny 2–5 MB files are often adware wrappers.",
-          "Standard gaming clients never require Contacts, SMS, or Accessibility permissions.",
+          "Authentic card & casual APKs typically measure 40–60 MB; tiny 2–5 MB files are often adware wrappers.",
+          "Standard gaming clients never require Contacts, SMS reading, or Accessibility permissions.",
           "Keep Google Play Protect enabled to scan sideloaded APKs automatically."
         ],
         bodyHtml: `
           <p>Checking basic file metadata before tapping Install takes less than 20 seconds and prevents most common Android security issues.</p>
-          <h3>Check the File Size First</h3>
+          <h3>1. Check the File Size First</h3>
           <p>Compare the downloaded file in your Downloads folder against the MB figure listed in our Technical Specifications table. A 46 MB app should never download as a 3 MB file.</p>
-          <h3>Audit Requested Permissions</h3>
+          <h3>2. Audit Requested Permissions</h3>
           <p>Network access and local cache storage are normal. Immediately deny requests for SMS reading, Contacts, or Accessibility Services.</p>
+          <h3>3. Keep Play Protect Active</h3>
+          <ul>
+            <li>Never disable Google Play Protect permanently while installing third-party builds.</li>
+            <li>Download updates only from verified links rather than random forwarded messages.</li>
+          </ul>
         `
       },
       {
@@ -1149,13 +866,13 @@
         category: "Device Safety",
         title: "Device & Account Safety Advisory: Spotting Fake Support Numbers",
         summary: "Essential digital hygiene rules to protect your OTPs, UPI PIN, and mobile number from impersonators.",
-        author: "AppIndex Safety Desk",
-        date: "28 Dec 2026",
+        author: "YonoRummyOne Safety Desk",
+        date: "30 Dec 2026",
         readTime: "3 min read",
         takeaways: [
           "Never enter your UPI PIN to 'receive' money—UPI PINs are strictly for sending funds.",
           "Ignore customer-support phone numbers posted in public comment sections or random groups.",
-          "Informational directories like AppIndex cannot access or modify third-party accounts."
+          "Informational directories like YonoRummyOne cannot access or modify third-party accounts."
         ],
         bodyHtml: `
           <p>Impersonation scams frequently rely on fake helpline numbers posted on social media. Following three simple habits keeps your device and financial accounts protected.</p>
@@ -1168,30 +885,12 @@
         `
       },
       {
-        id: "spin-101-v342-notes",
-        category: "App Updates",
-        title: "Spin 101 v3.4.2 Release Breakdown: 2.4 MB Smaller Build & Android 15 Fix",
-        summary: "Detailed look at what changed between v3.3.8 and v3.4.2, plus who should update immediately.",
-        author: "AppIndex Build Tracker",
-        date: "27 Dec 2026",
-        readTime: "2 min read",
-        takeaways: [
-          "Version jumped from v3.3.8 to v3.4.2 with a 46.2 MB installer.",
-          "Resolves orientation freeze on Android 14/15 and improves 4G-to-Wi-Fi handoff."
-        ],
-        bodyHtml: `
-          <p>Spin Interactive India released Spin 101 v3.4.2 in late December 2026. The build trims 2.4 MB from the previous package and resolves an orientation freeze reported on Android 14 and 15 devices.</p>
-          <h3>Upgrade Recommendation</h3>
-          <p>Users on Android 14 or 15 should update directly over v3.3.8 without uninstalling.</p>
-        `
-      },
-      {
         id: "fix-android-cache-crashes",
         category: "Guides",
         title: "Fixing Black Screen & Loading Freezes After an Android App Update",
         summary: "How clearing App Cache (without wiping data) resolves most post-update launch freezes.",
-        author: "Rohan Verma, Tech Desk",
-        date: "25 Dec 2026",
+        author: "YonoRummyOne Tech Desk",
+        date: "29 Dec 2026",
         readTime: "2 min read",
         takeaways: [
           "Clearing App Cache (not Clear Storage) fixes most post-update loading stalls.",
@@ -1213,8 +912,8 @@
         category: "Device Safety",
         title: "Why You Should Revoke 'Install Unknown Apps' Right After Setup",
         summary: "A 10-second Android privacy habit that prevents accidental background installs from mobile browsers.",
-        author: "AppIndex Safety Desk",
-        date: "23 Dec 2026",
+        author: "YonoRummyOne Safety Desk",
+        date: "28 Dec 2026",
         readTime: "2 min read",
         takeaways: [
           "Leaving browser install permissions permanently enabled increases accidental install risks.",
@@ -1226,28 +925,19 @@
       }
     ];
 
-    const CHANGELOG_DATA = [
-      { appId: "spin-101", appName: "Spin 101", from: "v3.3.8", to: "v3.4.2", size: "46.2 MB", date: "30 Dec 2026", type: "Bug Fixes", note: "Fixed Android 14/15 orientation freeze; trimmed 2.4 MB from APK." },
-      { appId: "jaiho-rummy", appName: "Jaiho Rummy", from: "v2.8.1", to: "v2.9.0", size: "51.0 MB", date: "30 Dec 2026", type: "Major Builds", note: "Added Hindi & English UI toggle and 90Hz/120Hz card-sorting polish." },
-      { appId: "yono-arcade", appName: "Yono Arcade", from: "v4.0.4", to: "v4.1.0", size: "56.8 MB", date: "29 Dec 2026", type: "Major Builds", note: "Switched lobby artwork to WebP, improving 4G load speed by ~28%." },
-      { appId: "spin-winner", appName: "Spin Winner", from: "v2.4.9", to: "v2.5.4", size: "44.8 MB", date: "29 Dec 2026", type: "Bug Fixes", note: "Resolved delayed push notifications on Android 15; battery-saver mode." },
-      { appId: "rummy-gold-pro", appName: "Rummy Gold Pro", from: "v3.0.9", to: "v3.1.2", size: "48.5 MB", date: "28 Dec 2026", type: "Bug Fixes", note: "Renewed TLS/SSL certificates and improved low-bandwidth reconnects." },
-      { appId: "ever-777", appName: "Ever 777", from: "v1.8.7", to: "v1.9.3", size: "49.4 MB", date: "27 Dec 2026", type: "Major Builds", note: "Refreshed single-hand navigation bar and fixed compact screen font clipping." }
-    ];
-
     const FAQ_DATA = [
-      { category: "Safety & Legal", q: "Does AppIndex host or operate any of the listed apps?", a: "No. AppIndex is strictly an independent informational app directory and editorial tech portal. We do not host game servers, manage user accounts, or operate any real-money gaming services." },
+      { category: "Safety & Legal", q: "Does YonoRummyOne host or operate any of the listed apps?", a: "No. YonoRummyOne is strictly an independent informational app directory and editorial tech portal. We do not host game servers, manage user accounts, or operate any real-money gaming services." },
       { category: "Downloads & APK", q: "How can I verify an APK file before installing it on Android?", a: "Compare the downloaded file size (in MB) and version string against our Technical Specifications table, keep Google Play Protect active, and revoke browser install permissions right after setup." },
       { category: "Updates", q: "How do I update an existing app without losing local settings?", a: "Download the newer version build with matching package metadata and install it directly over your current version rather than uninstalling first." },
       { category: "Updates", q: "How often is the Live Version Changelog updated?", a: "Our editorial desk manually checks public release builds and logs version transitions, file size changes, and release notes in the Live Version Changelog." },
       { category: "Downloads & APK", q: "Why does an APK say 'App not installed' on my phone?", a: "This usually happens when internal storage is under 200 MB, your Android version is below the minimum requirement, or a conflicting modified package is already installed." },
-      { category: "Safety & Legal", q: "Can AppIndex help with my third-party app login or account issue?", a: "No. Because we are an independent informational directory, we have zero access to third-party accounts. Always contact support inside the official application." }
+      { category: "Safety & Legal", q: "Can YonoRummyOne help with my third-party app login or account issue?", a: "No. Because we are an independent informational directory, we have zero access to third-party accounts. Always contact support inside the official application." }
     ];
 
     const INFO_PAGES = {
       about: {
         title: "About Us",
-        updated: "Updated: 30 Dec 2026",
+        updated: "Updated: 31 Dec 2026",
         html: `
           <p><strong>${SITE_CONFIG.siteName}</strong> is an independent Indian app information directory, APK version tracker, and editorial tech portal.</p>
           <p>Our goal is straightforward: publish accurate version strings, verified file sizes, side-by-side technical comparisons, and plain-language Android safety guides without promotional clutter or fake ratings.</p>
@@ -1255,7 +945,7 @@
       },
       contact: {
         title: "Contact Us",
-        updated: "Updated: 30 Dec 2026",
+        updated: "Updated: 31 Dec 2026",
         html: `
           <p>Spotted an outdated version number, broken link, or have a technical report tip? Contact our editorial desk:</p>
           <div class="p-3.5 rounded-lg bg-paper border border-hairline flex items-center justify-between gap-3">
@@ -1270,7 +960,7 @@
       },
       editorial: {
         title: "Editorial Policy",
-        updated: "Updated: 30 Dec 2026",
+        updated: "Updated: 31 Dec 2026",
         html: `
           <p>Every listing on <strong>${SITE_CONFIG.siteName}</strong> is maintained independently. We do not accept payment to alter version metadata, inflate rankings, or publish synthetic user star ratings.</p>
           <p>Version numbers, file sizes, and Android requirements are manually checked against public release notes and logged transparently in our Live Version Changelog.</p>
@@ -1278,7 +968,7 @@
       },
       privacy: {
         title: "Privacy Policy",
-        updated: "Updated: 30 Dec 2026",
+        updated: "Updated: 31 Dec 2026",
         html: `
           <p><strong>${SITE_CONFIG.siteName}</strong> respects your privacy. No account registration, login, or financial information is required to browse our directory, use the comparator, or read editorial reports.</p>
           <p>External links direct you to third-party websites governed by their own privacy policies. Always review a third-party publisher's policy before downloading files or creating accounts.</p>
@@ -1286,7 +976,7 @@
       },
       disclaimer: {
         title: "Disclaimer",
-        updated: "Updated: 30 Dec 2026",
+        updated: "Updated: 31 Dec 2026",
         html: `
           <p><strong>Independent Informational Portal Only:</strong> ${SITE_CONFIG.siteName} is strictly an informational app directory and tech news publication. We do not own, host, or operate any real-money gaming, betting, or gambling services.</p>
           <p>All app names, logos, and trademarks belong to their respective owners. Readers are responsible for checking local Indian state laws before using any third-party gaming application (18+).</p>
@@ -1294,7 +984,7 @@
       },
       dmca: {
         title: "Report / DMCA",
-        updated: "Updated: 30 Dec 2026",
+        updated: "Updated: 31 Dec 2026",
         html: `
           <p>We respect intellectual property rights. Official developers or authorized representatives may request listing corrections or removal by emailing:</p>
           <div class="p-3.5 rounded-lg bg-paper border border-hairline flex items-center justify-between gap-3">
@@ -1317,6 +1007,8 @@
     let activeChangelogFilter = "All Updates";
     let activeFaqCategory = "All";
     let bannerDismissed = false;
+    let showAllApps = false;
+    const INITIAL_APP_LIMIT = 8;
 
     // =========================================================================
     // INIT BRANDING
@@ -1332,7 +1024,7 @@
     }
 
     // =========================================================================
-    // 2. RENDER TOP BANNER SLOT (WITH DISMISS OPTION)
+    // 2. RENDER TOP BANNER SLOT
     // =========================================================================
     function renderBanner() {
       const slot = document.getElementById("bannerSlot");
@@ -1375,7 +1067,7 @@
             </div>
 
             <div class="relative z-10 flex items-center gap-2 self-start sm:self-auto shrink-0">
-              <a href="${BANNER_CONFIG.linkUrl || '#changelog'}" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-subtle text-ink text-xs font-bold transition">
+              <a href="${BANNER_CONFIG.linkUrl || '#guides'}" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-subtle text-ink text-xs font-bold transition whitespace-nowrap">
                 ${BANNER_CONFIG.ctaText}
               </a>
               <button onclick="dismissBanner()" aria-label="Dismiss announcement" class="p-1.5 rounded-lg text-[#9CA3AF] hover:text-white hover:bg-white/10 transition">
@@ -1412,7 +1104,7 @@
       };
       const svgFallback = `
         <svg viewBox="0 0 48 48" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <rect width="48" height="48" fill="${app.accent}"/>
+          <rect width="48" height="48" fill="${app.accent || '#0B5D46'}"/>
           ${shapes[app.shape] || shapes.diamond}
           <text x="24" y="29.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" letter-spacing="-0.5">${initials}</text>
         </svg>
@@ -1430,10 +1122,11 @@
     }
 
     // =========================================================================
-    // 3. RENDER TOP APPS DIRECTORY
+    // 3. RENDER TOP APPS DIRECTORY (WITH EMPTY STATE & SHOW MORE PAGINATION)
     // =========================================================================
     function selectAppCategory(cat) {
       activeAppCategory = cat;
+      showAllApps = false;
       document.querySelectorAll(".cat-pill").forEach(btn => {
         const isActive = btn.dataset.cat === cat;
         btn.className = isActive
@@ -1443,14 +1136,22 @@
       renderAppsDirectory();
     }
 
+    function toggleShowAllApps() {
+      showAllApps = !showAllApps;
+      renderAppsDirectory();
+    }
+
     function renderAppsDirectory() {
       const sortMode = document.getElementById("sortAppsSelect").value;
+      const container = document.getElementById("appsContainer");
+      const paginationSlot = document.getElementById("appsPaginationSlot");
+
       let filtered = APPS_DATA.filter(app =>
         activeAppCategory === "All Apps" || (app.tags && app.tags.includes(activeAppCategory))
       );
 
       if (sortMode === "latest") {
-        filtered.sort((a, b) => b.order - a.order);
+        filtered.sort((a, b) => (b.order || 0) - (a.order || 0));
       } else if (sortMode === "size") {
         filtered.sort((a, b) => a.sizeMB - b.sizeMB);
       } else if (sortMode === "alpha") {
@@ -1459,9 +1160,43 @@
 
       document.getElementById("liveAppCounter").textContent = `${filtered.length} ${filtered.length === 1 ? "app" : "apps"}`;
 
-      document.getElementById("appsContainer").innerHTML = filtered.map(app => `
+      if (APPS_DATA.length === 0) {
+        paginationSlot.classList.add("hidden");
+        container.innerHTML = `
+          <div class="lg:col-span-3 bg-surface border border-hairline rounded-xl p-7 sm:p-10 text-center">
+            <div class="w-11 h-11 rounded-xl bg-emerald-tint border border-emerald-editorial/15 flex items-center justify-center text-emerald-editorial mx-auto mb-3.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink">Verified Listings Coming Soon</h2>
+            <p class="text-xs sm:text-sm text-secondary mt-2 max-w-lg mx-auto leading-relaxed">
+              <strong>${SITE_CONFIG.siteName}</strong> is live and being populated with manually verified Android builds, accurate MB sizes, and release notes. Check back shortly or read our device safety handbook below.
+            </p>
+            <div class="mt-5 flex items-center justify-center gap-2.5 flex-wrap">
+              <a href="#guides" class="px-4 py-2 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-bold transition">Read Install Handbook</a>
+              <a href="#news" class="px-4 py-2 rounded-lg border border-hairline bg-paper hover:bg-subtle text-ink text-xs font-semibold transition">Browse Editorial Reports</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        paginationSlot.classList.add("hidden");
+        container.innerHTML = `
+          <div class="lg:col-span-3 bg-surface border border-hairline rounded-xl p-6 text-center">
+            <p class="text-sm font-semibold text-ink">No apps in "${activeAppCategory}" yet.</p>
+            <button onclick="selectAppCategory('All Apps')" class="mt-3 px-3.5 py-1.5 rounded-lg bg-ink text-white text-xs font-bold hover:bg-emerald-editorial transition">View All Apps</button>
+          </div>
+        `;
+        return;
+      }
+
+      const visibleList = showAllApps ? filtered : filtered.slice(0, INITIAL_APP_LIMIT);
+
+      container.innerHTML = visibleList.map(app => `
         <article class="bg-surface border border-hairline rounded-xl p-3 sm:p-4 hover:border-[#C5C9D2] transition-colors flex flex-col justify-between gap-3">
-          <!-- Top Row: Icon + Name + Mobile Actions -->
           <div class="flex items-center justify-between gap-3">
             <div onclick="openAppDetailModal('${app.id}')" class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
               ${renderAppIcon(app, "w-11 h-11 sm:w-12 sm:h-12")}
@@ -1471,14 +1206,12 @@
               </div>
             </div>
 
-            <!-- Mobile Compact Buttons -->
             <div class="flex lg:hidden items-center gap-1.5 shrink-0">
-              <button onclick="openAppDetailModal('${app.id}')" class="px-2.5 py-1.5 rounded-lg border border-hairline bg-paper text-ink text-xs font-semibold">Details</button>
-              <a href="${app.downloadUrl}" onclick="handleDownloadClick(event, '${app.name}', '${app.downloadUrl}')" class="px-3 py-1.5 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-bold transition">Download</a>
+              <button onclick="openAppDetailModal('${app.id}')" class="px-2.5 py-1.5 rounded-lg border border-hairline bg-paper text-ink text-xs font-semibold whitespace-nowrap">Details</button>
+              <a href="${app.downloadUrl}" onclick="handleDownloadClick(event, '${app.name}', '${app.downloadUrl}')" class="px-3 py-1.5 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-bold transition whitespace-nowrap">Download</a>
             </div>
           </div>
 
-          <!-- Dedicated Monospace Technical Strip Under Every App -->
           <div class="px-2.5 py-1.5 rounded-lg bg-paper border border-hairline font-mono text-[10px] sm:text-[11px] text-secondary flex items-center flex-wrap gap-x-2 gap-y-1">
             <span class="font-semibold text-ink">${app.version}</span>
             <span class="text-hairline">|</span>
@@ -1489,7 +1222,6 @@
             <span class="text-muted hidden sm:inline">Updated ${app.updated}</span>
           </div>
 
-          <!-- Desktop Footer Actions -->
           <div class="hidden lg:grid grid-cols-2 gap-2 pt-1">
             <button onclick="openAppDetailModal('${app.id}')" class="py-2 px-3 rounded-lg border border-hairline bg-surface hover:bg-subtle text-ink text-xs font-bold transition">
               Details
@@ -1500,13 +1232,45 @@
           </div>
         </article>
       `).join("");
+
+      if (filtered.length > INITIAL_APP_LIMIT) {
+        paginationSlot.classList.remove("hidden");
+        paginationSlot.innerHTML = `
+          <button onclick="toggleShowAllApps()" class="px-5 py-2.5 rounded-lg border border-hairline bg-surface hover:bg-subtle text-xs font-bold text-ink transition">
+            ${showAllApps ? "Show Fewer Apps" : `Show All ${filtered.length} Apps`}
+          </button>
+        `;
+      } else {
+        paginationSlot.classList.add("hidden");
+      }
     }
 
     // =========================================================================
-    // 4A. INTERACTIVE SIDE-BY-SIDE APP COMPARATOR
+    // 4A. INTERACTIVE SIDE-BY-SIDE APP COMPARATOR (MOBILE-FRIENDLY)
     // =========================================================================
     function initComparatorSelects() {
-      const defaults = ["spin-101", "jaiho-rummy", "yono-arcade"];
+      const emptyBox = document.getElementById("comparatorEmptyState");
+      const controlsWrap = document.getElementById("comparatorControlsWrap");
+      const diffLabel = document.getElementById("highlightDiffLabel");
+
+      if (APPS_DATA.length < 2) {
+        emptyBox.classList.remove("hidden");
+        controlsWrap.classList.add("hidden");
+        diffLabel.classList.add("hidden");
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+      controlsWrap.classList.remove("hidden");
+      diffLabel.classList.remove("hidden");
+
+      const isMobile = window.innerWidth < 640;
+      const defaults = [
+        APPS_DATA[0]?.id || "",
+        APPS_DATA[1]?.id || "",
+        !isMobile && APPS_DATA[2] ? APPS_DATA[2].id : ""
+      ];
+
       [0, 1, 2].forEach(idx => {
         const sel = document.getElementById(`compareSelect${idx}`);
         let optionsHtml = idx === 2 ? `<option value="">— None (Compare 2) —</option>` : "";
@@ -1517,6 +1281,8 @@
     }
 
     function renderComparator() {
+      if (APPS_DATA.length < 2) return;
+
       const ids = [
         document.getElementById("compareSelect0").value,
         document.getElementById("compareSelect1").value,
@@ -1537,14 +1303,14 @@
 
       let html = `
         <tr class="bg-paper/60">
-          <th class="py-3.5 px-4 text-[11px] font-bold uppercase tracking-wider text-muted w-40">Specification</th>
+          <th class="py-3.5 px-3 sm:px-4 text-[11px] font-bold uppercase tracking-wider text-muted w-32 sm:w-40">Specification</th>
           ${selectedApps.map(a => `
-            <th class="py-3.5 px-4">
-              <div class="flex items-center gap-2.5">
-                ${renderAppIcon(a, "w-8 h-8")}
-                <div>
-                  <p class="text-xs sm:text-sm font-bold text-ink">${a.name}</p>
-                  <p class="text-[10px] font-normal text-muted">${a.developer}</p>
+            <th class="py-3.5 px-3 sm:px-4 min-w-[130px]">
+              <div class="flex items-center gap-2">
+                ${renderAppIcon(a, "w-7 h-7 sm:w-8 sm:h-8")}
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold text-ink truncate">${a.name}</p>
+                  <p class="text-[10px] font-normal text-muted truncate">${a.developer}</p>
                 </div>
               </div>
             </th>
@@ -1559,9 +1325,9 @@
 
         html += `
           <tr class="${rowBg}">
-            <td class="py-3 px-4 font-semibold text-secondary text-xs">${row.label}</td>
+            <td class="py-3 px-3 sm:px-4 font-semibold text-secondary text-xs">${row.label}</td>
             ${vals.map(v => `
-              <td class="py-3 px-4 ${row.mono ? 'font-mono text-xs font-medium' : 'text-xs sm:text-sm'} text-ink">
+              <td class="py-3 px-3 sm:px-4 ${row.mono ? 'font-mono text-xs font-medium' : 'text-xs sm:text-sm'} text-ink">
                 ${v}
               </td>
             `).join("")}
@@ -1569,13 +1335,12 @@
         `;
       });
 
-      // Action row
       html += `
         <tr class="bg-paper/40">
-          <td class="py-3.5 px-4 font-semibold text-secondary text-xs">Inspect Build</td>
+          <td class="py-3.5 px-3 sm:px-4 font-semibold text-secondary text-xs">Inspect Build</td>
           ${selectedApps.map(a => `
-            <td class="py-3.5 px-4">
-              <button onclick="openAppDetailModal('${a.id}')" class="px-3 py-1.5 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-bold transition">
+            <td class="py-3.5 px-3 sm:px-4">
+              <button onclick="openAppDetailModal('${a.id}')" class="px-3 py-1.5 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-bold transition whitespace-nowrap">
                 Open Details
               </button>
             </td>
@@ -1611,7 +1376,7 @@
       if (lead) {
         leadSlot.innerHTML = `
           <article onclick="openArticleModal('${lead.id}')" class="bg-surface border border-hairline rounded-xl overflow-hidden hover:border-[#C5C9D2] transition-colors cursor-pointer flex flex-col justify-between w-full group">
-            <div class="relative bg-charcoal p-6 sm:p-7 flex flex-col justify-between min-h-[210px] overflow-hidden">
+            <div class="relative bg-charcoal p-6 sm:p-7 flex flex-col justify-between min-h-[200px] overflow-hidden">
               <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice">
                 <defs>
                   <pattern id="editorialGrid" width="32" height="32" patternUnits="userSpaceOnUse">
@@ -1638,7 +1403,7 @@
           </article>
         `;
       } else {
-        leadSlot.innerHTML = `<div class="p-6 bg-surface border border-hairline rounded-xl text-sm text-muted w-full">No reports found in this category.</div>`;
+        leadSlot.innerHTML = `<div class="p-6 bg-surface border border-hairline rounded-xl text-sm text-muted w-full flex items-center justify-center text-center">No reports published in "${activeNewsCategory}" yet.</div>`;
       }
 
       document.getElementById("newsWireSlot").innerHTML = wire.length
@@ -1653,11 +1418,11 @@
               </h4>
             </article>
           `).join("")
-        : `<p class="py-4 text-xs text-muted">Showing featured report on the left.</p>`;
+        : `<p class="py-4 text-xs text-muted">More reports will appear here as they are published.</p>`;
     }
 
     // =========================================================================
-    // 4C. LIVE VERSION CHANGELOG
+    // 4C. LIVE VERSION CHANGELOG (DESKTOP TABLE + MOBILE CARDS + EMPTY STATE)
     // =========================================================================
     function selectChangelogFilter(filter) {
       activeChangelogFilter = filter;
@@ -1674,6 +1439,20 @@
       const rows = CHANGELOG_DATA.filter(item =>
         activeChangelogFilter === "All Updates" || item.type === activeChangelogFilter
       );
+      const emptyBox = document.getElementById("changelogEmptyState");
+      const tableWrap = document.getElementById("changelogTableWrap");
+      const mobileCards = document.getElementById("changelogMobileCards");
+
+      if (rows.length === 0) {
+        emptyBox.classList.remove("hidden");
+        tableWrap.classList.add("sm:hidden");
+        mobileCards.innerHTML = "";
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+      tableWrap.classList.remove("sm:hidden");
+
       document.getElementById("changelogTableBody").innerHTML = rows.map(item => `
         <tr class="hover:bg-paper/70 transition-colors">
           <td class="py-3 px-4 font-bold text-ink whitespace-nowrap">${item.appName}</td>
@@ -1682,13 +1461,31 @@
             <span class="text-muted mx-1">&rarr;</span>
             <span class="font-semibold text-emerald-editorial">${item.to}</span>
           </td>
-          <td class="py-3 px-4 font-mono text-xs text-secondary whitespace-nowrap hidden sm:table-cell">${item.size}</td>
+          <td class="py-3 px-4 font-mono text-xs text-secondary whitespace-nowrap">${item.size}</td>
           <td class="py-3 px-4 font-mono text-xs text-muted whitespace-nowrap hidden md:table-cell">${item.date}</td>
           <td class="py-3 px-4 text-xs text-secondary min-w-[200px]">${item.note}</td>
           <td class="py-3 px-4 text-right whitespace-nowrap">
             <button onclick="openAppDetailModal('${item.appId}')" class="text-xs font-bold text-emerald-editorial hover:underline">Inspect</button>
           </td>
         </tr>
+      `).join("");
+
+      mobileCards.innerHTML = rows.map(item => `
+        <div class="bg-surface border border-hairline rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-ink">${item.appName}</span>
+            <button onclick="openAppDetailModal('${item.appId}')" class="px-2.5 py-1 rounded-lg bg-emerald-tint text-emerald-editorial text-xs font-bold whitespace-nowrap">Inspect</button>
+          </div>
+          <div class="flex items-center flex-wrap gap-2 font-mono text-[11px]">
+            <span class="text-muted">${item.from} &rarr;</span>
+            <span class="font-semibold text-emerald-editorial">${item.to}</span>
+            <span class="text-hairline">|</span>
+            <span class="text-secondary">${item.size}</span>
+            <span class="text-hairline">|</span>
+            <span class="text-muted">${item.date}</span>
+          </div>
+          <p class="text-xs text-secondary leading-relaxed">${item.note}</p>
+        </div>
       `).join("");
     }
 
@@ -1807,7 +1604,10 @@
     // =========================================================================
     function openAppDetailModal(appId) {
       const app = APPS_DATA.find(a => a.id === appId);
-      if (!app) return;
+      if (!app) {
+        showToast("Listing details are currently unavailable.");
+        return;
+      }
 
       const similar = APPS_DATA.filter(a => a.id !== app.id && a.category === app.category).slice(0, 3);
       document.getElementById("appModalCrumb").textContent = `Apps / ${app.name} (${app.version})`;
@@ -1831,7 +1631,6 @@
 
         <p class="text-xs sm:text-sm text-secondary leading-relaxed">${app.summary}</p>
 
-        <!-- Technical Specifications Table -->
         <div>
           <h3 class="text-[11px] font-bold uppercase tracking-widest text-muted mb-2">Technical Specifications</h3>
           <div class="grid grid-cols-2 border border-hairline rounded-lg overflow-hidden text-xs">
@@ -1855,15 +1654,15 @@
           </div>
         </div>
 
-        <!-- What's New Bullet List -->
-        <div class="p-4 rounded-lg bg-emerald-tint border border-emerald-editorial/15">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-editorial mb-2">What's New in This Build</p>
-          <ul class="space-y-1.5 text-xs sm:text-sm text-ink list-disc pl-4">
-            ${app.whatsNew.map(w => `<li>${w}</li>`).join("")}
-          </ul>
-        </div>
+        ${app.whatsNew && app.whatsNew.length ? `
+          <div class="p-4 rounded-lg bg-emerald-tint border border-emerald-editorial/15">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-editorial mb-2">What's New in This Build</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-ink list-disc pl-4">
+              ${app.whatsNew.map(w => `<li>${w}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
 
-        <!-- 3-Step Safe Installation Summary -->
         <div>
           <h3 class="text-sm font-bold text-ink mb-2">3-Step Safe Installation</h3>
           <ol class="space-y-1.5 text-xs sm:text-sm text-secondary list-decimal pl-5">
@@ -1873,7 +1672,6 @@
           </ol>
         </div>
 
-        <!-- App-Specific FAQs -->
         ${app.faqs && app.faqs.length ? `
           <div>
             <h3 class="text-sm font-bold text-ink mb-2">App FAQs</h3>
@@ -1891,7 +1689,6 @@
           </div>
         ` : ""}
 
-        <!-- Similar Apps (Strictly Below Main Content) -->
         ${similar.length ? `
           <div class="pt-4 border-t border-hairline">
             <h3 class="text-[11px] font-bold uppercase tracking-widest text-muted mb-2.5">Similar Apps</h3>
@@ -2025,9 +1822,9 @@
     }
 
     function handleDownloadClick(e, appName, url) {
-      if (url.startsWith("#")) {
+      if (!url || url.startsWith("#")) {
         e.preventDefault();
-        showToast(`Demo link: Set your downloadUrl for ${appName} in APPS_DATA.`);
+        showToast(`Set your downloadUrl for ${appName} in APPS_DATA.`);
       } else {
         showToast(`Opening ${appName} download...`);
       }
@@ -2079,4 +1876,3 @@
   </script>
 </body>
 </html>
-```
