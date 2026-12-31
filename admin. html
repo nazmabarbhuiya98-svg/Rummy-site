@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>YonoRummyOne Portal — Master Administration</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B5D46'/%3E%3Crect x='6' y='6' width='8' height='8' rx='1.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Crect x='18' y='6' width='8' height='8' rx='1.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Crect x='6' y='18' width='8' height='8' rx='1.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M18 22h8M22 18v8' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvas: '#070A0F',
+            panel: '#0F141D',
+            panel2: '#151C28',
+            field: '#0B1018',
+            edge: '#1F2937',
+            brand: {
+              DEFAULT: '#10B981',
+              dark: '#0B5D46',
+              glow: 'rgba(16, 185, 129, 0.14)',
+            },
+            action: '#2563EB',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: #070A0F; color: #F1F5F9; -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .squircle { border-radius: 22%; }
+    .toggle-checkbox:checked + .toggle-track { background-color: #10B981; }
+    .toggle-checkbox:checked + .toggle-track .toggle-dot { transform: translateX(1.25rem); }
+    .preview-prose h2 { font-family: 'Newsreader', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: #FFF; margin: 1.1rem 0 0.45rem; }
+    .preview-prose h3 { font-family: 'Newsreader', Georgia, serif; font-size: 1.1rem; font-weight: 600; color: #E2E8F0; margin: 0.9rem 0 0.35rem; }
+    .preview-prose p { color: #CBD5E1; line-height: 1.7; margin-bottom: 0.75rem; font-size: 0.88rem; }
+    .preview-prose ul, .preview-prose ol { padding-left: 1.25rem; color: #CBD5E1; margin-bottom: 0.75rem; font-size: 0.88rem; }
+    .preview-prose ul { list-style: disc; }
+    .preview-prose ol { list-style: decimal; }
+    .preview-prose strong { color: #FFF; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen pb-24">
+
+  <!-- =========================================================================
+       1. LOGIN / CONNECT VIEW
+       ========================================================================= -->
+  <section id="loginView" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md space-y-5">
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 rounded-2xl bg-brand-dark border border-brand/40 mx-auto flex items-center justify-center shadow-lg shadow-brand/10">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect>
+            <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect>
+            <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect>
+            <path d="M13.5 17.25h7.5M17.25 13.5v7.5"></path>
+          </svg>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <h1 class="font-serif text-2xl font-bold text-white tracking-tight">YonoRummyOne</h1>
+          <span class="px-2 py-0.5 rounded-md bg-brand/15 border border-brand/30 text-brand font-mono text-[10px] font-bold uppercase tracking-wider">PORTAL</span>
+        </div>
+        <p class="text-xs text-slate-400">Master Administration &amp; Single-Push Static Publisher</p>
+      </div>
+
+      <div class="bg-panel border border-edge rounded-2xl p-5 space-y-4 shadow-2xl">
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">GitHub Username *</label>
+            <input id="cfgOwner" type="text" placeholder="e.g., nazmabarbhuiya98-svg" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Repository *</label>
+              <input id="cfgRepo" type="text" value="Rummy-site" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white focus:outline-none focus:border-brand" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Branch</label>
+              <input id="cfgBranch" type="text" value="main" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white focus:outline-none focus:border-brand" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">GitHub Personal Access Token (PAT) *</label>
+            <input id="cfgToken" type="password" placeholder="github_pat_... or ghp_..." class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-brand" />
+            <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">Saved <strong>only inside your phone browser</strong>. Never exposed in public site code.</p>
+          </div>
+        </div>
+
+        <button id="connectBtn" onclick="connectGitHub()" class="w-full py-3 rounded-xl bg-brand hover:bg-emerald-400 text-canvas text-sm font-extrabold transition shadow-lg shadow-brand/15">
+          Connect &amp; Open Master Portal
+        </button>
+
+        <div class="relative py-1">
+          <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-edge"></div></div>
+          <div class="relative flex justify-center"><span class="bg-panel px-2.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Or Test First</span></div>
+        </div>
+
+        <button type="button" onclick="enterDemoMode()" class="w-full py-2.5 rounded-xl bg-panel2 hover:bg-slate-800 border border-edge text-xs font-bold text-slate-200 transition">
+          Open Interactive Demo Preview (No Token Needed)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       2. AUTHENTICATED MASTER SHELL
+       ========================================================================= -->
+  <div id="adminShell" class="hidden">
+
+    <!-- STICKY TOP BAR -->
+    <header class="sticky top-0 z-40 bg-panel/95 backdrop-blur border-b border-edge">
+      <div class="max-w-5xl mx-auto px-3.5 sm:px-5 h-14 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="editorBackBtn" onclick="closeEditor()" class="hidden p-2 rounded-xl bg-field border border-edge text-slate-300 hover:text-white shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 id="topBarTitle" class="text-sm sm:text-base font-extrabold text-white truncate">Dashboard</h1>
+              <span id="connPill" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-brand/15 border border-brand/30 text-[9px] font-mono font-bold text-brand shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>LIVE
+              </span>
+            </div>
+            <p id="topBarSub" class="font-mono text-[10px] text-slate-400 truncate">YonoRummyOne</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Clean & Format Button (Shown in App Editor) -->
+          <button id="editorCleanBtn" onclick="cleanCurrentAppFields()" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs font-bold text-amber-300 hover:bg-amber-500/25 transition">✨ Clean</button>
+          <!-- Single-Push Publish Button -->
+          <button id="topPushBtn" onclick="navigateTo('publish')" class="px-3 py-1.5 rounded-xl bg-field border border-edge text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            <span id="topPushText">Synced</span>
+          </button>
+
+          <!-- Hamburger Master Drawer Button -->
+          <button onclick="openMasterDrawer()" aria-label="Open Master Menu" class="p-2 rounded-xl bg-brand-dark hover:bg-brand text-white transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- QUICK HORIZONTAL TAB PILLS -->
+      <div id="quickNavBar" class="max-w-5xl mx-auto px-3.5 sm:px-5 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button data-nav="dashboard" onclick="navigateTo('dashboard')" class="qnav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-brand text-canvas">Home</button>
+        <button data-nav="apps" onclick="navigateTo('apps')" class="qnav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-field border border-edge text-slate-300">Apps</button>
+        <button data-nav="news" onclick="navigateTo('news')" class="qnav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-field border border-edge text-slate-300">News</button>
+        <button data-nav="banners" onclick="navigateTo('banners')" class="qnav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-field border border-edge text-slate-300">Banners</button>
+        <button data-nav="changelog" onclick="navigateTo('changelog')" class="qnav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-field border border-edge text-slate-300">Changelog</button>
+        <button data-nav="faqs" onclick="navigateTo('faqs')" class="qnav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-field border border-edge text-slate-300">FAQs</button>
+        <button data-nav="publish" onclick="navigateTo('publish')" class="qnav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-field border border-edge text-slate-300">GitHub</button>
+        <button data-nav="settings" onclick="navigateTo('settings')" class="qnav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-field border border-edge text-slate-300">Settings</button>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         FULL-SCREEN MASTER NAVIGATION DRAWER (ZERO FALTU ITEMS — 100% REAL)
+         ======================================================================= -->
+    <div id="masterDrawer" class="fixed inset-0 z-50 hidden bg-canvas/98 backdrop-blur-md flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-4 py-3.5 border-b border-edge flex items-center justify-between bg-panel">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-dark border border-brand/40 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect><path d="M13.5 17.25h7.5M17.25 13.5v7.5"></path></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="drawerBrandName" class="font-serif text-lg font-bold text-white leading-none">YonoRummyOne</span>
+              <span class="px-1.5 py-0.5 rounded bg-brand/15 text-brand font-mono text-[9px] font-bold uppercase tracking-wider">PORTAL</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-0.5">Master Administration</p>
+          </div>
+        </div>
+        <button onclick="closeMasterDrawer()" aria-label="Close menu" class="w-9 h-9 rounded-xl bg-panel2 border border-edge flex items-center justify-center text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Session Status Strip -->
+      <div class="px-4 py-2.5 bg-panel/60 border-b border-edge">
+        <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider mb-1.5">
+          <span class="text-slate-400">ACTIVE SESSION</span>
+          <span id="sessionTimer" class="text-brand font-bold">00:00</span>
+        </div>
+        <div class="h-1 rounded-full bg-edge overflow-hidden"><div class="h-full w-full bg-gradient-to-r from-brand-dark via-brand to-emerald-300 rounded-full"></div></div>
+      </div>
+
+      <!-- Drawer Cards Grid -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-6 max-w-2xl w-full mx-auto">
+        <!-- Group 1 -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Main Management</span>
+            <span class="font-mono text-[10px] text-slate-500">4 items</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button data-dnav="dashboard" onclick="navigateTo('dashboard')" class="dnav-card p-3.5 rounded-xl bg-panel border border-edge text-left flex items-center gap-3 hover:border-brand/50 transition">
+              <div class="w-9 h-9 rounded-lg bg-brand/15 text-brand flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              </div>
+              <div class="min-w-0"><p class="text-xs font-bold text-white truncate">Dashboard</p><p class="text-[10px] text-slate-400 truncate">Overview</p></div>
+            </button>
+
+            <button data-dnav="apps" onclick="navigateTo('apps')" class="dnav-card p-3.5 rounded-xl bg-panel border border-edge text-left flex items-center gap-3 hover:border-brand/50 transition">
+              <div class="w-9 h-9 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+              </div>
+              <div class="min-w-0"><p class="text-xs font-bold text-white truncate">App Catalog</p><p id="dCountApps" class="text-[10px] font-mono text-slate-400">0 apps</p></div>
+            </button>
+
+            <button data-dnav="banners" onclick="navigateTo('banners')" class="dnav-card p-3.5 rounded-xl bg-panel border border-edge text-left flex items-center gap-3 hover:border-brand/50 transition">
+              <div class="w-9 h-9 rounded-lg bg-violet-500/15 text-violet-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>
+              </div>
+              <div class="min-w-0"><p class="text-xs font-bold text-white truncate">Hero Banners</p><p id="dCountBanners" class="text-[10px] font-mono text-slate-400">0 active</p></div>
+            </button>
+
+            <button data-dnav="categories" onclick="navigateTo('categories')" class="dnav-card p-3.5 rounded-xl bg-panel border border-edge text-left flex items-center gap-3 hover:border-brand/50 transition">
+              <div class="w-9 h-9 rounded-lg bg-fuchsia-500/15 text-fuchsia-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="min-w-0"><p class="text-xs font-bold text-white truncate">Categories</p><p id="dCountCats" class="text-[10px] font-mono text-slate-400">0 tags</p></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Group 2 -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Content Editor</span>
+            <span class="font-mono text-[10px] text-slate-500">4 items</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button data-dnav="news" onclick="navigateTo('news')" class="dnav-card p-3.5 rounded-xl bg-panel border border-edge text-left flex items-center gap-3 hover:border-brand/50 transition">
+              <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2"/></svg>
+              </div>
+              <div class="min-w-0"><p class="text-xs font-bold text-white truncate">News Section</p><p id="dCountNews" class="text-[10px] font-mono text-slate-400">0 reports</p></div>
+            </button>
+
+            <button data-dnav="changelog" onclick="navigateTo('changelog')" class="dnav-card p-3.5 rounded-xl bg-panel border border-edge text-left flex items-center gap-3 hover:border-brand/50 transition">
+              <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div class="min-w-0"><p class="text-xs font-bold text-white truncate">Changelog</p><p id="dCountCl" class="text-[10px] font-mono text-slate-400">0 logs</p></div>
+            </button>
+
+            <button data-dnav="faqs" onclick="navigateTo('faqs')" class="dnav-card p-3.5 rounded-xl bg-panel border border-edge text-left flex items-center gap-3 hover:border-brand/50 transition">
+              <div class="w-9 h-9 rounded-lg bg-teal-500/15 text-teal-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3m.08 4h.01"/></svg>
+              </div>
+              <div class="min-w-0"><p class="text-xs font-bold text-white truncate">Website FAQs</p><p id="dCountFaqs" class="text-[10px] font-mono text-slate-400">0 FAQs</p></div>
+            </button>
+
+            <button data-dnav="links" onclick="navigateTo('links')" class="dnav-card p-3.5 rounded-xl bg-panel border border-edge text-left flex items-center gap-3 hover:border-brand/50 transition">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+              </div>
+              <div class="min-w-0"><p class="text-xs font-bold text-white truncate">Links &amp; Policies</p><p class="text-[10px] text-slate-400 truncate">Footer &amp; Legal</p></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Group 3 -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">System &amp; Single-Push Sync</span>
+            <span class="font-mono text-[10px] text-slate-500">2 items</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button data-dnav="publish" onclick="navigateTo('publish')" class="dnav-card p-3.5 rounded-xl bg-panel border border-edge text-left flex items-center gap-3 hover:border-brand/50 transition">
+              <div class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              </div>
+              <div class="min-w-0"><p class="text-xs font-bold text-white truncate">GitHub Sync</p><p id="dPendingText" class="text-[10px] font-mono text-brand truncate">All synced</p></div>
+            </button>
+
+            <button data-dnav="settings" onclick="navigateTo('settings')" class="dnav-card p-3.5 rounded-xl bg-panel border border-edge text-left flex items-center gap-3 hover:border-brand/50 transition">
+              <div class="w-9 h-9 rounded-lg bg-orange-500/15 text-orange-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+              </div>
+              <div class="min-w-0"><p class="text-xs font-bold text-white truncate">Global Settings</p><p class="text-[10px] text-slate-400 truncate">Brand &amp; Domain</p></div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-4 border-t border-edge bg-panel grid grid-cols-2 gap-3 max-w-2xl w-full mx-auto">
+        <button onclick="pullLatestFromGitHub(); closeMasterDrawer();" class="py-2.5 rounded-xl bg-panel2 border border-edge text-xs font-bold text-sky-300 hover:bg-slate-800 flex items-center justify-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Pull Data
+        </button>
+        <button onclick="logoutAdmin()" class="py-2.5 rounded-xl bg-red-500/15 border border-red-500/30 text-xs font-bold text-red-300 hover:bg-red-500/25 flex items-center justify-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          Terminate
+        </button>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         MAIN CONTENT VIEWS
+         ======================================================================= -->
+    <main class="max-w-5xl mx-auto px-3.5 sm:px-5 pt-5">
+
+      <!-- VIEW 1: PLATFORM OVERVIEW (DASHBOARD) -->
+      <section id="view-dashboard" class="space-y-5">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Platform Overview</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Real-time directory status, SEO pages, and single-push GitHub deployment.</p>
+        </div>
+
+        <!-- 4 Real KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <button onclick="navigateTo('apps')" class="bg-panel border border-edge hover:border-brand/50 rounded-2xl p-4 text-left flex items-center justify-between transition">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Live Apps</p>
+              <p id="kpiLiveApps" class="font-mono text-2xl font-extrabold text-white mt-1">0</p>
+              <p id="kpiDraftApps" class="text-[10px] text-slate-500 mt-0.5">0 drafts</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            </div>
+          </button>
+
+          <button onclick="navigateTo('news')" class="bg-panel border border-edge hover:border-brand/50 rounded-2xl p-4 text-left flex items-center justify-between transition">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">News Articles</p>
+              <p id="kpiNews" class="font-mono text-2xl font-extrabold text-white mt-1">0</p>
+              <p id="kpiPinnedNews" class="text-[10px] text-slate-500 mt-0.5">0 pinned</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2"/></svg>
+            </div>
+          </button>
+
+          <button onclick="navigateTo('changelog')" class="bg-panel border border-edge hover:border-brand/50 rounded-2xl p-4 text-left flex items-center justify-between transition">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Changelog Logs</p>
+              <p id="kpiChangelog" class="font-mono text-2xl font-extrabold text-white mt-1">0</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">Version ledger</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </button>
+
+          <button onclick="navigateTo('faqs')" class="bg-panel border border-edge hover:border-brand/50 rounded-2xl p-4 text-left flex items-center justify-between transition">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Website FAQs</p>
+              <p id="kpiFaqs" class="font-mono text-2xl font-extrabold text-white mt-1">0</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">Schema active</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-brand/15 text-brand flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3m.08 4h.01"/></svg>
+            </div>
+          </button>
+        </div>
+
+        <!-- Static Engine & Single-Push Card (100% Real — Matches GitHub + Cloudflare Pages!) -->
+        <div class="bg-panel border border-edge rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-brand/15 border border-brand/30 text-brand flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white">GitHub Single-Push Static Engine</h3>
+                <div class="flex items-center flex-wrap gap-2 mt-1">
+                  <span id="engineStatusBadge" class="px-2 py-0.5 rounded-full bg-brand/15 text-brand font-mono text-[10px] font-bold">● CLOUDFLARE PAGES READY</span>
+                  <span id="engineRepoTag" class="font-mono text-[11px] text-slate-400">Rummy-site / main</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1.5">Make multiple edits locally, then push everything live in 1 atomic commit with auto-generated SEO pages &amp; sitemap.</p>
+              </div>
+            </div>
+
+            <button onclick="pushAllToGitHub()" id="dashPushBtn" class="px-4 py-2.5 rounded-xl bg-brand hover:bg-emerald-400 text-canvas text-xs font-extrabold transition shrink-0 flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              <span id="dashPushLabel">Push to Live Site</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-edge">
+            <div class="p-3 rounded-xl bg-field border border-edge">
+              <p class="text-[10px] font-bold uppercase text-slate-500">Pending Queue</p>
+              <p id="statPending" class="font-mono text-base font-bold text-brand mt-0.5">0 changes</p>
+            </div>
+            <div class="p-3 rounded-xl bg-field border border-edge">
+              <p class="text-[10px] font-bold uppercase text-slate-500">Active Banners</p>
+              <p id="statBanners" class="font-mono text-base font-bold text-white mt-0.5">0</p>
+            </div>
+            <div class="p-3 rounded-xl bg-field border border-edge">
+              <p class="text-[10px] font-bold uppercase text-slate-500">Categories</p>
+              <p id="statCats" class="font-mono text-base font-bold text-white mt-0.5">0</p>
+            </div>
+            <div class="p-3 rounded-xl bg-field border border-edge">
+              <p class="text-[10px] font-bold uppercase text-slate-500">Public Site</p>
+              <a href="./index.html" target="_blank" class="inline-block font-mono text-xs font-bold text-sky-400 hover:underline mt-1">Open Live &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button onclick="openAppEditor(null)" class="p-3.5 rounded-xl bg-panel border border-edge hover:border-brand text-left space-y-1 transition">
+            <span class="text-brand font-extrabold text-sm">+ New App</span>
+            <p class="text-[11px] text-slate-400">Create SEO page + card</p>
+          </button>
+          <button onclick="openNewsEditor(null)" class="p-3.5 rounded-xl bg-panel border border-edge hover:border-brand text-left space-y-1 transition">
+            <span class="text-sky-400 font-extrabold text-sm">+ New Article</span>
+            <p class="text-[11px] text-slate-400">Publish guide or news</p>
+          </button>
+          <button onclick="navigateTo('banners')" class="p-3.5 rounded-xl bg-panel border border-edge hover:border-brand text-left space-y-1 transition">
+            <span class="text-violet-400 font-extrabold text-sm">Upload Banner</span>
+            <p class="text-[11px] text-slate-400">Auto WebP hero slider</p>
+          </button>
+          <button onclick="navigateTo('settings')" class="p-3.5 rounded-xl bg-panel border border-edge hover:border-brand text-left space-y-1 transition">
+            <span class="text-amber-400 font-extrabold text-sm">Brand &amp; Domain</span>
+            <p class="text-[11px] text-slate-400">Update name or URL</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 2: APP CATALOG -->
+      <section id="view-apps" class="hidden space-y-4">
+        <!-- Status Filter Chips (ALL / LIVE / DRAFT / VERIFIED / CAUTION) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button data-af="all" onclick="setAppFilter('all')" class="af-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-action text-white">ALL <span id="fcAll" class="font-mono opacity-80">0</span></button>
+          <button data-af="live" onclick="setAppFilter('live')" class="af-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-panel border border-edge text-slate-300">LIVE <span id="fcLive" class="font-mono text-brand">0</span></button>
+          <button data-af="draft" onclick="setAppFilter('draft')" class="af-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-panel border border-edge text-slate-300">DRAFT <span id="fcDraft" class="font-mono text-amber-400">0</span></button>
+          <button data-af="verified" onclick="setAppFilter('verified')" class="af-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-panel border border-edge text-slate-300">VERIFIED <span id="fcVer" class="font-mono text-brand">0</span></button>
+          <button data-af="caution" onclick="setAppFilter('caution')" class="af-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-panel border border-edge text-slate-300">CAUTION <span id="fcCaut" class="font-mono text-red-400">0</span></button>
+        </div>
+
+        <div class="bg-panel border border-edge rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold text-white">Apps (<span id="appsListCount">0</span>)</h2>
+            <button onclick="openAppEditor(null)" class="px-3.5 py-2 rounded-xl bg-brand hover:bg-emerald-400 text-canvas text-xs font-extrabold transition">+ New App</button>
+          </div>
+
+          <input id="appSearchInput" type="text" oninput="renderAppsCatalog()" placeholder="Search apps, slug, keywords..." class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand" />
+
+          <div class="grid grid-cols-2 gap-2">
+            <select id="appCatFilter" onchange="renderAppsCatalog()" class="px-3 py-2 rounded-xl bg-field border border-edge text-xs font-semibold text-slate-200 focus:outline-none"></select>
+            <select id="appSortFilter" onchange="renderAppsCatalog()" class="px-3 py-2 rounded-xl bg-field border border-edge text-xs font-semibold text-slate-200 focus:outline-none">
+              <option value="order">Sort: Order #</option>
+              <option value="latest">Sort: Latest</option>
+              <option value="alpha">Sort: Name A–Z</option>
+            </select>
+          </div>
+
+          <div id="appsCatalogRows" class="space-y-2 pt-1"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: APP EDITOR (6 FULL TABS: BASIC, HTML, SEO, IMAGES, ALERTS, FAQS) -->
+      <section id="view-app-editor" class="hidden space-y-4">
+        <div class="grid grid-cols-3 gap-1.5 bg-panel p-1.5 rounded-xl border border-edge">
+          <button data-aet="basic" onclick="switchAppTab('basic')" class="aet-btn py-2 rounded-lg text-xs font-bold bg-brand text-canvas">Basic</button>
+          <button data-aet="html" onclick="switchAppTab('html')" class="aet-btn py-2 rounded-lg text-xs font-semibold text-slate-400">HTML</button>
+          <button data-aet="seo" onclick="switchAppTab('seo')" class="aet-btn py-2 rounded-lg text-xs font-semibold text-slate-400">SEO</button>
+          <button data-aet="images" onclick="switchAppTab('images')" class="aet-btn py-2 rounded-lg text-xs font-semibold text-slate-400">Images</button>
+          <button data-aet="alerts" onclick="switchAppTab('alerts')" class="aet-btn py-2 rounded-lg text-xs font-semibold text-slate-400">Alerts</button>
+          <button data-aet="faqs" onclick="switchAppTab('faqs')" class="aet-btn py-2 rounded-lg text-xs font-semibold text-slate-400">FAQs</button>
+        </div>
+
+        <!-- TAB 1: BASIC -->
+        <div id="aet-basic" class="bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-4">
+          <!-- Live Toggle -->
+          <div class="p-3.5 rounded-xl bg-field border border-edge flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold text-white flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brand"></span> Live on Public Website</p>
+              <p class="text-[10px] text-slate-400 mt-0.5">Visible in homepage directory, search &amp; sitemap.</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input id="aLive" type="checkbox" checked class="sr-only toggle-checkbox" />
+              <div class="toggle-track w-11 h-6 bg-slate-700 rounded-full transition-colors p-0.5"><div class="toggle-dot w-5 h-5 bg-white rounded-full transition-transform"></div></div>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">App Name *</label>
+              <input id="aName" type="text" oninput="autoAppSlug(); updateAppSerp();" placeholder="e.g., Ever 777" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white focus:outline-none focus:border-brand" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Page Slug *</label>
+              <input id="aSlug" type="text" oninput="updateAppSerp()" placeholder="ever-777" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm font-mono text-white focus:outline-none focus:border-brand" />
+              <p class="text-[10px] text-slate-400 mt-1">URL: <span id="aSlugPreview" class="font-mono text-brand">/app/app-name.html</span></p>
+            </div>
+          </div>
+
+          <!-- Icon Upload -->
+          <div class="p-3.5 rounded-xl bg-field border border-edge space-y-2.5">
+            <label class="block text-[10px] font-bold uppercase text-slate-400">App Icon (Auto WebP 256×256)</label>
+            <div class="flex items-center gap-3">
+              <div id="aIconPrev" class="w-14 h-14 squircle bg-panel2 border border-edge overflow-hidden flex items-center justify-center shrink-0 text-xs font-bold text-slate-500">ICON</div>
+              <div class="flex-1 min-w-0 space-y-2">
+                <div class="flex items-center gap-2">
+                  <label class="px-3 py-1.5 rounded-lg bg-action hover:bg-blue-600 text-white text-xs font-bold cursor-pointer transition">
+                    Upload Image
+                    <input type="file" accept="image/*" class="hidden" onchange="handleAppIconUpload(event)" />
+                  </label>
+                  <span id="aIconStatus" class="text-[11px] text-slate-400 truncate">Auto WebP compressed</span>
+                </div>
+                <input id="aIconUrl" type="text" placeholder="Or paste image path / URL" class="w-full px-3 py-1.5 rounded-lg bg-panel border border-edge text-xs font-mono text-slate-200 focus:outline-none focus:border-brand" />
+              </div>
+            </div>
+          </div>
+
+          <!-- YouTube Video URL (Optional) -->
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">YouTube Video URL (Optional)</label>
+            <input id="aYoutubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..." class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand" />
+            <p class="text-[10px] text-slate-400 mt-1">If provided, embeds a responsive video guide on the app's public page.</p>
+          </div>
+
+          <!-- Referral Download URL -->
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-brand mb-1">Referral / Download Destination URL *</label>
+            <div class="flex gap-2">
+              <input id="aDownloadUrl" type="url" placeholder="https://your-referral-link.com/?code=..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-field border border-brand/40 text-sm text-white focus:outline-none focus:border-brand" />
+              <button type="button" onclick="testUrlField('aDownloadUrl')" class="px-3 py-2 rounded-xl bg-field border border-edge text-xs font-bold text-slate-300 hover:text-white shrink-0">Test ↗</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Version *</label>
+              <input id="aVersion" type="text" value="v1.0.0" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-sm font-mono text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">File Size (MB) *</label>
+              <input id="aSize" type="number" step="0.1" value="48.0" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-sm font-mono text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Min Android</label>
+              <input id="aAndroid" type="text" value="Android 7.0+" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Sort Order #</label>
+              <input id="aSortOrder" type="number" value="1" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-sm font-mono text-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Developer</label>
+              <input id="aDev" type="text" placeholder="Studio Name" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Verification Status</label>
+              <select id="aVerStatus" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-sm text-white">
+                <option value="verified">● Verified (Green)</option>
+                <option value="caution">● Caution (Amber)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Build Type</label>
+              <select id="aBuildType" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-sm text-white">
+                <option value="Standard APK">Standard APK</option>
+                <option value="Lite APK">Lite APK</option>
+                <option value="Modular APK">Modular APK</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Badges & Launch Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <label class="p-3 rounded-xl bg-field border border-edge flex items-center justify-between cursor-pointer">
+              <div><p class="text-xs font-bold text-white">New Release Badge</p><p class="text-[10px] text-slate-400">Emerald NEW tag</p></div>
+              <input id="aBadgeNew" type="checkbox" class="w-4 h-4 accent-brand" />
+            </label>
+            <label class="p-3 rounded-xl bg-field border border-edge flex items-center justify-between cursor-pointer">
+              <div><p class="text-xs font-bold text-white">Hot App Badge</p><p class="text-[10px] text-slate-400">Amber HOT tag</p></div>
+              <input id="aBadgeHot" type="checkbox" class="w-4 h-4 accent-brand" />
+            </label>
+            <label class="p-3 rounded-xl bg-field border border-edge flex items-center justify-between cursor-pointer">
+              <div><p class="text-xs font-bold text-white">Coming Soon Status</p><p class="text-[10px] text-slate-400">Lock download button</p></div>
+              <input id="aComingSoon" type="checkbox" class="w-4 h-4 accent-brand" />
+            </label>
+          </div>
+
+          <!-- Publish Launch Timer -->
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-sky-400 mb-1">Publish Launch Timer (Local Time — Optional)</label>
+            <input id="aLaunchTimer" type="datetime-local" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm font-mono text-white focus:outline-none focus:border-brand" />
+            <p class="text-[10px] text-slate-400 mt-1">If set to a future date/time, the download button stays locked with a live countdown until launch time.</p>
+          </div>
+
+          <!-- Dynamic Categories Checkboxes -->
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-2">Assign Categories (Synced with Website Pills)</label>
+            <div id="aCategoryCheckboxes" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
+          </div>
+
+          <!-- Custom Extra Categories -->
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Custom Extra Categories (Comma Separated)</label>
+            <input id="aExtraCategories" type="text" placeholder="e.g., Security, Free, Lightweight, 13-Card" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand" />
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Short Summary (Shown under app card/header)</label>
+            <textarea id="aSummary" rows="2" placeholder="Concise overview of this Android build..." class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white focus:outline-none focus:border-brand"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">What's New / Release Notes (1 bullet per line)</label>
+            <textarea id="aWhatsNew" rows="3" placeholder="Improved lobby speed on 4G&#10;Android 15 stability patch" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white focus:outline-none focus:border-brand"></textarea>
+            <label class="inline-flex items-center gap-2 mt-2 text-xs text-slate-300 cursor-pointer">
+              <input id="aLogChangelog" type="checkbox" checked class="accent-brand" />
+              <span>Also log this build in Live Version Changelog</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- TAB 2: HTML BODY -->
+        <div id="aet-html" class="hidden bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">Full App Description &amp; Review HTML</h3>
+              <p class="text-[11px] text-slate-400">H1 is automatic (App Name). Use H2/H3 for headings.</p>
+            </div>
+            <div class="flex bg-field p-1 rounded-lg border border-edge text-xs">
+              <button id="aHtmlEditBtn" onclick="toggleRichPreview('a', false)" class="px-2.5 py-1 rounded bg-brand text-canvas font-bold">Edit</button>
+              <button id="aHtmlPrevBtn" onclick="toggleRichPreview('a', true)" class="px-2.5 py-1 rounded text-slate-400 font-semibold">Preview</button>
+            </div>
+          </div>
+
+          <div id="aHtmlToolbar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" onclick="insertHtmlTag('aHtmlBody', '<h2>Heading</h2>\n')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-field border border-edge text-[11px] font-bold text-slate-200 hover:border-brand">+ H2</button>
+            <button type="button" onclick="insertHtmlTag('aHtmlBody', '<h3>Subheading</h3>\n')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-field border border-edge text-[11px] font-bold text-slate-200 hover:border-brand">+ H3</button>
+            <button type="button" onclick="insertHtmlTag('aHtmlBody', '<p>Write paragraph here.</p>\n')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-field border border-edge text-[11px] font-bold text-slate-200 hover:border-brand">+ Paragraph</button>
+            <button type="button" onclick="insertHtmlTag('aHtmlBody', '<strong>Bold</strong>')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-field border border-edge text-[11px] font-bold text-slate-200 hover:border-brand">+ Bold</button>
+            <button type="button" onclick="insertHtmlTag('aHtmlBody', '<ul>\n  <li>Point 1</li>\n  <li>Point 2</li>\n</ul>\n')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-field border border-edge text-[11px] font-bold text-slate-200 hover:border-brand">+ Bullet List</button>
+            <button type="button" onclick="insertHtmlTag('aHtmlBody', '<a href=&quot;https://&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Link Text</a>')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-field border border-edge text-[11px] font-bold text-slate-200 hover:border-brand">+ Link</button>
+          </div>
+
+          <textarea id="aHtmlBody" rows="12" oninput="document.getElementById('aHtmlChars').textContent=this.value.length" placeholder="<h2>Overview &amp; Features</h2>&#10;<p>Paste your full HTML article body here...</p>" class="w-full px-3.5 py-3 rounded-xl bg-field border border-edge text-xs sm:text-sm font-mono text-slate-100 focus:outline-none focus:border-brand"></textarea>
+          <div id="aHtmlPrevBox" class="hidden min-h-[240px] p-4 rounded-xl bg-field border border-edge preview-prose"></div>
+          <p class="text-[10px] text-slate-400 flex justify-between"><span>H1 is reserved for App Title. Sub-headings use H2/H3.</span><span class="font-mono">Chars: <strong id="aHtmlChars">0</strong></span></p>
+
+          <details class="rounded-xl bg-field border border-edge p-3">
+            <summary class="text-xs font-bold text-slate-200 cursor-pointer select-none">Advanced Key Features List (Optional)</summary>
+            <div class="mt-3 space-y-1.5">
+              <p class="text-[10px] text-slate-400">Add 1 feature highlight per line. Displays as a clean Key Highlights checklist on the app page.</p>
+              <textarea id="aFeaturesList" rows="4" placeholder="Lightweight APK optimized for 4G networks&#10;Clean Android 7.0+ compatibility&#10;Fast interface with low storage footprint" class="w-full px-3 py-2 rounded-lg bg-panel border border-edge text-xs text-white focus:outline-none focus:border-brand"></textarea>
+            </div>
+          </details>
+        </div>
+
+        <!-- TAB 3: SEO + LIVE GOOGLE SERP SIMULATOR -->
+        <div id="aet-seo" class="hidden bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Live Google SERP Simulator</span>
+            <button type="button" onclick="autoFillAppSeo()" class="px-3 py-1.5 rounded-lg bg-brand/15 border border-brand/30 text-brand text-xs font-bold hover:bg-brand/25">✨ Auto-Fill from App Info</button>
+          </div>
+
+          <!-- SERP Card -->
+          <div class="p-4 rounded-xl bg-field border border-edge space-y-1">
+            <p id="serpAppUrl" class="text-[11px] text-slate-400 truncate font-mono">https://yonorummyone.com › app › slug</p>
+            <p id="serpAppTitle" class="text-base font-semibold text-blue-400 leading-snug line-clamp-1">App Title Preview</p>
+            <p id="serpAppMeta" class="text-[11px] text-slate-400 font-mono">Free &middot; Android &middot; App Guide</p>
+            <p id="serpAppDesc" class="text-xs text-slate-300 leading-relaxed line-clamp-2">Meta description preview will appear here as you type...</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <label class="font-bold uppercase text-slate-400">SEO Meta Title Tag (Max 58 chars)</label>
+              <span id="aTitleLen" class="font-mono text-brand">0 / 58</span>
+            </div>
+            <input id="aMetaTitle" type="text" oninput="updateAppSerp()" placeholder="App Name Guide, Specs, Version & Setup Tips" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white focus:outline-none focus:border-brand" />
+            <p class="text-[10px] text-slate-500 mt-1">Recommended: 50–58 characters. Exceeding 58 chars triggers a red cut-off warning.</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <label class="font-bold uppercase text-slate-400">SEO Description Tag (Max 155 chars)</label>
+              <span id="aDescLen" class="font-mono text-brand">0 / 155</span>
+            </div>
+            <textarea id="aMetaDesc" rows="3" oninput="updateAppSerp()" placeholder="Clear 130–155 character summary for Google search results..." class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white focus:outline-none focus:border-brand"></textarea>
+            <p class="text-[10px] text-slate-500 mt-1">Recommended: 130–155 characters. Exceeding 155 chars triggers a red cut-off warning.</p>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">SEO Meta Keywords</label>
+            <input id="aMetaKeywords" type="text" placeholder="app name, app apk, latest version, android guide" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white focus:outline-none focus:border-brand" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Canonical URL (Optional)</label>
+              <input id="aCanonical" type="url" placeholder="https://... (Auto if blank)" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-xs font-mono text-white focus:outline-none focus:border-brand" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Target Audience Region</label>
+              <select id="aTargetRegion" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-xs font-semibold text-white focus:outline-none focus:border-brand">
+                <option value="India">India (en-IN / IN)</option>
+                <option value="Global">Global (en)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">OpenGraph OG Image URL (Social Sharing Thumbnail)</label>
+            <div class="flex gap-2">
+              <input id="aOgImage" type="text" placeholder="https://... or upload WebP thumbnail" class="flex-1 px-3.5 py-2.5 rounded-xl bg-field border border-edge text-xs font-mono text-white focus:outline-none focus:border-brand min-w-0" />
+              <label class="px-3.5 py-2.5 rounded-xl bg-action hover:bg-blue-600 text-white text-xs font-bold cursor-pointer shrink-0 transition">
+                Upload
+                <input type="file" accept="image/*" class="hidden" onchange="handleOgImageUpload(event, 'app')" />
+              </label>
+            </div>
+            <p id="aOgStatus" class="text-[10px] text-slate-400 mt-1">Uses App Icon automatically if left blank. Recommended: 1200×630.</p>
+          </div>
+        </div>
+
+        <!-- TAB 4: APP SCREENSHOTS & GALLERY IMAGES -->
+        <div id="aet-images" class="hidden bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">App Screenshots Gallery</h3>
+              <p class="text-[11px] text-slate-400">Auto-compressed WebP screenshots displayed on the app's public page.</p>
+            </div>
+            <label class="px-3.5 py-2 rounded-xl bg-brand hover:bg-emerald-400 text-canvas text-xs font-extrabold cursor-pointer shrink-0 transition">
+              + Upload Shots
+              <input type="file" accept="image/*" multiple class="hidden" onchange="handleAppScreenshotsUpload(event)" />
+            </label>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="aShotUrlInput" type="url" placeholder="Or paste screenshot URL (https://...)" class="flex-1 px-3 py-2 rounded-xl bg-field border border-edge text-xs font-mono text-white focus:outline-none focus:border-brand" />
+            <button type="button" onclick="addAppScreenshotUrl()" class="px-3.5 py-2 rounded-xl bg-panel2 border border-edge text-xs font-bold text-white hover:border-brand shrink-0">Add URL</button>
+          </div>
+
+          <div id="aScreenshotsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- TAB 4: ALERTS (OPTIONAL CARDS ON APP PAGE) -->
+        <div id="aet-alerts" class="hidden bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-4">
+          <p class="text-xs text-slate-400">Configure Markdown alert cards (supports <strong>**bold**</strong> and <em>*italic*</em>) shown directly on the app download page. Leave empty to hide.</p>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-red-400 mb-1">● Security / Danger Alert</label>
+            <textarea id="aAlertDanger" rows="2" placeholder="e.g., Always verify the file size before installing third-party APKs." class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-red-500/25 text-sm text-white focus:outline-none focus:border-red-400"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-amber-400 mb-1">● Warning / Caution Note</label>
+            <textarea id="aAlertWarn" rows="2" placeholder="e.g., Check your Indian state laws before using third-party gaming platforms (18+)." class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-amber-500/25 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-brand mb-1">● Pro Tip / Recommendation</label>
+            <textarea id="aAlertTip" rows="2" placeholder="e.g., Install directly over your existing build to keep preferences intact." class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-brand/25 text-sm text-white focus:outline-none focus:border-brand"></textarea>
+          </div>
+        </div>
+
+        <!-- TAB 5: APP FAQS -->
+        <div id="aet-faqs" class="hidden bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-white">Interactive FAQ System (HTML Supported + JSON-LD)</h3>
+              <p class="text-[11px] text-slate-400">Appears on the app page &amp; Google FAQ rich snippets.</p>
+            </div>
+            <button type="button" onclick="addAppFaqRow()" class="px-3 py-1.5 rounded-lg bg-action text-white text-xs font-bold">+ Add FAQ</button>
+          </div>
+          <div id="aFaqRows" class="space-y-3"></div>
+        </div>
+
+        <!-- STICKY SAVE BAR -->
+        <div class="fixed bottom-0 left-0 right-0 z-40 bg-panel/95 backdrop-blur border-t border-edge p-3">
+          <div class="max-w-5xl mx-auto flex items-center gap-2">
+            <button type="button" onclick="saveAppDraft(false)" class="flex-1 py-3 rounded-xl bg-panel2 hover:bg-slate-800 border border-edge text-xs sm:text-sm font-bold text-white transition">Save to Queue</button>
+            <button type="button" onclick="saveAppDraft(true)" class="flex-1 py-3 rounded-xl bg-brand hover:bg-emerald-400 text-canvas text-xs sm:text-sm font-extrabold transition">Save &amp; Push Live</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: NEWS MANAGER -->
+      <section id="view-news" class="hidden space-y-4">
+        <div class="bg-panel border border-edge rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold text-white">News (<span id="newsListCount">0</span>)</h2>
+            <button onclick="openNewsEditor(null)" class="px-3.5 py-2 rounded-xl bg-brand hover:bg-emerald-400 text-canvas text-xs font-extrabold transition">+ New Article</button>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button data-nf="all" onclick="setNewsFilter('all')" class="nf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-action text-white">All <span id="ncAll" class="font-mono opacity-80">0</span></button>
+            <button data-nf="live" onclick="setNewsFilter('live')" class="nf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-field border border-edge text-slate-300">Live <span id="ncLive" class="font-mono text-brand">0</span></button>
+            <button data-nf="draft" onclick="setNewsFilter('draft')" class="nf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-field border border-edge text-slate-300">Drafts <span id="ncDraft" class="font-mono text-amber-400">0</span></button>
+            <button data-nf="pinned" onclick="setNewsFilter('pinned')" class="nf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-field border border-edge text-slate-300">Pinned <span id="ncPin" class="font-mono text-sky-400">0</span></button>
+          </div>
+
+          <input id="newsSearchInput" type="text" oninput="renderNewsCatalog()" placeholder="Search news..." class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand" />
+
+          <div id="newsCatalogRows" class="space-y-3 pt-1"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: NEWS EDITOR -->
+      <section id="view-news-editor" class="hidden space-y-4">
+        <div class="grid grid-cols-3 gap-1.5 bg-panel p-1.5 rounded-xl border border-edge">
+          <button data-net="details" onclick="switchNewsTab('details')" class="net-btn py-2 rounded-lg text-xs font-bold bg-brand text-canvas">Details</button>
+          <button data-net="html" onclick="switchNewsTab('html')" class="net-btn py-2 rounded-lg text-xs font-semibold text-slate-400">HTML Body</button>
+          <button data-net="seo" onclick="switchNewsTab('seo')" class="net-btn py-2 rounded-lg text-xs font-semibold text-slate-400">SEO &amp; Meta</button>
+        </div>
+
+        <div id="net-details" class="bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="p-3 rounded-xl bg-field border border-edge flex items-center justify-between cursor-pointer">
+              <div><p class="text-xs font-bold text-white">Live Status</p><p class="text-[10px] text-slate-400">Publicly visible</p></div>
+              <input id="nLive" type="checkbox" checked class="w-4 h-4 accent-brand" />
+            </label>
+            <label class="p-3 rounded-xl bg-field border border-edge flex items-center justify-between cursor-pointer">
+              <div><p class="text-xs font-bold text-white">Pin Lead Story</p><p class="text-[10px] text-slate-400">Top featured card</p></div>
+              <input id="nPinned" type="checkbox" class="w-4 h-4 accent-brand" />
+            </label>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Article Headline *</label>
+            <input id="nTitle" type="text" oninput="autoNewsSlug(); updateNewsSerp();" placeholder="e.g., Spin 101 v3.4 Review & Safe Setup Guide" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white focus:outline-none focus:border-brand" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">URL Slug *</label>
+              <input id="nSlug" type="text" oninput="updateNewsSerp()" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm font-mono text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Category</label>
+              <select id="nCat" class="w-full px-3 py-2.5 rounded-xl bg-field border border-edge text-sm text-white">
+                <option value="App Updates">App Updates</option>
+                <option value="Industry News">Industry News</option>
+                <option value="Guides">Guides</option>
+                <option value="Device Safety">Device Safety</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Linked App (Optional)</label>
+              <select id="nLinkedApp" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-xs text-white"></select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Author</label>
+              <input id="nAuthor" type="text" value="YonoRummyOne Desk" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Read Time</label>
+              <input id="nReadTime" type="text" value="3 min read" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-xs text-white" />
+            </div>
+          </div>
+
+          <!-- Thumbnail Upload -->
+          <div class="p-3.5 rounded-xl bg-field border border-edge space-y-2">
+            <label class="block text-[10px] font-bold uppercase text-slate-400">Cover Thumbnail (Optional, Auto WebP)</label>
+            <div class="flex items-center gap-3">
+              <div id="nImgPrev" class="w-16 h-12 rounded-lg bg-panel2 border border-edge overflow-hidden flex items-center justify-center text-[10px] text-slate-500 shrink-0">IMG</div>
+              <label class="px-3 py-1.5 rounded-lg bg-action text-white text-xs font-bold cursor-pointer">Upload Photo <input type="file" accept="image/*" class="hidden" onchange="handleNewsImgUpload(event)" /></label>
+              <input id="nImgUrl" type="text" placeholder="images/news-..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-panel border border-edge text-xs font-mono text-slate-200 min-w-0" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Short Summary</label>
+            <textarea id="nSummary" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Key Takeaways (1 point per line)</label>
+            <textarea id="nTakeaways" rows="3" placeholder="Point 1&#10;Point 2" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white"></textarea>
+          </div>
+        </div>
+
+        <div id="net-html" class="hidden bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white">Article HTML Content</h3>
+            <div class="flex bg-field p-1 rounded-lg border border-edge text-xs">
+              <button id="nHtmlEditBtn" onclick="toggleRichPreview('n', false)" class="px-2.5 py-1 rounded bg-brand text-canvas font-bold">Edit</button>
+              <button id="nHtmlPrevBtn" onclick="toggleRichPreview('n', true)" class="px-2.5 py-1 rounded text-slate-400 font-semibold">Preview</button>
+            </div>
+          </div>
+          <div id="nHtmlToolbar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" onclick="insertHtmlTag('nHtmlBody', '<h2>Heading</h2>\n')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-field border border-edge text-[11px] font-bold">+ H2</button>
+            <button type="button" onclick="insertHtmlTag('nHtmlBody', '<h3>Subhead</h3>\n')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-field border border-edge text-[11px] font-bold">+ H3</button>
+            <button type="button" onclick="insertHtmlTag('nHtmlBody', '<p>Paragraph.</p>\n')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-field border border-edge text-[11px] font-bold">+ Paragraph</button>
+            <button type="button" onclick="insertHtmlTag('nHtmlBody', '<ul>\n  <li>Item</li>\n</ul>\n')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-field border border-edge text-[11px] font-bold">+ List</button>
+          </div>
+          <textarea id="nHtmlBody" rows="12" placeholder="<p>Write full editorial report HTML here...</p>" class="w-full px-3.5 py-3 rounded-xl bg-field border border-edge text-xs sm:text-sm font-mono text-slate-100"></textarea>
+          <div id="nHtmlPrevBox" class="hidden min-h-[240px] p-4 rounded-xl bg-field border border-edge preview-prose"></div>
+        </div>
+
+        <div id="net-seo" class="hidden bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Article Google SERP Preview</span>
+            <button type="button" onclick="autoFillNewsSeo()" class="px-3 py-1.5 rounded-lg bg-brand/15 border border-brand/30 text-brand text-xs font-bold hover:bg-brand/25">✨ Auto-Fill SEO</button>
+          </div>
+          <div class="p-4 rounded-xl bg-field border border-edge space-y-1">
+            <p id="serpNewsUrl" class="text-[11px] text-slate-400 font-mono truncate">https://yonorummyone.com › news › slug</p>
+            <p id="serpNewsTitle" class="text-base font-semibold text-blue-400 leading-snug line-clamp-1">Article Title Preview</p>
+            <p id="serpNewsDesc" class="text-xs text-slate-300 leading-relaxed line-clamp-2">Article description preview...</p>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <label class="font-bold uppercase text-slate-400">SEO Meta Title (Max 60 chars)</label>
+              <span id="nTitleLen" class="font-mono text-brand">0 / 60</span>
+            </div>
+            <input id="nMetaTitle" type="text" oninput="updateNewsSerp()" placeholder="Article SEO Title for Google Search" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white focus:outline-none focus:border-brand" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <label class="font-bold uppercase text-slate-400">SEO Meta Description (Max 155 chars)</label>
+              <span id="nDescLen" class="font-mono text-brand">0 / 155</span>
+            </div>
+            <textarea id="nMetaDesc" rows="3" oninput="updateNewsSerp()" placeholder="Write a clear 130–155 character summary for Google search snippets..." class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white focus:outline-none focus:border-brand"></textarea>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">SEO Meta Keywords (Comma Separated)</label>
+            <input id="nMetaKeywords" type="text" placeholder="yono app news, apk guide, android update, safety tips" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white focus:outline-none focus:border-brand" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Canonical URL (Optional)</label>
+              <input id="nCanonical" type="url" placeholder="Auto-generated if left blank" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-xs font-mono text-white focus:outline-none focus:border-brand" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">OG / Social Share Image URL</label>
+              <div class="flex gap-1.5">
+                <input id="nOgImage" type="text" placeholder="Uses Cover Thumbnail if blank" class="flex-1 px-3 py-2.5 rounded-xl bg-field border border-edge text-xs font-mono text-white focus:outline-none focus:border-brand min-w-0" />
+                <label class="px-3 py-2.5 rounded-xl bg-action hover:bg-blue-600 text-white text-xs font-bold cursor-pointer shrink-0">Upload<input type="file" accept="image/*" class="hidden" onchange="handleOgImageUpload(event, 'news')" /></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fixed bottom-0 left-0 right-0 z-40 bg-panel/95 backdrop-blur border-t border-edge p-3">
+          <div class="max-w-5xl mx-auto flex items-center gap-2">
+            <button type="button" onclick="saveNewsDraft(false)" class="flex-1 py-3 rounded-xl bg-panel2 border border-edge text-xs sm:text-sm font-bold text-white">Save to Queue</button>
+            <button type="button" onclick="saveNewsDraft(true)" class="flex-1 py-3 rounded-xl bg-brand hover:bg-emerald-400 text-canvas text-xs sm:text-sm font-extrabold">Save &amp; Push Live</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: HERO BANNERS -->
+      <section id="view-banners" class="hidden space-y-4">
+        <div class="bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-white">Top Hero Banners</h2>
+              <p class="text-[11px] text-slate-400">Upload 1 or more wide banners (auto-compressed WebP slider).</p>
+            </div>
+            <label class="px-3.5 py-2 rounded-xl bg-brand hover:bg-emerald-400 text-canvas text-xs font-extrabold cursor-pointer transition shrink-0">
+              + Upload Banner
+              <input type="file" accept="image/*" class="hidden" onchange="handleBannerUpload(event)" />
+            </label>
+          </div>
+          <div id="bannersListContainer" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Fallback Announcement Strip (Shown when 0 banners active)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="fbBadge" type="text" placeholder="Badge (VERIFIED DESK)" class="px-3 py-2 rounded-xl bg-field border border-edge text-xs text-white" />
+            <input id="fbCta" type="text" placeholder="Button Text (Safety Guides)" class="px-3 py-2 rounded-xl bg-field border border-edge text-xs text-white" />
+          </div>
+          <input id="fbText" type="text" placeholder="Announcement line..." class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-xs text-white" />
+          <button onclick="saveFallbackBanner()" class="px-4 py-2 rounded-xl bg-panel2 border border-edge text-xs font-bold text-brand hover:border-brand">Update Fallback Strip</button>
+        </div>
+      </section>
+
+      <!-- VIEW 7: CATEGORIES -->
+      <section id="view-categories" class="hidden space-y-4">
+        <div class="bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-4">
+          <div>
+            <h2 class="text-base font-extrabold text-white">Directory Categories</h2>
+            <p class="text-[11px] text-slate-400">Controls the exact filter pills shown above your apps on the homepage.</p>
+          </div>
+          <div class="flex gap-2">
+            <input id="newCatInput" type="text" placeholder="Add category (e.g., Rummy Apps)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white focus:outline-none focus:border-brand" />
+            <button onclick="addCategory()" class="px-4 py-2.5 rounded-xl bg-brand text-canvas text-xs font-extrabold">Add</button>
+          </div>
+          <div id="categoriesList" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 8: CHANGELOG MANAGER -->
+      <section id="view-changelog" class="hidden space-y-4">
+        <div class="bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-4">
+          <div>
+            <h2 class="text-base font-extrabold text-white">Live Version Changelog</h2>
+            <p class="text-[11px] text-slate-400">Directly synced to the Build Ledger table on your homepage.</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <input id="clAppName" type="text" placeholder="App Name *" class="px-3 py-2 rounded-xl bg-field border border-edge text-xs text-white" />
+            <input id="clFrom" type="text" placeholder="Old (v1.0)" class="px-3 py-2 rounded-xl bg-field border border-edge text-xs font-mono text-white" />
+            <input id="clTo" type="text" placeholder="New (v1.1) *" class="px-3 py-2 rounded-xl bg-field border border-edge text-xs font-mono text-white" />
+            <input id="clSize" type="text" placeholder="Size (48 MB)" class="px-3 py-2 rounded-xl bg-field border border-edge text-xs font-mono text-white" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <select id="clType" class="px-3 py-2 rounded-xl bg-field border border-edge text-xs text-white">
+              <option value="Major Builds">Major Builds</option>
+              <option value="Bug Fixes">Bug Fixes</option>
+            </select>
+            <input id="clNote" type="text" placeholder="Short change note *" class="sm:col-span-2 px-3 py-2 rounded-xl bg-field border border-edge text-xs text-white" />
+          </div>
+          <button onclick="addChangelogEntry()" class="px-4 py-2 rounded-xl bg-brand text-canvas text-xs font-extrabold">+ Add Changelog Entry</button>
+          <div id="changelogAdminRows" class="space-y-2 pt-2 border-t border-edge"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 9: WEBSITE FAQS -->
+      <section id="view-faqs" class="hidden space-y-4">
+        <div class="bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-extrabold text-white">Website FAQs</h2>
+              <p class="text-[11px] text-slate-400">Updates homepage FAQ Hub &amp; Google FAQPage schema.</p>
+            </div>
+            <button onclick="addSiteFaq()" class="px-3.5 py-2 rounded-xl bg-brand text-canvas text-xs font-extrabold">+ Add FAQ</button>
+          </div>
+          <div id="siteFaqsRows" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 10: QUICK LINKS & GOVERNANCE POLICIES -->
+      <section id="view-links" class="hidden space-y-4">
+        <div class="bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-extrabold text-white">Footer Quick Links</h2>
+              <p class="text-[11px] text-slate-400">Shown in column 2 of your website footer.</p>
+            </div>
+            <button onclick="addQuickLink()" class="px-3 py-1.5 rounded-lg bg-brand text-canvas text-xs font-extrabold">+ Add Link</button>
+          </div>
+          <div id="quickLinksRows" class="space-y-2.5"></div>
+        </div>
+
+        <div class="bg-panel border border-edge rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-white">Governance &amp; Legal Policies</h3>
+          <p class="text-[11px] text-slate-400">Text displayed when visitors open footer &amp; drawer policy modals.</p>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">About Us</label><textarea id="polAbout" rows="2" onchange="savePoliciesLocal()" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-xs text-white"></textarea></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Editorial Policy</label><textarea id="polEditorial" rows="2" onchange="savePoliciesLocal()" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-xs text-white"></textarea></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Privacy Policy</label><textarea id="polPrivacy" rows="2" onchange="savePoliciesLocal()" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-xs text-white"></textarea></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Disclaimer</label><textarea id="polDisclaimer" rows="2" onchange="savePoliciesLocal()" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-xs text-white"></textarea></div>
+          <div><label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Report / DMCA</label><textarea id="polDmca" rows="2" onchange="savePoliciesLocal()" class="w-full px-3 py-2 rounded-xl bg-field border border-edge text-xs text-white"></textarea></div>
+        </div>
+      </section>
+
+      <!-- VIEW 11: GITHUB SINGLE-PUSH PUBLISH CENTER -->
+      <section id="view-publish" class="hidden space-y-4">
+        <div class="bg-panel border border-edge rounded-2xl p-5 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">GitHub Single-Push Center</h2>
+              <p class="text-xs text-slate-400 mt-1">All your edits stay queued here until you tap Publish—creating 1 clean commit so deployments stay fast and safe.</p>
+            </div>
+            <span id="pubQueueBadge" class="px-2.5 py-1 rounded-lg bg-brand/15 text-brand font-mono text-xs font-bold shrink-0">0 queued</span>
+          </div>
+
+          <div id="pubQueueList" class="p-3.5 rounded-xl bg-field border border-edge space-y-1.5 text-xs font-mono text-slate-300 max-h-60 overflow-y-auto"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="mainPushBtn" onclick="pushAllToGitHub()" class="py-3.5 rounded-xl bg-brand hover:bg-emerald-400 text-canvas text-sm font-extrabold transition">
+              Push All Changes to Live Site (1 Commit)
+            </button>
+            <button onclick="pullLatestFromGitHub()" class="py-3.5 rounded-xl bg-panel2 hover:bg-slate-800 border border-edge text-xs font-bold text-slate-200 transition">
+              Discard Queue &amp; Pull Latest from GitHub
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 12: GLOBAL SETTINGS -->
+      <section id="view-settings" class="hidden space-y-4">
+        <div class="bg-panel border border-edge rounded-2xl p-5 space-y-4">
+          <h2 class="text-base font-extrabold text-white">Website Identity &amp; Domain</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Website Name</label><input id="gSiteName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white" /></div>
+            <div><label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Header Tagline</label><input id="gTagline" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Support Desk Email</label><input id="gEmail" type="email" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white" /></div>
+            <div><label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Live Website URL (For Sitemap &amp; SEO)</label><input id="gBaseUrl" type="url" placeholder="https://yonorummyone.com" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white" /></div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Official Telegram / Community Channel URL (Optional)</label>
+            <input id="gTelegram" type="url" placeholder="https://t.me/yourchannel" class="w-full px-3.5 py-2.5 rounded-xl bg-field border border-edge text-sm text-white" />
+          </div>
+          <div class="flex gap-2.5 pt-2">
+            <button onclick="saveGlobalSettings(false)" class="flex-1 py-3 rounded-xl bg-panel2 border border-edge text-xs font-bold text-white">Save to Queue</button>
+            <button onclick="saveGlobalSettings(true)" class="flex-1 py-3 rounded-xl bg-brand text-canvas text-xs font-extrabold">Save &amp; Push Live</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-2.5 rounded-xl text-xs font-bold shadow-2xl max-w-[92vw] text-center border"></div>
+
+  <script>
+    const CFG_KEY = "yr1_master_cfg_v2";
+    const QUEUE_KEY = "yr1_master_queue_v2";
+
+    let DEMO_MODE = false;
+    let GH = { owner: "", repo: "Rummy-site", branch: "main", token: "" };
+    let SITE_DATA = {
+      site: { siteName: "YonoRummyOne", tagline: "Directory & Desk", contactEmail: "support@yonorummyone.com", baseUrl: "", telegramUrl: "" },
+      bannerFallback: { enabled: true, badge: "VERIFIED DESK", text: "Independent Android APK version directory, side-by-side specs, and device safety handbook.", ctaText: "Safety Guides", linkUrl: "#guides" },
+      banners: [],
+      categories: ["Popular", "New Releases", "Recently Updated", "Lite Builds", "Yono Apps"],
+      apps: [],
+      news: [],
+      changelog: [],
+      faqs: [],
+      quickLinks: [{ label: "Top Apps", url: "#apps" }, { label: "Compare", url: "#compare" }, { label: "Changelog", url: "#changelog" }, { label: "Install Handbook", url: "#guides" }],
+      policies: { about: "", editorial: "", privacy: "", disclaimer: "", dmca: "" }
+    };
+
+    // Pending Single-Push Queue
+    let PENDING = {
+      dirtyData: false,
+      appPages: {},     // slug -> true (generate from SITE_DATA.apps)
+      newsPages: {},    // slug -> true (generate from SITE_DATA.news)
+      binaryFiles: {},  // path -> base64
+      deletePaths: []   // paths to delete
+    };
+
+    let currentView = "dashboard";
+    let appFilter = "all";
+    let newsFilter = "all";
+    let editingAppSlug = null;
+    let editingNewsSlug = null;
+    let tempAppIcon = null;
+    let tempAppOg = null;
+    let tempAppScreenshots = []; // [{ url, preview }]
+    let tempNewsImg = null;
+    let tempNewsOg = null;
+    let sessionSeconds = 0;
+
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
+    function slugify(t) { return String(t || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-xl text-xs font-bold shadow-2xl max-w-[92vw] text-center border ${isError ? 'bg-red-950 border-red-500 text-red-100' : 'bg-panel border-brand text-white'}`;
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.add("hidden"), 3200);
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      return btoa(bin);
+    }
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function compressToWebP(file, maxW, maxH, q = 0.85) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const ratio = Math.min(maxW / img.width, maxH / img.height, 1);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * ratio);
+            canvas.height = Math.round(img.height * ratio);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            let url = canvas.toDataURL("image/webp", q), ext = "webp";
+            if (!url.startsWith("data:image/webp")) { url = canvas.toDataURL("image/jpeg", 0.86); ext = "jpg"; }
+            resolve({ dataUrl: url, base64: url.split(",")[1], ext });
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // GITHUB API
+    async function ghFetch(path, options = {}) {
+      const res = await fetch(`https://api.github.com${path}`, {
+        ...options,
+        headers: { "Authorization": `Bearer ${GH.token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json", ...(options.headers || {}) }
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.message || `GitHub Error (${res.status})`);
+      return json;
+    }
+
+    async function commitFilesAtomic(filesMap, deletePaths, message) {
+      const ref = await ghFetch(`/repos/${GH.owner}/${GH.repo}/git/ref/heads/${GH.branch}`);
+      const latestSha = ref.object.sha;
+      const commit = await ghFetch(`/repos/${GH.owner}/${GH.repo}/git/commits/${latestSha}`);
+      const treeItems = [];
+      for (const [path, obj] of Object.entries(filesMap)) {
+        const b64 = obj.isBase64 ? obj.content : utf8ToBase64(obj.content);
+        const blob = await ghFetch(`/repos/${GH.owner}/${GH.repo}/git/blobs`, { method: "POST", body: JSON.stringify({ content: b64, encoding: "base64" }) });
+        treeItems.push({ path, mode: "100644", type: "blob", sha: blob.sha });
+      }
+      for (const del of deletePaths) treeItems.push({ path: del, mode: "100644", type: "blob", sha: null });
+      const newTree = await ghFetch(`/repos/${GH.owner}/${GH.repo}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: commit.tree.sha, tree: treeItems }) });
+      const newCommit = await ghFetch(`/repos/${GH.owner}/${GH.repo}/git/commits`, { method: "POST", body: JSON.stringify({ message, tree: newTree.sha, parents: [latestSha] }) });
+      await ghFetch(`/repos/${GH.owner}/${GH.repo}/git/refs/heads/${GH.branch}`, { method: "PATCH", body: JSON.stringify({ sha: newCommit.sha }) });
+    }
+
+    // AUTH & INIT
+    async function connectGitHub() {
+      const owner = document.getElementById("cfgOwner").value.trim();
+      const repo = document.getElementById("cfgRepo").value.trim();
+      const branch = document.getElementById("cfgBranch").value.trim() || "main";
+      const token = document.getElementById("cfgToken").value.trim();
+      if (!owner || !repo || !token) return showToast("Fill GitHub Username, Repo, and Token.", true);
+
+      GH = { owner, repo, branch, token };
+      DEMO_MODE = false;
+      const btn = document.getElementById("connectBtn");
+      btn.disabled = true; btn.textContent = "Connecting...";
+      try {
+        await ghFetch(`/repos/${GH.owner}/${GH.repo}`);
+        await loadRemoteDataJson();
+        localStorage.setItem(CFG_KEY, JSON.stringify(GH));
+        launchPortal();
+        showToast("Connected to GitHub!");
+      } catch (err) {
+        showToast(`Failed: ${err.message}`, true);
+      } finally {
+        btn.disabled = false; btn.textContent = "Connect & Open Master Portal";
+      }
+    }
+
+    async function loadRemoteDataJson() {
+      try {
+        const res = await ghFetch(`/repos/${GH.owner}/${GH.repo}/contents/data.json?ref=${GH.branch}`);
+        if (res && res.content) mergeSiteData(JSON.parse(base64ToUtf8(res.content)));
+      } catch (e) {}
+    }
+
+    function mergeSiteData(parsed) {
+      SITE_DATA = {
+        site: { ...SITE_DATA.site, ...(parsed.site || {}) },
+        bannerFallback: { ...SITE_DATA.bannerFallback, ...(parsed.bannerFallback || {}) },
+        banners: Array.isArray(parsed.banners) ? parsed.banners : [],
+        categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : SITE_DATA.categories,
+        apps: Array.isArray(parsed.apps) ? parsed.apps : [],
+        news: Array.isArray(parsed.news) ? parsed.news : [],
+        changelog: Array.isArray(parsed.changelog) ? parsed.changelog : [],
+        faqs: Array.isArray(parsed.faqs) ? parsed.faqs : [],
+        quickLinks: Array.isArray(parsed.quickLinks) ? parsed.quickLinks : SITE_DATA.quickLinks,
+        policies: { ...SITE_DATA.policies, ...(parsed.policies || {}) }
+      };
+    }
+
+    async function enterDemoMode() {
+      DEMO_MODE = true;
+      try {
+        const res = await fetch("./data.json", { cache: "no-store" });
+        if (res.ok) mergeSiteData(await res.json());
+      } catch (e) {}
+      if (!SITE_DATA.apps.length) {
+        SITE_DATA.apps = [
+          { slug: "sample-rummy-pro", name: "Sample Rummy Pro", developer: "Demo Studio", iconUrl: "", version: "v2.4.1", sizeMB: 46.5, minAndroid: "Android 8.0+", updated: "Dec 2026", lastChecked: "31 Dec 2026", sortOrder: 1, order: Date.now(), status: "live", verification: "verified", badgeNew: true, badgeHot: false, category: "Yono Apps", buildType: "Standard APK", tags: ["Popular", "New Releases", "Yono Apps"], downloadUrl: "https://example.com", summary: "Demo sample listing to preview how your catalog works.", whatsNew: ["Faster 4G load"], htmlBody: "<h2>Overview</h2><p>Demo article body.</p>", metaTitle: "Sample Rummy Pro v2.4.1 Guide | YonoRummyOne", metaDesc: "Explore Sample Rummy Pro specs, MB size, and Android setup.", metaKeywords: "sample rummy", alerts: { danger: "", warn: "", tip: "" }, faqs: [{ q: "Is this a demo?", a: "Yes, connect GitHub to publish real apps." }] }
+        ];
+      }
+      launchPortal();
+      showToast("Demo Preview Active — Test any feature safely!");
+    }
+
+    function launchPortal() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("adminShell").classList.remove("hidden");
+      document.getElementById("connPill").innerHTML = DEMO_MODE ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>DEMO` : `<span class="w-1.5 h-1.5 rounded-full bg-brand"></span>LIVE`;
+      document.getElementById("connPill").className = DEMO_MODE
+        ? "inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[9px] font-mono font-bold text-amber-300 shrink-0"
+        : "inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-brand/15 border border-brand/30 text-[9px] font-mono font-bold text-brand shrink-0";
+      document.getElementById("engineRepoTag").textContent = DEMO_MODE ? "Demo Preview Mode" : `${GH.owner}/${GH.repo} (${GH.branch})`;
+      document.getElementById("drawerBrandName").textContent = SITE_DATA.site.siteName || "YonoRummyOne";
+
+      setInterval(() => {
+        sessionSeconds++;
+        const m = String(Math.floor(sessionSeconds / 60)).padStart(2, "0");
+        const s = String(sessionSeconds % 60).padStart(2, "0");
+        document.getElementById("sessionTimer").textContent = `${m}:${s}`;
+      }, 1000);
+
+      refreshAllUI();
+      navigateTo("dashboard");
+    }
+
+    function logoutAdmin() {
+      localStorage.removeItem(CFG_KEY);
+      location.reload();
+    }
+
+    async function pullLatestFromGitHub() {
+      if (DEMO_MODE) return showToast("In Demo Mode — connect GitHub to pull live data.");
+      try {
+        showToast("Pulling latest data.json...");
+        await loadRemoteDataJson();
+        PENDING = { dirtyData: false, appPages: {}, newsPages: {}, binaryFiles: {}, deletePaths: [] };
+        refreshAllUI();
+        showToast("Synced with GitHub!");
+      } catch (e) { showToast(`Pull failed: ${e.message}`, true); }
+    }
+
+    // NAVIGATION
+    const VIEW_TITLES = {
+      dashboard: "Dashboard", apps: "App Catalog", "app-editor": "App Editor",
+      news: "News Section", "news-editor": "Article Editor", banners: "Hero Banners",
+      categories: "Categories", changelog: "Changelog", faqs: "Website FAQs",
+      links: "Links & Policies", publish: "GitHub Sync", settings: "Global Settings"
+    };
+
+    function navigateTo(view) {
+      closeMasterDrawer();
+      currentView = view;
+      document.querySelectorAll("main > section").forEach(s => s.classList.add("hidden"));
+      document.getElementById(`view-${view}`).classList.remove("hidden");
+
+      const isEditor = view === "app-editor" || view === "news-editor";
+      document.getElementById("editorBackBtn").classList.toggle("hidden", !isEditor);
+      document.getElementById("editorCleanBtn").classList.toggle("hidden", view !== "app-editor");
+      document.getElementById("quickNavBar").classList.toggle("hidden", isEditor);
+      document.getElementById("topBarTitle").textContent = VIEW_TITLES[view] || "Admin";
+      document.getElementById("topBarSub").textContent = SITE_DATA.site.siteName || "YonoRummyOne";
+
+      document.querySelectorAll(".qnav-pill").forEach(p => {
+        const active = p.dataset.nav === view;
+        p.className = active
+          ? "qnav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-brand text-canvas"
+          : "qnav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-field border border-edge text-slate-300";
+      });
+      document.querySelectorAll(".dnav-card").forEach(c => {
+        const active = c.dataset.dnav === view;
+        c.className = active
+          ? "dnav-card p-3.5 rounded-xl bg-brand/10 border border-brand text-left flex items-center gap-3 transition"
+          : "dnav-card p-3.5 rounded-xl bg-panel border border-edge text-left flex items-center gap-3 hover:border-brand/50 transition";
+      });
+
+      if (view === "publish") renderPublishQueue();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeEditor() {
+      navigateTo(currentView === "news-editor" ? "news" : "apps");
+    }
+    function openMasterDrawer() { document.getElementById("masterDrawer").classList.remove("hidden"); document.body.style.overflow = "hidden"; }
+    function closeMasterDrawer() { document.getElementById("masterDrawer").classList.add("hidden"); document.body.style.overflow = ""; }
+
+    // QUEUE & COUNTS
+    function getPendingCount() {
+      return (PENDING.dirtyData ? 1 : 0) + Object.keys(PENDING.appPages).length + Object.keys(PENDING.newsPages).length + Object.keys(PENDING.binaryFiles).length + PENDING.deletePaths.length;
+    }
+
+    function markDirty() {
+      PENDING.dirtyData = true;
+      updatePendingIndicators();
+    }
+
+    function updatePendingIndicators() {
+      const n = getPendingCount();
+      const topBtn = document.getElementById("topPushBtn");
+      const topTxt = document.getElementById("topPushText");
+      if (n > 0) {
+        topBtn.className = "px-3 py-1.5 rounded-xl bg-brand text-canvas text-xs font-extrabold flex items-center gap-1.5 shadow-md shadow-brand/20 transition";
+        topTxt.textContent = `Push (${n})`;
+      } else {
+        topBtn.className = "px-3 py-1.5 rounded-xl bg-field border border-edge text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5 transition";
+        topTxt.textContent = "Synced";
+      }
+      document.getElementById("statPending").textContent = n > 0 ? `${n} pending` : "All synced";
+      document.getElementById("dPendingText").textContent = n > 0 ? `${n} queued` : "All synced";
+      document.getElementById("dashPushLabel").textContent = n > 0 ? `Push ${n} Changes Live` : "Push to Live Site";
+    }
+
+    function refreshAllUI() {
+      const apps = SITE_DATA.apps || [];
+      const liveApps = apps.filter(a => a.status !== "draft");
+      const draftApps = apps.filter(a => a.status === "draft");
+      const news = SITE_DATA.news || [];
+      const pinnedNews = news.filter(n => n.pinned);
+      const banners = (SITE_DATA.banners || []).filter(b => b.enabled !== false);
+
+      document.getElementById("kpiLiveApps").textContent = liveApps.length;
+      document.getElementById("kpiDraftApps").textContent = `${draftApps.length} drafts`;
+      document.getElementById("kpiNews").textContent = news.length;
+      document.getElementById("kpiPinnedNews").textContent = `${pinnedNews.length} pinned`;
+      document.getElementById("kpiChangelog").textContent = (SITE_DATA.changelog || []).length;
+      document.getElementById("kpiFaqs").textContent = (SITE_DATA.faqs || []).length;
+      document.getElementById("statBanners").textContent = banners.length;
+      document.getElementById("statCats").textContent = (SITE_DATA.categories || []).length;
+
+      document.getElementById("dCountApps").textContent = `${apps.length} apps`;
+      document.getElementById("dCountBanners").textContent = `${banners.length} active`;
+      document.getElementById("dCountCats").textContent = `${(SITE_DATA.categories || []).length} tags`;
+      document.getElementById("dCountNews").textContent = `${news.length} reports`;
+      document.getElementById("dCountCl").textContent = `${(SITE_DATA.changelog || []).length} logs`;
+      document.getElementById("dCountFaqs").textContent = `${(SITE_DATA.faqs || []).length} FAQs`;
+      document.getElementById("drawerBrandName").textContent = SITE_DATA.site.siteName || "YonoRummyOne";
+
+      renderAppsCatalog();
+      renderNewsCatalog();
+      renderBannersAdmin();
+      renderCategoriesAdmin();
+      renderChangelogAdmin();
+      renderSiteFaqsAdmin();
+      renderLinksAndPoliciesAdmin();
+      populateGlobalSettings();
+      updatePendingIndicators();
+    }
+
+    // =========================================================================
+    // APP CATALOG & EDITOR
+    // =========================================================================
+    function setAppFilter(f) {
+      appFilter = f;
+      document.querySelectorAll(".af-chip").forEach(b => {
+        const active = b.dataset.af === f;
+        b.className = active ? "af-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-action text-white" : "af-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-panel border border-edge text-slate-300";
+      });
+      renderAppsCatalog();
+    }
+
+    function renderAppsCatalog() {
+      const all = SITE_DATA.apps || [];
+      document.getElementById("fcAll").textContent = all.length;
+      document.getElementById("fcLive").textContent = all.filter(a => a.status !== "draft").length;
+      document.getElementById("fcDraft").textContent = all.filter(a => a.status === "draft").length;
+      document.getElementById("fcVer").textContent = all.filter(a => a.verification !== "caution").length;
+      document.getElementById("fcCaut").textContent = all.filter(a => a.verification === "caution").length;
+
+      const catSel = document.getElementById("appCatFilter");
+      const curCat = catSel.value || "all";
+      catSel.innerHTML = `<option value="all">All Categories</option>` + (SITE_DATA.categories || []).map(c => `<option value="${esc(c)}" ${c === curCat ? "selected" : ""}>${esc(c)}</option>`).join("");
+
+      const q = (document.getElementById("appSearchInput").value || "").trim().toLowerCase();
+      const sort = document.getElementById("appSortFilter").value;
+
+      let list = all.filter(a => {
+        if (appFilter === "live" && a.status === "draft") return false;
+        if (appFilter === "draft" && a.status !== "draft") return false;
+        if (appFilter === "verified" && a.verification === "caution") return false;
+        if (appFilter === "caution" && a.verification !== "caution") return false;
+        if (curCat !== "all" && !(a.tags || []).includes(curCat) && a.category !== curCat) return false;
+        if (q && !(String(a.name).toLowerCase().includes(q) || String(a.slug).toLowerCase().includes(q) || String(a.metaKeywords || "").toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (sort === "order") list.sort((a, b) => (Number(a.sortOrder) || 9999) - (Number(b.sortOrder) || 9999));
+      else if (sort === "latest") list.sort((a, b) => (b.order || 0) - (a.order || 0));
+      else list.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+
+      document.getElementById("appsListCount").textContent = list.length;
+      const box = document.getElementById("appsCatalogRows");
+      if (!list.length) {
+        box.innerHTML = `<div class="p-8 text-center rounded-xl bg-field border border-edge"><p class="text-sm font-bold text-white">No matching apps</p><p class="text-xs text-slate-400 mt-1">Tap <strong>+ New App</strong> to add your first listing.</p></div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(a => `
+        <div class="p-3 rounded-xl bg-field border border-edge hover:border-slate-700 flex items-center justify-between gap-2.5 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 squircle bg-panel2 border border-edge overflow-hidden flex items-center justify-center shrink-0">
+              ${a.iconUrl ? `<img src="${a._iconPreview || ('./' + esc(a.iconUrl))}" class="w-full h-full object-cover" onerror="this.style.display='none'" />` : `<span class="text-xs font-extrabold text-brand">${esc(a.name.slice(0,2).toUpperCase())}</span>`}
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <p class="text-xs sm:text-sm font-extrabold text-white truncate">${esc(a.name)}</p>
+                <span class="font-mono text-[10px] text-slate-500">#${a.sortOrder || 1}</span>
+              </div>
+              <div class="flex items-center gap-1.5 mt-0.5 text-[10px] truncate">
+                <span class="${a.status === 'draft' ? 'text-amber-400' : 'text-brand'} font-bold">${a.status === 'draft' ? '● DRAFT' : '● LIVE'}</span>
+                <span class="text-slate-600">&bull;</span>
+                <span class="text-slate-400 truncate">${esc((a.tags || []).join(', ') || a.category || 'App')}</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="openAppEditor('${esc(a.slug)}')" class="px-3 py-1.5 rounded-lg bg-action hover:bg-blue-600 text-white text-xs font-bold">Edit</button>
+            <button onclick="deleteApp('${esc(a.slug)}')" class="p-1.5 rounded-lg bg-red-500/15 text-red-300 hover:bg-red-500/25" aria-label="Delete">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function switchAppTab(t) {
+      ["basic", "html", "seo", "images", "alerts", "faqs"].forEach(k => document.getElementById(`aet-${k}`).classList.toggle("hidden", k !== t));
+      document.querySelectorAll(".aet-btn").forEach(b => {
+        b.className = b.dataset.aet === t ? "aet-btn py-2 rounded-lg text-xs font-bold bg-brand text-canvas" : "aet-btn py-2 rounded-lg text-xs font-semibold text-slate-400";
+      });
+    }
+
+    function openAppEditor(slug) {
+      editingAppSlug = slug;
+      tempAppIcon = null;
+      tempAppOg = null;
+      const app = slug ? SITE_DATA.apps.find(a => a.slug === slug) : null;
+      tempAppScreenshots = (app?.screenshots || []).map(u => ({ url: u, preview: u.startsWith("http") ? u : `./${u}` }));
+
+      document.getElementById("aLive").checked = app ? app.status !== "draft" : true;
+      document.getElementById("aName").value = app?.name || "";
+      document.getElementById("aSlug").value = app?.slug || "";
+      document.getElementById("aIconUrl").value = app?.iconUrl || "";
+      document.getElementById("aIconStatus").textContent = app?.iconUrl ? "Current icon loaded" : "Auto WebP compressed";
+      document.getElementById("aIconPrev").innerHTML = app?.iconUrl ? `<img src="${app._iconPreview || ('./' + esc(app.iconUrl))}" class="w-full h-full object-cover" />` : "ICON";
+      document.getElementById("aYoutubeUrl").value = app?.youtubeUrl || "";
+      document.getElementById("aDownloadUrl").value = app?.downloadUrl || "";
+      document.getElementById("aVersion").value = app?.version || "v1.0.0";
+      document.getElementById("aSize").value = app?.sizeMB ?? 45.0;
+      document.getElementById("aAndroid").value = app?.minAndroid || "Android 7.0+";
+      document.getElementById("aSortOrder").value = app?.sortOrder ?? ((SITE_DATA.apps || []).length + 1);
+      document.getElementById("aDev").value = app?.developer || "";
+      document.getElementById("aVerStatus").value = app?.verification || "verified";
+      document.getElementById("aBuildType").value = app?.buildType || "Standard APK";
+      document.getElementById("aBadgeNew").checked = !!app?.badgeNew;
+      document.getElementById("aBadgeHot").checked = !!app?.badgeHot;
+      document.getElementById("aComingSoon").checked = !!app?.comingSoon;
+      document.getElementById("aLaunchTimer").value = app?.launchTimer || "";
+      document.getElementById("aExtraCategories").value = (app?.extraCategories || []).join(", ");
+      document.getElementById("aSummary").value = app?.summary || "";
+      document.getElementById("aWhatsNew").value = (app?.whatsNew || []).join("\n");
+      document.getElementById("aLogChangelog").checked = !app;
+      document.getElementById("aHtmlBody").value = app?.htmlBody || "";
+      document.getElementById("aHtmlChars").textContent = (app?.htmlBody || "").length;
+      document.getElementById("aFeaturesList").value = (app?.features || []).join("\n");
+      document.getElementById("aMetaTitle").value = app?.metaTitle || "";
+      document.getElementById("aMetaDesc").value = app?.metaDesc || "";
+      document.getElementById("aMetaKeywords").value = app?.metaKeywords || "";
+      document.getElementById("aCanonical").value = app?.canonicalUrl || "";
+      document.getElementById("aTargetRegion").value = app?.targetRegion || "India";
+      document.getElementById("aOgImage").value = app?.ogImage || "";
+      document.getElementById("aOgStatus").textContent = app?.ogImage ? "Custom OG thumbnail set" : "Uses App Icon automatically if left blank. Recommended: 1200×630.";
+      document.getElementById("aAlertDanger").value = app?.alerts?.danger || "";
+      document.getElementById("aAlertWarn").value = app?.alerts?.warn || "";
+      document.getElementById("aAlertTip").value = app?.alerts?.tip || "";
+      renderAppScreenshotsGrid();
+
+      const selectedTags = app?.tags || ["New Releases"];
+      document.getElementById("aCategoryCheckboxes").innerHTML = (SITE_DATA.categories || []).map(c => `
+        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-field border border-edge cursor-pointer">
+          <input type="checkbox" value="${esc(c)}" class="a-cat-cb accent-brand" ${selectedTags.includes(c) ? "checked" : ""} />
+          <span class="truncate">${esc(c)}</span>
+        </label>
+      `).join("");
+
+      const fqBox = document.getElementById("aFaqRows");
+      fqBox.innerHTML = "";
+      (app?.faqs && app.faqs.length ? app.faqs : [{ q: "", a: "" }]).forEach(f => addAppFaqRow(f.q, f.a));
+
+      switchAppTab("basic");
+      toggleRichPreview("a", false);
+      updateAppSerp();
+      navigateTo("app-editor");
+      document.getElementById("topBarTitle").textContent = app ? app.name : "New App";
+    }
+
+    function autoAppSlug() {
+      if (!editingAppSlug) document.getElementById("aSlug").value = slugify(document.getElementById("aName").value);
+    }
+
+    async function handleAppIconUpload(e) {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        tempAppIcon = await compressToWebP(f, 256, 256, 0.85);
+        document.getElementById("aIconPrev").innerHTML = `<img src="${tempAppIcon.dataUrl}" class="w-full h-full object-cover" />`;
+        document.getElementById("aIconStatus").textContent = `Ready (${tempAppIcon.ext.toUpperCase()})`;
+      } catch (err) { showToast("Image compression failed.", true); }
+      e.target.value = "";
+    }
+
+    function cleanCurrentAppFields() {
+      const nameEl = document.getElementById("aName");
+      const slugEl = document.getElementById("aSlug");
+      nameEl.value = nameEl.value.replace(/\s+/g, " ").trim();
+      slugEl.value = slugify(slugEl.value || nameEl.value);
+      const kwEl = document.getElementById("aMetaKeywords");
+      kwEl.value = Array.from(new Set(kwEl.value.split(",").map(s => s.trim()).filter(Boolean))).join(", ");
+      const ecEl = document.getElementById("aExtraCategories");
+      ecEl.value = Array.from(new Set(ecEl.value.split(",").map(s => s.trim()).filter(Boolean))).join(", ");
+      const wnEl = document.getElementById("aWhatsNew");
+      wnEl.value = wnEl.value.split("\n").map(s => s.replace(/^[\*\-•]+\s*/, "").trim()).filter(Boolean).join("\n");
+      const htmlEl = document.getElementById("aHtmlBody");
+      htmlEl.value = htmlEl.value.replace(/\n{3,}/g, "\n\n").trim();
+      document.getElementById("aHtmlChars").textContent = htmlEl.value.length;
+      updateAppSerp();
+      showToast("Fields cleaned & formatted!");
+    }
+
+    async function handleOgImageUpload(e, kind) {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        const res = await compressToWebP(f, 1200, 630, 0.85);
+        if (kind === "app") {
+          tempAppOg = res;
+          const slug = slugify(document.getElementById("aSlug").value || document.getElementById("aName").value) || `app-${Date.now()}`;
+          document.getElementById("aOgImage").value = `images/og-${slug}.${res.ext}`;
+          document.getElementById("aOgStatus").textContent = `Compressed OG thumbnail ready (${res.ext.toUpperCase()})`;
+        } else {
+          tempNewsOg = res;
+          const slug = slugify(document.getElementById("nSlug").value || document.getElementById("nTitle").value) || `news-${Date.now()}`;
+          document.getElementById("nOgImage").value = `images/og-news-${slug}.${res.ext}`;
+        }
+        showToast("OG thumbnail compressed to WebP!");
+      } catch (err) { showToast("OG image upload failed.", true); }
+      e.target.value = "";
+    }
+
+    function renderAppScreenshotsGrid() {
+      const box = document.getElementById("aScreenshotsGrid");
+      if (!tempAppScreenshots.length) {
+        box.innerHTML = `<div class="col-span-2 sm:col-span-3 p-6 text-center rounded-xl bg-field border border-edge text-xs text-slate-400">No screenshots added yet. Upload 2–4 app screenshots to boost user trust &amp; engagement.</div>`;
+        return;
+      }
+      box.innerHTML = tempAppScreenshots.map((s, i) => `
+        <div class="relative rounded-xl overflow-hidden bg-field border border-edge group">
+          <img src="${esc(s.preview || s.url)}" class="w-full h-36 object-cover" />
+          <div class="p-2 flex items-center justify-between bg-panel/90 text-[10px] font-mono">
+            <span class="text-slate-400">Shot #${i + 1}</span>
+            <button type="button" onclick="removeAppScreenshot(${i})" class="text-red-400 font-bold">Remove</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function handleAppScreenshotsUpload(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const slug = slugify(document.getElementById("aSlug").value || document.getElementById("aName").value) || "app";
+      showToast(`Compressing ${files.length} screenshot(s)...`);
+      for (const f of files) {
+        try {
+          const res = await compressToWebP(f, 900, 900, 0.84);
+          const path = `images/shot-${slug}-${Date.now()}-${Math.floor(Math.random()*999)}.${res.ext}`;
+          PENDING.binaryFiles[path] = res.base64;
+          tempAppScreenshots.push({ url: path, preview: res.dataUrl });
+        } catch (err) {}
+      }
+      renderAppScreenshotsGrid();
+      showToast("Screenshots compressed & added!");
+      e.target.value = "";
+    }
+
+    function addAppScreenshotUrl() {
+      const inp = document.getElementById("aShotUrlInput");
+      const u = inp.value.trim();
+      if (!u) return;
+      tempAppScreenshots.push({ url: u, preview: u });
+      inp.value = "";
+      renderAppScreenshotsGrid();
+    }
+
+    function removeAppScreenshot(idx) {
+      const item = tempAppScreenshots[idx];
+      if (item && PENDING.binaryFiles[item.url]) delete PENDING.binaryFiles[item.url];
+      tempAppScreenshots.splice(idx, 1);
+      renderAppScreenshotsGrid();
+    }
+
+    function autoFillAppSeo() {
+      const name = document.getElementById("aName").value.trim() || "App";
+      const ver = document.getElementById("aVersion").value.trim() || "Latest";
+      const size = document.getElementById("aSize").value.trim() || "45";
+      const site = SITE_DATA.site.siteName || "YonoRummyOne";
+      document.getElementById("aMetaTitle").value = `${name} Guide, Specs, ${ver} & Setup Tips`.slice(0, 58);
+      document.getElementById("aMetaDesc").value = `Explore ${name} ${ver} (${size} MB) Android specs, features, release notes, and safe installation tips on ${site} today.`.slice(0, 155);
+      document.getElementById("aMetaKeywords").value = `${name}, ${name} apk, ${name} ${ver}, ${name} app, ${name} android guide, ${site}`;
+      updateAppSerp();
+      showToast("SEO auto-filled!");
+    }
+
+    function updateAppSerp() {
+      const base = (SITE_DATA.site.baseUrl || "https://yonorummyone.com").replace(/\/+$/, "");
+      const slug = slugify(document.getElementById("aSlug").value || document.getElementById("aName").value) || "app-name";
+      const t = document.getElementById("aMetaTitle").value;
+      const d = document.getElementById("aMetaDesc").value;
+      const reg = document.getElementById("aTargetRegion")?.value || "India";
+      document.getElementById("aSlugPreview").textContent = `/app/${slug}.html`;
+      document.getElementById("serpAppUrl").textContent = `${base} › app › ${slug}`;
+      document.getElementById("serpAppTitle").textContent = t || `${document.getElementById("aName").value || "App Name"} — ${SITE_DATA.site.siteName}`;
+      document.getElementById("serpAppMeta").textContent = `Free · Android · ${reg} · Verified Specs`;
+      document.getElementById("serpAppDesc").textContent = d || document.getElementById("aSummary").value || "Meta description preview...";
+      const tl = document.getElementById("aTitleLen"), dl = document.getElementById("aDescLen");
+      if (t.length > 58) { tl.textContent = `${t.length} / 58 chars (Too Long)`; tl.className = "font-mono text-red-400 font-bold"; }
+      else if (t.length >= 35) { tl.textContent = `✓ ${t.length} / 58 chars (Optimal)`; tl.className = "font-mono text-brand font-bold"; }
+      else { tl.textContent = `${t.length} / 58 chars`; tl.className = "font-mono text-slate-400"; }
+
+      if (d.length > 155) { dl.textContent = `${d.length} / 155 chars (Too Long)`; dl.className = "font-mono text-red-400 font-bold"; }
+      else if (d.length >= 110) { dl.textContent = `✓ ${d.length} / 155 chars (Optimal)`; dl.className = "font-mono text-brand font-bold"; }
+      else { dl.textContent = `${d.length} / 155 chars`; dl.className = "font-mono text-slate-400"; }
+    }
+
+    function addAppFaqRow(q = "", a = "") {
+      const div = document.createElement("div");
+      div.className = "afq-item p-3 rounded-xl bg-field border border-edge space-y-2";
+      div.innerHTML = `<div class="flex justify-between"><span class="text-[10px] font-bold uppercase text-slate-400">Question</span><button type="button" onclick="this.closest('.afq-item').remove()" class="text-xs font-bold text-red-400">Remove</button></div><input type="text" class="afq-q w-full px-3 py-2 rounded-lg bg-panel border border-edge text-xs text-white" placeholder="e.g., Is this app safe?" value="${esc(q)}" /><span class="block text-[10px] font-bold uppercase text-slate-500 pt-1">Answer (HTML Supported)</span><textarea rows="2" class="afq-a w-full px-3 py-2 rounded-lg bg-panel border border-edge text-xs text-white" placeholder="Write answer (supports &lt;strong&gt;, &lt;a&gt; links)...">${esc(a)}</textarea>`;
+      document.getElementById("aFaqRows").appendChild(div);
+    }
+
+    async function saveAppDraft(pushNow) {
+      const name = document.getElementById("aName").value.trim();
+      const slug = slugify(document.getElementById("aSlug").value.trim() || name);
+      const downloadUrl = document.getElementById("aDownloadUrl").value.trim();
+      if (!name || !slug) return showToast("App Name & Slug are required.", true);
+      if (!downloadUrl) return showToast("Referral / Download URL is required.", true);
+
+      const now = new Date();
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const updated = `${months[now.getMonth()]} ${now.getFullYear()}`;
+      const lastChecked = `${String(now.getDate()).padStart(2, "0")} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+      let iconUrl = document.getElementById("aIconUrl").value.trim();
+      let _iconPreview = null;
+      if (tempAppIcon) {
+        iconUrl = `images/app-${slug}.${tempAppIcon.ext}`;
+        PENDING.binaryFiles[iconUrl] = tempAppIcon.base64;
+        _iconPreview = tempAppIcon.dataUrl;
+      }
+
+      let ogImage = document.getElementById("aOgImage").value.trim();
+      if (tempAppOg) {
+        ogImage = `images/og-${slug}.${tempAppOg.ext}`;
+        PENDING.binaryFiles[ogImage] = tempAppOg.base64;
+      }
+
+      const tags = Array.from(document.querySelectorAll(".a-cat-cb:checked")).map(c => c.value);
+      const extraCategories = document.getElementById("aExtraCategories").value.split(",").map(s => s.trim()).filter(Boolean);
+      const whatsNew = document.getElementById("aWhatsNew").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const features = document.getElementById("aFeaturesList").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const screenshots = tempAppScreenshots.map(s => s.url).filter(Boolean);
+      const faqs = Array.from(document.querySelectorAll("#aFaqRows .afq-item")).map(el => ({ q: el.querySelector(".afq-q").value.trim(), a: el.querySelector(".afq-a").value.trim() })).filter(f => f.q && f.a);
+      const version = document.getElementById("aVersion").value.trim() || "v1.0.0";
+      const sizeMB = parseFloat(document.getElementById("aSize").value) || 0;
+
+      const idx = editingAppSlug ? SITE_DATA.apps.findIndex(a => a.slug === editingAppSlug) : SITE_DATA.apps.findIndex(a => a.slug === slug);
+      const prevVersion = idx >= 0 ? SITE_DATA.apps[idx].version : "";
+
+      const appObj = {
+        slug, name, iconUrl,
+        youtubeUrl: document.getElementById("aYoutubeUrl").value.trim(),
+        developer: document.getElementById("aDev").value.trim() || "Verified Release",
+        accent: "#0B5D46", version, sizeMB,
+        minAndroid: document.getElementById("aAndroid").value.trim() || "Android 7.0+",
+        updated, lastChecked,
+        sortOrder: parseInt(document.getElementById("aSortOrder").value, 10) || 1,
+        order: Date.now(),
+        status: document.getElementById("aLive").checked ? "live" : "draft",
+        verification: document.getElementById("aVerStatus").value,
+        badgeNew: document.getElementById("aBadgeNew").checked,
+        badgeHot: document.getElementById("aBadgeHot").checked,
+        comingSoon: document.getElementById("aComingSoon").checked,
+        launchTimer: document.getElementById("aLaunchTimer").value.trim(),
+        category: tags[0] || extraCategories[0] || "Yono Apps",
+        buildType: document.getElementById("aBuildType").value,
+        tags, extraCategories, downloadUrl,
+        summary: document.getElementById("aSummary").value.trim(),
+        whatsNew, features, screenshots,
+        htmlBody: document.getElementById("aHtmlBody").value.trim(),
+        metaTitle: document.getElementById("aMetaTitle").value.trim(),
+        metaDesc: document.getElementById("aMetaDesc").value.trim(),
+        metaKeywords: document.getElementById("aMetaKeywords").value.trim(),
+        canonicalUrl: document.getElementById("aCanonical").value.trim(),
+        targetRegion: document.getElementById("aTargetRegion").value || "India",
+        ogImage,
+        alerts: {
+          danger: document.getElementById("aAlertDanger").value.trim(),
+          warn: document.getElementById("aAlertWarn").value.trim(),
+          tip: document.getElementById("aAlertTip").value.trim()
+        },
+        faqs
+      };
+      if (_iconPreview) appObj._iconPreview = _iconPreview;
+
+      if (idx >= 0) SITE_DATA.apps[idx] = appObj;
+      else SITE_DATA.apps.unshift(appObj);
+
+      if (editingAppSlug && editingAppSlug !== slug) {
+        PENDING.deletePaths.push(`app/${editingAppSlug}.html`);
+        delete PENDING.appPages[editingAppSlug];
+      }
+      PENDING.appPages[slug] = true;
+
+      if (document.getElementById("aLogChangelog").checked) {
+        SITE_DATA.changelog.unshift({
+          slug, appName: name,
+          from: prevVersion && prevVersion !== version ? prevVersion : "",
+          version, size: `${sizeMB.toFixed(1)} MB`, date: lastChecked,
+          type: "Major Builds",
+          note: whatsNew[0] || `Published verified ${version} release.`
+        });
+        if (SITE_DATA.changelog.length > 25) SITE_DATA.changelog.length = 25;
+      }
+
+      markDirty();
+      refreshAllUI();
+      if (pushNow) {
+        await pushAllToGitHub();
+        navigateTo("apps");
+      } else {
+        showToast(`${name} saved to Push Queue!`);
+        navigateTo("apps");
+      }
+    }
+
+    function deleteApp(slug) {
+      const a = SITE_DATA.apps.find(x => x.slug === slug);
+      if (!a || !confirm(`Delete "${a.name}" and its SEO page?`)) return;
+      SITE_DATA.apps = SITE_DATA.apps.filter(x => x.slug !== slug);
+      SITE_DATA.changelog = (SITE_DATA.changelog || []).filter(c => c.slug !== slug);
+      delete PENDING.appPages[slug];
+      PENDING.deletePaths.push(`app/${slug}.html`);
+      markDirty();
+      refreshAllUI();
+      showToast(`${a.name} queued for deletion. Tap Push to apply live.`);
+    }
+
+    // =========================================================================
+    // NEWS MANAGER & EDITOR
+    // =========================================================================
+    function setNewsFilter(f) {
+      newsFilter = f;
+      document.querySelectorAll(".nf-chip").forEach(b => {
+        b.className = b.dataset.nf === f ? "nf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-action text-white" : "nf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-field border border-edge text-slate-300";
+      });
+      renderNewsCatalog();
+    }
+
+    function renderNewsCatalog() {
+      const all = SITE_DATA.news || [];
+      document.getElementById("ncAll").textContent = all.length;
+      document.getElementById("ncLive").textContent = all.filter(n => n.status !== "draft").length;
+      document.getElementById("ncDraft").textContent = all.filter(n => n.status === "draft").length;
+      document.getElementById("ncPin").textContent = all.filter(n => n.pinned).length;
+
+      const q = (document.getElementById("newsSearchInput").value || "").trim().toLowerCase();
+      const list = all.filter(n => {
+        if (newsFilter === "live" && n.status === "draft") return false;
+        if (newsFilter === "draft" && n.status !== "draft") return false;
+        if (newsFilter === "pinned" && !n.pinned) return false;
+        if (q && !(String(n.title).toLowerCase().includes(q) || String(n.category || "").toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById("newsListCount").textContent = list.length;
+      const box = document.getElementById("newsCatalogRows");
+      if (!list.length) {
+        box.innerHTML = `<div class="p-8 text-center rounded-xl bg-field border border-edge text-xs text-slate-400">No articles found. Tap <strong>+ New Article</strong> to publish one.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(n => `
+        <div class="p-3.5 rounded-xl bg-field border border-edge space-y-3">
+          <div class="flex items-start gap-3">
+            <div class="w-12 h-12 rounded-xl bg-panel2 border border-edge overflow-hidden flex items-center justify-center shrink-0">
+              ${n.imageUrl ? `<img src="${n._imgPreview || ('./' + esc(n.imageUrl))}" class="w-full h-full object-cover" />` : `<span class="text-[10px] font-bold text-brand">NEWS</span>`}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center flex-wrap gap-1.5 text-[10px] mb-1">
+                <span class="font-bold text-sky-400">${esc(n.category || 'News')}</span>
+                <span class="${n.status === 'draft' ? 'text-amber-400' : 'text-brand'} font-bold">${n.status === 'draft' ? '● Draft' : '● Live'}</span>
+                ${n.pinned ? `<span class="px-1.5 py-0.5 rounded bg-brand/15 text-brand font-bold">PINNED</span>` : ''}
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2">${esc(n.title)}</p>
+              <p class="font-mono text-[10px] text-slate-400 mt-1">${esc(n.date)} ${n.linkedApp ? `&bull; ${esc(n.linkedApp)}` : ''}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openNewsEditor('${esc(n.slug)}')" class="flex-1 py-2 rounded-lg bg-action hover:bg-blue-600 text-white text-xs font-bold">Edit Article</button>
+            <button onclick="toggleNewsPin('${esc(n.slug)}')" class="px-3 py-2 rounded-lg bg-panel border border-edge text-xs font-bold ${n.pinned ? 'text-brand border-brand/40' : 'text-slate-300'}">${n.pinned ? 'Pinned' : 'Pin'}</button>
+            <button onclick="deleteNews('${esc(n.slug)}')" class="px-3 py-2 rounded-lg bg-red-500/15 text-red-300 text-xs font-bold">Del</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function switchNewsTab(t) {
+      ["details", "html", "seo"].forEach(k => document.getElementById(`net-${k}`).classList.toggle("hidden", k !== t));
+      document.querySelectorAll(".net-btn").forEach(b => {
+        b.className = b.dataset.net === t ? "net-btn py-2 rounded-lg text-xs font-bold bg-brand text-canvas" : "net-btn py-2 rounded-lg text-xs font-semibold text-slate-400";
+      });
+    }
+
+    function openNewsEditor(slug) {
+      editingNewsSlug = slug;
+      tempNewsImg = null;
+      tempNewsOg = null;
+      const n = slug ? SITE_DATA.news.find(x => x.slug === slug) : null;
+
+      document.getElementById("nLive").checked = n ? n.status !== "draft" : true;
+      document.getElementById("nPinned").checked = !!n?.pinned;
+      document.getElementById("nTitle").value = n?.title || "";
+      document.getElementById("nSlug").value = n?.slug || "";
+      document.getElementById("nCat").value = n?.category || "App Updates";
+      document.getElementById("nAuthor").value = n?.author || `${SITE_DATA.site.siteName} Desk`;
+      document.getElementById("nReadTime").value = n?.readTime || "3 min read";
+      document.getElementById("nImgUrl").value = n?.imageUrl || "";
+      document.getElementById("nImgPrev").innerHTML = n?.imageUrl ? `<img src="${n._imgPreview || ('./' + esc(n.imageUrl))}" class="w-full h-full object-cover" />` : "IMG";
+      document.getElementById("nSummary").value = n?.summary || "";
+      document.getElementById("nTakeaways").value = (n?.takeaways || []).join("\n");
+      document.getElementById("nHtmlBody").value = n?.bodyHtml || "";
+      document.getElementById("nMetaTitle").value = n?.metaTitle || "";
+      document.getElementById("nMetaDesc").value = n?.metaDesc || "";
+      document.getElementById("nMetaKeywords").value = n?.metaKeywords || "";
+      document.getElementById("nCanonical").value = n?.canonicalUrl || "";
+      document.getElementById("nOgImage").value = n?.ogImage || "";
+
+      const appSel = document.getElementById("nLinkedApp");
+      appSel.innerHTML = `<option value="">— None —</option>` + (SITE_DATA.apps || []).map(a => `<option value="${esc(a.name)}" ${a.name === n?.linkedApp ? "selected" : ""}>${esc(a.name)}</option>`).join("");
+
+      switchNewsTab("details");
+      toggleRichPreview("n", false);
+      updateNewsSerp();
+      navigateTo("news-editor");
+      document.getElementById("topBarTitle").textContent = n ? "Edit Article" : "New Article";
+    }
+
+    function autoNewsSlug() {
+      if (!editingNewsSlug) document.getElementById("nSlug").value = slugify(document.getElementById("nTitle").value);
+    }
+
+    async function handleNewsImgUpload(e) {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        tempNewsImg = await compressToWebP(f, 800, 450, 0.85);
+        document.getElementById("nImgPrev").innerHTML = `<img src="${tempNewsImg.dataUrl}" class="w-full h-full object-cover" />`;
+      } catch (err) { showToast("Image error.", true); }
+      e.target.value = "";
+    }
+
+    function autoFillNewsSeo() {
+      const t = document.getElementById("nTitle").value.trim() || "Report";
+      const s = document.getElementById("nSummary").value.trim();
+      const cat = document.getElementById("nCat").value || "News";
+      const linked = document.getElementById("nLinkedApp").value.trim();
+      const site = SITE_DATA.site.siteName || "YonoRummyOne";
+      document.getElementById("nMetaTitle").value = `${t} | ${site}`.slice(0, 60);
+      document.getElementById("nMetaDesc").value = (s || `Read ${t} — latest Android guide, version details, and device safety tips on ${site}.`).slice(0, 155);
+      const kwList = [linked, linked ? `${linked} apk` : "", t.split(":")[0].trim(), cat, "android guide", site].filter(Boolean);
+      document.getElementById("nMetaKeywords").value = Array.from(new Set(kwList)).join(", ");
+      updateNewsSerp();
+      showToast("Article SEO & Keywords auto-filled!");
+    }
+
+    function updateNewsSerp() {
+      const base = (SITE_DATA.site.baseUrl || "https://yonorummyone.com").replace(/\/+$/, "");
+      const slug = slugify(document.getElementById("nSlug").value || document.getElementById("nTitle").value) || "article-slug";
+      const t = document.getElementById("nMetaTitle").value;
+      const d = document.getElementById("nMetaDesc").value;
+      document.getElementById("serpNewsUrl").textContent = `${base} › news › ${slug}`;
+      document.getElementById("serpNewsTitle").textContent = t || document.getElementById("nTitle").value || "Article Title";
+      document.getElementById("serpNewsDesc").textContent = d || document.getElementById("nSummary").value || "Article summary...";
+      const tl = document.getElementById("nTitleLen"), dl = document.getElementById("nDescLen");
+      if (tl) { tl.textContent = `${t.length} / 60`; tl.className = t.length > 60 ? "font-mono text-red-400 font-bold" : "font-mono text-brand"; }
+      if (dl) { dl.textContent = `${d.length} / 155`; dl.className = d.length > 155 ? "font-mono text-red-400 font-bold" : "font-mono text-brand"; }
+    }
+
+    async function saveNewsDraft(pushNow) {
+      const title = document.getElementById("nTitle").value.trim();
+      const slug = slugify(document.getElementById("nSlug").value.trim() || title);
+      if (!title || !slug) return showToast("Headline & Slug are required.", true);
+
+      const now = new Date();
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const dateStr = `${String(now.getDate()).padStart(2, "0")} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+      let imageUrl = document.getElementById("nImgUrl").value.trim();
+      let _imgPreview = null;
+      if (tempNewsImg) {
+        imageUrl = `images/news-${slug}.${tempNewsImg.ext}`;
+        PENDING.binaryFiles[imageUrl] = tempNewsImg.base64;
+        _imgPreview = tempNewsImg.dataUrl;
+      }
+      let newsOgUrl = document.getElementById("nOgImage").value.trim();
+      if (tempNewsOg) {
+        newsOgUrl = `images/og-news-${slug}.${tempNewsOg.ext}`;
+        PENDING.binaryFiles[newsOgUrl] = tempNewsOg.base64;
+      }
+
+      const pinned = document.getElementById("nPinned").checked;
+      if (pinned) SITE_DATA.news.forEach(x => { x.pinned = false; });
+
+      const obj = {
+        slug, title, imageUrl,
+        category: document.getElementById("nCat").value,
+        status: document.getElementById("nLive").checked ? "live" : "draft",
+        pinned,
+        linkedApp: document.getElementById("nLinkedApp").value,
+        author: document.getElementById("nAuthor").value.trim() || `${SITE_DATA.site.siteName} Desk`,
+        date: dateStr,
+        readTime: document.getElementById("nReadTime").value.trim() || "3 min read",
+        summary: document.getElementById("nSummary").value.trim(),
+        takeaways: document.getElementById("nTakeaways").value.split("\n").map(s => s.trim()).filter(Boolean),
+        bodyHtml: document.getElementById("nHtmlBody").value.trim(),
+        metaTitle: document.getElementById("nMetaTitle").value.trim(),
+        metaDesc: document.getElementById("nMetaDesc").value.trim(),
+        metaKeywords: document.getElementById("nMetaKeywords").value.trim(),
+        canonicalUrl: document.getElementById("nCanonical").value.trim(),
+        ogImage: newsOgUrl,
+        hasStaticPage: true
+      };
+      if (_imgPreview) obj._imgPreview = _imgPreview;
+
+      const idx = editingNewsSlug ? SITE_DATA.news.findIndex(x => x.slug === editingNewsSlug) : SITE_DATA.news.findIndex(x => x.slug === slug);
+      if (idx >= 0) SITE_DATA.news[idx] = obj;
+      else SITE_DATA.news.unshift(obj);
+
+      if (editingNewsSlug && editingNewsSlug !== slug) {
+        PENDING.deletePaths.push(`news/${editingNewsSlug}.html`);
+        delete PENDING.newsPages[editingNewsSlug];
+      }
+      PENDING.newsPages[slug] = true;
+
+      markDirty();
+      refreshAllUI();
+      if (pushNow) { await pushAllToGitHub(); navigateTo("news"); }
+      else { showToast("Article saved to Push Queue!"); navigateTo("news"); }
+    }
+
+    function toggleNewsPin(slug) {
+      SITE_DATA.news.forEach(n => { n.pinned = n.slug === slug ? !n.pinned : false; });
+      markDirty(); refreshAllUI(); showToast("Lead pin updated (queued).");
+    }
+
+    function deleteNews(slug) {
+      const n = SITE_DATA.news.find(x => x.slug === slug);
+      if (!n || !confirm(`Delete article "${n.title}"?`)) return;
+      SITE_DATA.news = SITE_DATA.news.filter(x => x.slug !== slug);
+      delete PENDING.newsPages[slug];
+      if (n.hasStaticPage) PENDING.deletePaths.push(`news/${slug}.html`);
+      markDirty(); refreshAllUI(); showToast("Article queued for deletion.");
+    }
+
+    // =========================================================================
+    // BANNERS, CATEGORIES, CHANGELOG, FAQS, LINKS, SETTINGS
+    // =========================================================================
+    function renderBannersAdmin() {
+      const list = SITE_DATA.banners || [];
+      const box = document.getElementById("bannersListContainer");
+      if (!list.length) {
+        box.innerHTML = `<div class="p-6 text-center rounded-xl bg-field border border-edge text-xs text-slate-400">No hero banners yet. Tap <strong>+ Upload Banner</strong> to add one.</div>`;
+      } else {
+        box.innerHTML = list.map((b, i) => `
+          <div class="p-3.5 rounded-xl bg-field border border-edge space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-brand">Banner #${i + 1}</span>
+              <button onclick="removeBanner(${i})" class="text-xs font-bold text-red-400">Remove</button>
+            </div>
+            <img src="${b._preview || ('./' + esc(b.imageUrl))}" class="w-full h-32 object-cover rounded-xl border border-edge" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" value="${esc(b.title || '')}" onchange="SITE_DATA.banners[${i}].title=this.value; markDirty();" placeholder="Optional Overlay Title" class="px-3 py-2 rounded-lg bg-panel border border-edge text-xs text-white" />
+              <input type="text" value="${esc(b.linkUrl || '')}" onchange="SITE_DATA.banners[${i}].linkUrl=this.value; markDirty();" placeholder="Click URL (#apps or https://...)" class="px-3 py-2 rounded-lg bg-panel border border-edge text-xs text-white" />
+            </div>
+          </div>
+        `).join("");
+      }
+      document.getElementById("fbBadge").value = SITE_DATA.bannerFallback?.badge || "";
+      document.getElementById("fbCta").value = SITE_DATA.bannerFallback?.ctaText || "";
+      document.getElementById("fbText").value = SITE_DATA.bannerFallback?.text || "";
+    }
+
+    async function handleBannerUpload(e) {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        const res = await compressToWebP(f, 1280, 640, 0.85);
+        const path = `images/banner-${Date.now()}.${res.ext}`;
+        PENDING.binaryFiles[path] = res.base64;
+        SITE_DATA.banners.push({ imageUrl: path, linkUrl: "#apps", title: "", subtitle: "", badge: "", enabled: true, _preview: res.dataUrl });
+        markDirty(); refreshAllUI(); showToast("Banner added to Push Queue!");
+      } catch (err) { showToast("Banner upload failed.", true); }
+      e.target.value = "";
+    }
+
+    function removeBanner(i) {
+      const b = SITE_DATA.banners[i];
+      if (b && b.imageUrl && PENDING.binaryFiles[b.imageUrl]) delete PENDING.binaryFiles[b.imageUrl];
+      SITE_DATA.banners.splice(i, 1);
+      markDirty(); refreshAllUI();
+    }
+
+    function saveFallbackBanner() {
+      SITE_DATA.bannerFallback.badge = document.getElementById("fbBadge").value.trim() || "VERIFIED DESK";
+      SITE_DATA.bannerFallback.ctaText = document.getElementById("fbCta").value.trim() || "Safety Guides";
+      SITE_DATA.bannerFallback.text = document.getElementById("fbText").value.trim();
+      markDirty(); showToast("Fallback banner updated (queued).");
+    }
+
+    function renderCategoriesAdmin() {
+      document.getElementById("categoriesList").innerHTML = (SITE_DATA.categories || []).map((c, i) => `
+        <div class="p-3 rounded-xl bg-field border border-edge flex items-center justify-between">
+          <span class="text-xs font-bold text-white">${esc(c)}</span>
+          <button onclick="SITE_DATA.categories.splice(${i},1); markDirty(); refreshAllUI();" class="text-xs font-bold text-red-400">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    function addCategory() {
+      const v = document.getElementById("newCatInput").value.trim();
+      if (!v) return;
+      if (!SITE_DATA.categories.includes(v)) SITE_DATA.categories.push(v);
+      document.getElementById("newCatInput").value = "";
+      markDirty(); refreshAllUI(); showToast(`Category "${v}" added.`);
+    }
+
+    function renderChangelogAdmin() {
+      const box = document.getElementById("changelogAdminRows");
+      const list = SITE_DATA.changelog || [];
+      box.innerHTML = list.length ? list.map((c, i) => `
+        <div class="p-3 rounded-xl bg-field border border-edge flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-white">${esc(c.appName)} <span class="font-mono text-brand">${c.from ? `${esc(c.from)} → ` : ''}${esc(c.version)}</span></p>
+            <p class="text-[11px] text-slate-400 mt-0.5">${esc(c.note)}</p>
+          </div>
+          <button onclick="SITE_DATA.changelog.splice(${i},1); markDirty(); refreshAllUI();" class="text-xs font-bold text-red-400 shrink-0">Del</button>
+        </div>
+      `).join("") : `<p class="text-xs text-slate-500 text-center py-4">No changelog entries yet.</p>`;
+    }
+
+    function addChangelogEntry() {
+      const appName = document.getElementById("clAppName").value.trim();
+      const version = document.getElementById("clTo").value.trim();
+      const note = document.getElementById("clNote").value.trim();
+      if (!appName || !version || !note) return showToast("App Name, New Version, and Note are required.", true);
+      const now = new Date();
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const matched = (SITE_DATA.apps || []).find(a => a.name.toLowerCase() === appName.toLowerCase());
+      SITE_DATA.changelog.unshift({
+        slug: matched ? matched.slug : "",
+        appName, from: document.getElementById("clFrom").value.trim(), version,
+        size: document.getElementById("clSize").value.trim() || "-",
+        date: `${String(now.getDate()).padStart(2, "0")} ${months[now.getMonth()]} ${now.getFullYear()}`,
+        type: document.getElementById("clType").value, note
+      });
+      ["clAppName","clFrom","clTo","clSize","clNote"].forEach(id => document.getElementById(id).value = "");
+      markDirty(); refreshAllUI(); showToast("Changelog entry queued!");
+    }
+
+    function renderSiteFaqsAdmin() {
+      document.getElementById("siteFaqsRows").innerHTML = (SITE_DATA.faqs || []).map((f, i) => `
+        <div class="p-3.5 rounded-xl bg-field border border-edge space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <select onchange="SITE_DATA.faqs[${i}].category=this.value; markDirty();" class="px-2.5 py-1 rounded-lg bg-panel border border-edge text-[11px] font-bold text-brand">
+              ${["Downloads & APK","Updates","Safety & Legal"].map(c => `<option value="${c}" ${f.category === c ? "selected" : ""}>${c}</option>`).join("")}
+            </select>
+            <button onclick="SITE_DATA.faqs.splice(${i},1); markDirty(); refreshAllUI();" class="text-xs font-bold text-red-400">Delete</button>
+          </div>
+          <input type="text" value="${esc(f.q)}" onchange="SITE_DATA.faqs[${i}].q=this.value; markDirty();" placeholder="Question..." class="w-full px-3 py-2 rounded-lg bg-panel border border-edge text-xs font-bold text-white" />
+          <textarea rows="2" onchange="SITE_DATA.faqs[${i}].a=this.value; markDirty();" placeholder="Answer..." class="w-full px-3 py-2 rounded-lg bg-panel border border-edge text-xs text-slate-200">${esc(f.a)}</textarea>
+        </div>
+      `).join("");
+    }
+
+    function addSiteFaq() {
+      SITE_DATA.faqs.push({ category: "Downloads & APK", q: "", a: "" });
+      markDirty(); refreshAllUI();
+    }
+
+    function renderLinksAndPoliciesAdmin() {
+      document.getElementById("quickLinksRows").innerHTML = (SITE_DATA.quickLinks || []).map((l, i) => `
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <input type="text" value="${esc(l.label)}" onchange="SITE_DATA.quickLinks[${i}].label=this.value; markDirty();" placeholder="Label" class="col-span-5 px-3 py-2 rounded-lg bg-field border border-edge text-xs text-white" />
+          <input type="text" value="${esc(l.url)}" onchange="SITE_DATA.quickLinks[${i}].url=this.value; markDirty();" placeholder="#apps or https://..." class="col-span-5 px-3 py-2 rounded-lg bg-field border border-edge text-xs font-mono text-white" />
+          <button onclick="SITE_DATA.quickLinks.splice(${i},1); markDirty(); refreshAllUI();" class="col-span-2 py-2 rounded-lg bg-red-500/15 text-red-300 text-xs font-bold">Del</button>
+        </div>
+      `).join("");
+      document.getElementById("polAbout").value = SITE_DATA.policies?.about || "";
+      document.getElementById("polEditorial").value = SITE_DATA.policies?.editorial || "";
+      document.getElementById("polPrivacy").value = SITE_DATA.policies?.privacy || "";
+      document.getElementById("polDisclaimer").value = SITE_DATA.policies?.disclaimer || "";
+      document.getElementById("polDmca").value = SITE_DATA.policies?.dmca || "";
+    }
+
+    function addQuickLink() { SITE_DATA.quickLinks.push({ label: "New Link", url: "#" }); markDirty(); refreshAllUI(); }
+    function savePoliciesLocal() {
+      SITE_DATA.policies = {
+        about: document.getElementById("polAbout").value.trim(),
+        editorial: document.getElementById("polEditorial").value.trim(),
+        privacy: document.getElementById("polPrivacy").value.trim(),
+        disclaimer: document.getElementById("polDisclaimer").value.trim(),
+        dmca: document.getElementById("polDmca").value.trim()
+      };
+      markDirty();
+    }
+
+    function populateGlobalSettings() {
+      document.getElementById("gSiteName").value = SITE_DATA.site.siteName || "YonoRummyOne";
+      document.getElementById("gTagline").value = SITE_DATA.site.tagline || "Directory & Desk";
+      document.getElementById("gEmail").value = SITE_DATA.site.contactEmail || "support@yonorummyone.com";
+      document.getElementById("gBaseUrl").value = SITE_DATA.site.baseUrl || "";
+      document.getElementById("gTelegram").value = SITE_DATA.site.telegramUrl || "";
+    }
+
+    async function saveGlobalSettings(pushNow) {
+      SITE_DATA.site.siteName = document.getElementById("gSiteName").value.trim() || "YonoRummyOne";
+      SITE_DATA.site.tagline = document.getElementById("gTagline").value.trim() || "Directory & Desk";
+      SITE_DATA.site.contactEmail = document.getElementById("gEmail").value.trim() || "support@yonorummyone.com";
+      SITE_DATA.site.baseUrl = document.getElementById("gBaseUrl").value.trim().replace(/\/+$/, "");
+      SITE_DATA.site.telegramUrl = document.getElementById("gTelegram").value.trim();
+      markDirty(); refreshAllUI();
+      if (pushNow) await pushAllToGitHub();
+      else showToast("Settings saved to Push Queue!");
+    }
+
+    // RICH TEXT HELPERS
+    function insertHtmlTag(id, snippet) {
+      const ta = document.getElementById(id);
+      const s = ta.selectionStart || ta.value.length;
+      ta.value = ta.value.slice(0, s) + snippet + ta.value.slice(ta.selectionEnd || s);
+      ta.focus();
+      if (id === "aHtmlBody") document.getElementById("aHtmlChars").textContent = ta.value.length;
+    }
+
+    function toggleRichPreview(prefix, show) {
+      document.getElementById(`${prefix}HtmlBody`).classList.toggle("hidden", show);
+      document.getElementById(`${prefix}HtmlToolbar`).classList.toggle("hidden", show);
+      const prev = document.getElementById(`${prefix}HtmlPrevBox`);
+      prev.classList.toggle("hidden", !show);
+      if (show) prev.innerHTML = document.getElementById(`${prefix}HtmlBody`).value || "<p>Empty content.</p>";
+      document.getElementById(`${prefix}HtmlEditBtn`).className = !show ? "px-2.5 py-1 rounded bg-brand text-canvas font-bold" : "px-2.5 py-1 rounded text-slate-400 font-semibold";
+      document.getElementById(`${prefix}HtmlPrevBtn`).className = show ? "px-2.5 py-1 rounded bg-brand text-canvas font-bold" : "px-2.5 py-1 rounded text-slate-400 font-semibold";
+    }
+
+    function testUrlField(id) {
+      const u = document.getElementById(id).value.trim();
+      if (!u) return showToast("Enter a URL first.", true);
+      window.open(u, "_blank", "noopener,noreferrer");
+    }
+
+    // =========================================================================
+    // STATIC PAGE GENERATORS (/app/<slug>.html & /news/<slug>.html + sitemap)
+    // =========================================================================
+    function parseAlertMd(str) {
+      return esc(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br/>');
+    }
+
+    function stripHtml(html) {
+      return String(html || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function extractYoutubeId(url) {
+      const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+
+    function generateAppStaticPage(app) {
+      const site = SITE_DATA.site.siteName || "YonoRummyOne";
+      const base = (SITE_DATA.site.baseUrl || "").replace(/\/+$/, "");
+      const canon = (app.canonicalUrl && app.canonicalUrl.trim()) ? app.canonicalUrl.trim() : (base ? `${base}/app/${app.slug}.html` : "");
+      const title = app.metaTitle || `${app.name} ${app.version} — Details & Guide | ${site}`;
+      const desc = app.metaDesc || app.summary || `Verified ${app.name} (${app.version}, ${app.sizeMB} MB) Android specs and installation guide.`;
+      const iconRel = app.iconUrl ? (app.iconUrl.startsWith("http") ? app.iconUrl : `../${app.iconUrl}`) : "";
+      const rawOg = (app.ogImage && app.ogImage.trim()) ? app.ogImage.trim() : (app.iconUrl || "");
+      const ogImg = rawOg ? (rawOg.startsWith("http") ? rawOg : (base ? `${base}/${rawOg.replace(/^\/+/, "")}` : "")) : "";
+      const region = app.targetRegion || "India";
+      const ytId = extractYoutubeId(app.youtubeUrl);
+      const shots = (app.screenshots || []).filter(Boolean).map(u => u.startsWith("http") ? u : `../${u}`);
+      const allTagChips = Array.from(new Set([...(app.tags || []), ...(app.extraCategories || [])])).filter(Boolean);
+
+      const swLd = { "@context": "https://schema.org", "@type": "SoftwareApplication", "name": app.name, "operatingSystem": app.minAndroid, "applicationCategory": "GameApplication", "softwareVersion": app.version, "fileSize": `${Number(app.sizeMB || 0).toFixed(1)}MB`, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" } };
+      const faqLd = app.faqs && app.faqs.length ? { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": app.faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": stripHtml(f.a) } })) } : null;
+
+      return `<!DOCTYPE html>
+<html lang="${region === 'India' ? 'en-IN' : 'en'}" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(desc)}" />
+  ${app.metaKeywords ? `<meta name="keywords" content="${esc(app.metaKeywords)}" />` : ""}
+  ${region === 'India' ? `<meta name="geo.region" content="IN" />` : ""}
+  ${canon ? `<link rel="canonical" href="${esc(canon)}" />` : ""}
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(desc)}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="${region === 'India' ? 'en_IN' : 'en_US'}" />
+  ${canon ? `<meta property="og:url" content="${esc(canon)}" />` : ""}
+  ${ogImg ? `<meta property="og:image" content="${esc(ogImg)}" />` : ""}
+  <meta name="twitter:card" content="${ogImg ? 'summary_large_image' : 'summary'}" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(desc)}" />
+  ${ogImg ? `<meta name="twitter:image" content="${esc(ogImg)}" />` : ""}
+  ${iconRel ? `<link rel="icon" href="${esc(iconRel)}" />` : ""}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">${JSON.stringify(swLd)}<\/script>
+  ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd)}<\/script>` : ""}
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['"Plus Jakarta Sans"','system-ui','sans-serif'],serif:['"Newsreader"','Georgia','serif'],mono:['"JetBrains Mono"','monospace']},colors:{paper:'#F6F6F3',surface:'#FFFFFF',subtle:'#EFEFE9',hairline:'#E2E4E9',ink:'#111315',secondary:'#4B5262',muted:'#788090',emerald:{editorial:'#0B5D46',tint:'#ECFDF5'},charcoal:{DEFAULT:'#111315',border:'#262930'}}}}};<\/script>
+  <style>body{background:#F6F6F3;color:#111315}.squircle{border-radius:22%}.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}.editorial-prose h2{font-family:'Newsreader',Georgia,serif;font-size:1.5rem;font-weight:600;color:#111315;margin:1.7rem 0 .6rem}.editorial-prose h3{font-family:'Newsreader',Georgia,serif;font-size:1.25rem;font-weight:600;color:#111315;margin:1.3rem 0 .45rem}.editorial-prose p{color:#4B5262;line-height:1.75;margin-bottom:1rem;font-size:.95rem}.editorial-prose ul,.editorial-prose ol{padding-left:1.3rem;margin-bottom:1rem;color:#4B5262;font-size:.95rem;line-height:1.7}.editorial-prose ul{list-style:disc}.editorial-prose ol{list-style:decimal}.editorial-prose a{color:#0B5D46;font-weight:600;text-decoration:underline}</style>
+</head>
+<body class="font-sans antialiased">
+  <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur border-b border-hairline">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-lg bg-ink flex items-center justify-center"><svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><path d="M13.5 17.25h7.5M17.25 13.5v7.5"/></svg></div><span class="font-serif text-lg font-bold text-ink">${esc(site)}</span></a>
+      <a href="../index.html" class="px-3 py-1.5 rounded-lg border border-hairline bg-paper hover:bg-subtle text-xs font-bold text-ink">&larr; All Apps</a>
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+    <nav class="font-mono text-xs text-muted"><a href="../index.html" class="hover:text-ink">Home</a> / <span>Apps</span> / <span class="text-ink font-semibold">${esc(app.name)}</span></nav>
+    <section class="bg-surface border border-hairline rounded-2xl p-5 sm:p-7 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 squircle overflow-hidden shrink-0 border border-hairline bg-emerald-editorial flex items-center justify-center">${iconRel ? `<img src="${esc(iconRel)}" alt="${esc(app.name)}" class="w-full h-full object-cover" />` : `<span class="text-white font-extrabold text-2xl">${esc(app.name.slice(0,2).toUpperCase())}</span>`}</div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-tight">${esc(app.name)}</h1>
+              ${app.badgeNew ? `<span class="px-2 py-0.5 rounded bg-emerald-tint text-emerald-editorial font-mono text-[10px] font-bold uppercase">NEW</span>` : ""}
+              ${app.badgeHot ? `<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 font-mono text-[10px] font-bold uppercase">HOT</span>` : ""}
+            </div>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">${esc(app.developer)} &bull; ${esc(app.category)}</p>
+            <div class="mt-2.5 flex items-center flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-emerald-tint text-emerald-editorial font-semibold">${esc(app.version)}</span>
+              <span class="px-2 py-0.5 rounded bg-paper border border-hairline text-secondary">${Number(app.sizeMB || 0).toFixed(1)} MB</span>
+              <span class="px-2 py-0.5 rounded bg-paper border border-hairline text-secondary">${esc(app.minAndroid)}</span>
+            </div>
+          </div>
+        </div>
+        <div id="dlActionSlot" class="shrink-0">
+          ${app.comingSoon
+            ? `<span class="inline-block w-full sm:w-auto px-6 py-3.5 rounded-xl bg-subtle border border-hairline text-secondary text-sm font-bold text-center">Coming Soon</span>`
+            : `<a id="primaryDlBtn" href="${esc(app.downloadUrl)}" target="_blank" rel="noopener noreferrer nofollow" class="inline-block w-full sm:w-auto px-6 py-3.5 rounded-xl bg-ink hover:bg-emerald-editorial text-white text-sm font-bold text-center transition">Download APK</a>`
+          }
+        </div>
+      </div>
+      ${app.summary ? `<p class="text-sm text-secondary leading-relaxed border-t border-hairline pt-4">${esc(app.summary)}</p>` : ""}
+      ${allTagChips.length ? `<div class="flex items-center flex-wrap gap-1.5">${allTagChips.map(t => `<span class="px-2.5 py-1 rounded-lg bg-paper border border-hairline text-[11px] font-semibold text-secondary">${esc(t)}</span>`).join("")}</div>` : ""}
+      <div>
+        <h2 class="text-[11px] font-bold uppercase tracking-widest text-muted mb-2.5">Technical Specifications</h2>
+        <div class="grid grid-cols-2 border border-hairline rounded-xl overflow-hidden text-xs sm:text-sm">
+          <div class="p-3 bg-paper font-semibold text-secondary border-b border-r border-hairline">Version</div><div class="p-3 bg-surface font-mono font-semibold text-ink border-b border-hairline">${esc(app.version)}</div>
+          <div class="p-3 bg-paper font-semibold text-secondary border-b border-r border-hairline">File Size</div><div class="p-3 bg-surface font-mono font-semibold text-ink border-b border-hairline">${Number(app.sizeMB || 0).toFixed(1)} MB</div>
+          <div class="p-3 bg-paper font-semibold text-secondary border-b border-r border-hairline">Min Android</div><div class="p-3 bg-surface font-mono text-ink border-b border-hairline">${esc(app.minAndroid)}</div>
+          <div class="p-3 bg-paper font-semibold text-secondary border-b border-r border-hairline">Build Type</div><div class="p-3 bg-surface text-ink border-b border-hairline">${esc(app.buildType)}</div>
+          <div class="p-3 bg-paper font-semibold text-secondary border-b border-r border-hairline">Region</div><div class="p-3 bg-surface text-ink border-b border-hairline">${esc(region)}</div>
+          <div class="p-3 bg-paper font-semibold text-secondary border-r border-hairline">Last Checked</div><div class="p-3 bg-surface font-mono text-ink">${esc(app.lastChecked)}</div>
+        </div>
+      </div>
+      ${app.whatsNew && app.whatsNew.length ? `<div class="p-4 rounded-xl bg-emerald-tint border border-emerald-editorial/15"><p class="text-[11px] font-bold uppercase tracking-wider text-emerald-editorial mb-2">What's New</p><ul class="space-y-1 text-xs sm:text-sm text-ink list-disc pl-5">${app.whatsNew.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
+    </section>
+    ${shots.length ? `<section class="bg-surface border border-hairline rounded-2xl p-5 sm:p-7 space-y-3"><h2 class="font-serif text-xl font-semibold text-ink">App Screenshots</h2><div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">${shots.map((u, idx) => `<img src="${esc(u)}" alt="${esc(app.name)} screenshot ${idx + 1}" loading="lazy" class="h-56 sm:h-64 w-auto rounded-xl border border-hairline object-cover shrink-0" />`).join("")}</div></section>` : ""}
+    ${ytId ? `<section class="bg-surface border border-hairline rounded-2xl p-5 sm:p-7 space-y-3"><h2 class="font-serif text-xl font-semibold text-ink">Video Walkthrough</h2><div class="aspect-video w-full rounded-xl overflow-hidden border border-hairline bg-charcoal"><iframe src="https://www.youtube-nocookie.com/embed/${esc(ytId)}" title="${esc(app.name)} video" loading="lazy" allowfullscreen class="w-full h-full"></iframe></div></section>` : ""}
+    ${app.features && app.features.length ? `<section class="bg-surface border border-hairline rounded-2xl p-5 sm:p-7 space-y-3"><h2 class="font-serif text-xl font-semibold text-ink">Key Highlights</h2><ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-secondary">${app.features.map(ft => `<li class="flex items-start gap-2 p-2.5 rounded-lg bg-paper border border-hairline"><span class="text-emerald-editorial font-bold">&#10003;</span><span>${esc(ft)}</span></li>`).join("")}</ul></section>` : ""}
+    ${app.alerts?.danger ? `<div class="p-4 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-900 leading-relaxed"><strong class="block text-[10px] uppercase tracking-wider text-red-700 mb-1">Security Alert</strong>${parseAlertMd(app.alerts.danger)}</div>` : ""}
+    ${app.alerts?.warn ? `<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 leading-relaxed"><strong class="block text-[10px] uppercase tracking-wider text-amber-700 mb-1">Caution</strong>${parseAlertMd(app.alerts.warn)}</div>` : ""}
+    ${app.alerts?.tip ? `<div class="p-4 rounded-xl bg-emerald-tint border border-emerald-editorial/20 text-xs sm:text-sm text-ink leading-relaxed"><strong class="block text-[10px] uppercase tracking-wider text-emerald-editorial mb-1">Pro Tip</strong>${parseAlertMd(app.alerts.tip)}</div>` : ""}
+    ${app.htmlBody ? `<article class="bg-surface border border-hairline rounded-2xl p-5 sm:p-8 editorial-prose">${app.htmlBody}</article>` : ""}
+    ${app.faqs && app.faqs.length ? `<section class="bg-surface border border-hairline rounded-2xl p-5 sm:p-7 space-y-3"><h2 class="font-serif text-xl font-semibold text-ink">Frequently Asked Questions</h2><div class="space-y-2.5">${app.faqs.map(fq => `<details class="border border-hairline rounded-xl bg-paper/50"><summary class="px-4 py-3 text-xs sm:text-sm font-bold text-ink cursor-pointer">${esc(fq.q)}</summary><div class="px-4 pb-3.5 pt-2 text-xs sm:text-sm text-secondary border-t border-hairline bg-surface rounded-b-xl leading-relaxed">${fq.a}</div></details>`).join("")}</div></section>` : ""}
+    <div class="p-4 rounded-xl bg-subtle border border-hairline text-[11px] text-secondary"><strong>Disclaimer:</strong> ${esc(site)} is an independent informational directory. We do not host game servers or operate real-money gaming services (18+).</div>
+  </main>
+  <footer class="bg-charcoal text-[#9CA3AF] border-t border-charcoal-border py-8 mt-10"><div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-3 text-xs"><p>&copy; ${new Date().getFullYear()} ${esc(site)}. Independent Informational Portal.</p><a href="../index.html" class="text-white font-semibold hover:underline">Back to Directory &rarr;</a></div></footer>
+  ${(!app.comingSoon && app.launchTimer) ? `<script>(function(){var target=new Date(${JSON.stringify(app.launchTimer)}).getTime(),slot=document.getElementById("dlActionSlot"),dlHref=${JSON.stringify(app.downloadUrl)};if(!target||isNaN(target)||!slot)return;function tick(){var diff=target-Date.now();if(diff<=0){slot.innerHTML='<a href="'+dlHref+'" target="_blank" rel="noopener noreferrer nofollow" class="inline-block w-full sm:w-auto px-6 py-3.5 rounded-xl bg-ink hover:bg-emerald-editorial text-white text-sm font-bold text-center transition">Download APK</a>';return;}var d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);slot.innerHTML='<span class="inline-block w-full sm:w-auto px-5 py-3 rounded-xl bg-subtle border border-hairline text-ink font-mono text-xs font-bold text-center">Launches in '+(d?d+'d ':'')+h+'h '+m+'m '+s+'s</span>';setTimeout(tick,1000);}tick();})();<\/script>` : ""}
+</body>
+</html>`;
+    }
+
+    function generateNewsStaticPage(n) {
+      const site = SITE_DATA.site.siteName || "YonoRummyOne";
+      const base = (SITE_DATA.site.baseUrl || "").replace(/\/+$/, "");
+      const canon = (n.canonicalUrl && n.canonicalUrl.trim()) ? n.canonicalUrl.trim() : (base ? `${base}/news/${n.slug}.html` : "");
+      const title = n.metaTitle || `${n.title} | ${site}`;
+      const desc = n.metaDesc || n.summary || n.title;
+      const imgRel = n.imageUrl ? (n.imageUrl.startsWith("http") ? n.imageUrl : `../${n.imageUrl}`) : "";
+      const rawOg = (n.ogImage && n.ogImage.trim()) ? n.ogImage.trim() : (n.imageUrl || "");
+      const ogImg = rawOg ? (rawOg.startsWith("http") ? rawOg : (base ? `${base}/${rawOg.replace(/^\/+/, "")}` : "")) : "";
+      const artLd = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": n.title,
+        "description": desc,
+        ...(n.metaKeywords ? { "keywords": n.metaKeywords } : {}),
+        ...(ogImg ? { "image": ogImg } : {}),
+        "author": { "@type": "Organization", "name": n.author || site },
+        "publisher": { "@type": "Organization", "name": site }
+      };
+
+      return `<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(desc)}" />
+  ${n.metaKeywords ? `<meta name="keywords" content="${esc(n.metaKeywords)}" />` : ""}
+  ${canon ? `<link rel="canonical" href="${esc(canon)}" />` : ""}
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(desc)}" />
+  <meta property="og:type" content="article" />
+  ${canon ? `<meta property="og:url" content="${esc(canon)}" />` : ""}
+  ${ogImg ? `<meta property="og:image" content="${esc(ogImg)}" />` : ""}
+  <meta name="twitter:card" content="${ogImg ? 'summary_large_image' : 'summary'}" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(desc)}" />
+  ${ogImg ? `<meta name="twitter:image" content="${esc(ogImg)}" />` : ""}
+  <script type="application/ld+json">${JSON.stringify(artLd)}<\/script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['"Plus Jakarta Sans"','system-ui','sans-serif'],serif:['"Newsreader"','Georgia','serif'],mono:['"JetBrains Mono"','monospace']},colors:{paper:'#F6F6F3',surface:'#FFFFFF',hairline:'#E2E4E9',ink:'#111315',secondary:'#4B5262',muted:'#788090',emerald:{editorial:'#0B5D46',tint:'#ECFDF5'},charcoal:{DEFAULT:'#111315',border:'#262930'}}}}};<\/script>
+  <style>body{background:#F6F6F3;color:#111315}.editorial-prose h2{font-family:'Newsreader',Georgia,serif;font-size:1.5rem;font-weight:600;color:#111315;margin:1.7rem 0 .6rem}.editorial-prose h3{font-family:'Newsreader',Georgia,serif;font-size:1.2rem;font-weight:600;color:#111315;margin:1.3rem 0 .45rem}.editorial-prose p{color:#4B5262;line-height:1.75;margin-bottom:1rem;font-size:.95rem}.editorial-prose ul{list-style:disc;padding-left:1.3rem;margin-bottom:1rem;color:#4B5262;font-size:.95rem;line-height:1.7}</style>
+</head>
+<body class="font-sans antialiased">
+  <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur border-b border-hairline">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="font-serif text-lg font-bold text-ink">${esc(site)}</a>
+      <a href="../index.html#news" class="px-3 py-1.5 rounded-lg border border-hairline bg-paper text-xs font-bold text-ink">&larr; All Reports</a>
+    </div>
+  </header>
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+    <article class="bg-surface border border-hairline rounded-2xl p-6 sm:p-9 space-y-5">
+      <div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded bg-emerald-tint text-emerald-editorial text-[10px] font-bold uppercase">${esc(n.category)}</span><span class="font-mono text-xs text-muted">${esc(n.date)} &bull; ${esc(n.readTime)}</span></div>
+      <h1 class="font-serif text-2xl sm:text-4xl font-bold text-ink leading-tight">${esc(n.title)}</h1>
+      ${n.summary ? `<p class="text-sm sm:text-base text-secondary leading-relaxed">${esc(n.summary)}</p>` : ""}
+      ${imgRel ? `<img src="${esc(imgRel)}" alt="${esc(n.title)}" class="w-full rounded-xl border border-hairline max-h-80 object-cover" />` : ""}
+      ${n.takeaways && n.takeaways.length ? `<div class="p-4 rounded-xl bg-paper border-l-4 border-emerald-editorial"><p class="text-[11px] font-bold uppercase text-emerald-editorial mb-2">Key Takeaways</p><ul class="space-y-1 text-xs sm:text-sm text-ink list-disc pl-4">${n.takeaways.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+      <div class="editorial-prose pt-2">${n.bodyHtml || ""}</div>
+    </article>
+  </main>
+  <footer class="bg-charcoal text-[#9CA3AF] border-t border-charcoal-border py-8 mt-10"><div class="max-w-3xl mx-auto px-4 sm:px-6 flex justify-between text-xs"><p>&copy; ${new Date().getFullYear()} ${esc(site)}</p><a href="../index.html" class="text-white font-semibold hover:underline">Home &rarr;</a></div></footer>
+</body>
+</html>`;
+    }
+
+    function buildSitemapAndRobots() {
+      const base = (SITE_DATA.site.baseUrl || "").replace(/\/+$/, "");
+      const today = new Date().toISOString().split("T")[0];
+      let urls = "";
+      if (base) {
+        urls += `  <url><loc>${base}/</loc><lastmod>${today}</lastmod><priority>1.0</priority></url>\n`;
+        (SITE_DATA.apps || []).filter(a => a.status !== "draft").forEach(a => {
+          urls += `  <url><loc>${base}/app/${a.slug}.html</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>\n`;
+        });
+        (SITE_DATA.news || []).filter(n => n.status !== "draft" && n.hasStaticPage).forEach(n => {
+          urls += `  <url><loc>${base}/news/${n.slug}.html</loc><lastmod>${today}</lastmod><priority>0.7</priority></url>\n`;
+        });
+      }
+      return {
+        sitemapXml: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}</urlset>\n`,
+        robotsTxt: `User-agent: *\nAllow: /\nDisallow: /admin.html\n${base ? `\nSitemap: ${base}/sitemap.xml\n` : ""}`
+      };
+    }
+
+    // PUBLISH CENTER & SINGLE-PUSH ATOMIC COMMIT
+    function renderPublishQueue() {
+      const n = getPendingCount();
+      document.getElementById("pubQueueBadge").textContent = `${n} queued`;
+      const lines = [];
+      if (PENDING.dirtyData) lines.push("• UPDATE  data.json + sitemap.xml + robots.txt");
+      Object.keys(PENDING.appPages).forEach(s => lines.push(`• WRITE   app/${s}.html`));
+      Object.keys(PENDING.newsPages).forEach(s => lines.push(`• WRITE   news/${s}.html`));
+      Object.keys(PENDING.binaryFiles).forEach(p => lines.push(`• UPLOAD  ${p}`));
+      PENDING.deletePaths.forEach(p => lines.push(`• DELETE  ${p}`));
+      document.getElementById("pubQueueList").innerHTML = lines.length ? lines.map(l => `<p>${esc(l)}</p>`).join("") : `<p class="text-slate-500">Everything is synced with GitHub. Make edits and return here to publish in 1 click.</p>`;
+    }
+
+    async function pushAllToGitHub() {
+      if (DEMO_MODE) {
+        PENDING = { dirtyData: false, appPages: {}, newsPages: {}, binaryFiles: {}, deletePaths: [] };
+        updatePendingIndicators();
+        renderPublishQueue();
+        return showToast("Demo Push simulated! Connect GitHub Token to publish live.");
+      }
+
+      const btn1 = document.getElementById("mainPushBtn");
+      const btn2 = document.getElementById("dashPushBtn");
+      if (btn1) { btn1.disabled = true; btn1.textContent = "Pushing 1 Atomic Commit..."; }
+      if (btn2) btn2.disabled = true;
+
+      try {
+        const cleanData = {
+          ...SITE_DATA,
+          banners: (SITE_DATA.banners || []).map(({ _preview, ...r }) => r),
+          apps: (SITE_DATA.apps || []).map(({ _iconPreview, ...r }) => r),
+          news: (SITE_DATA.news || []).map(({ _imgPreview, ...r }) => r)
+        };
+
+        const filesMap = {};
+        filesMap["data.json"] = { content: JSON.stringify(cleanData, null, 2), isBase64: false };
+        const { sitemapXml, robotsTxt } = buildSitemapAndRobots();
+        filesMap["sitemap.xml"] = { content: sitemapXml, isBase64: false };
+        filesMap["robots.txt"] = { content: robotsTxt, isBase64: false };
+
+        for (const slug of Object.keys(PENDING.appPages)) {
+          const app = cleanData.apps.find(a => a.slug === slug);
+          if (app) filesMap[`app/${slug}.html`] = { content: generateAppStaticPage(app), isBase64: false };
+        }
+        for (const slug of Object.keys(PENDING.newsPages)) {
+          const art = cleanData.news.find(n => n.slug === slug);
+          if (art) filesMap[`news/${slug}.html`] = { content: generateNewsStaticPage(art), isBase64: false };
+        }
+        for (const [path, b64] of Object.entries(PENDING.binaryFiles)) {
+          filesMap[path] = { content: b64, isBase64: true };
+        }
+
+        const deletes = Array.from(new Set(PENDING.deletePaths));
+        await commitFilesAtomic(filesMap, deletes, `Admin single-push publish (${Object.keys(filesMap).length} files)`);
+
+        PENDING = { dirtyData: false, appPages: {}, newsPages: {}, binaryFiles: {}, deletePaths: [] };
+        updatePendingIndicators();
+        renderPublishQueue();
+        showToast("Published live in 1 commit! Site updates in ~30 sec.");
+      } catch (err) {
+        showToast(`Publish failed: ${err.message}`, true);
+      } finally {
+        if (btn1) { btn1.disabled = false; btn1.textContent = "Push All Changes to Live Site (1 Commit)"; }
+        if (btn2) btn2.disabled = false;
+      }
+    }
+
+    // AUTO-RESTORE SAVED GITHUB SESSION
+    (function autoRestore() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CFG_KEY) || "null");
+        if (saved && saved.owner && saved.repo && saved.token) {
+          document.getElementById("cfgOwner").value = saved.owner;
+          document.getElementById("cfgRepo").value = saved.repo;
+          document.getElementById("cfgBranch").value = saved.branch || "main";
+          document.getElementById("cfgToken").value = saved.token;
+          connectGitHub();
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

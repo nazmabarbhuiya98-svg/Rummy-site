@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YonoRummyOne — Verified App Directory, Version Tracker &amp; Editorial News</title>
+  <meta name="description" content="YonoRummyOne is an independent Indian app directory, side-by-side APK comparator, live version changelog, device safety handbook, and editorial tech portal." />
+
+  <!-- Default Brand SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B5D46'/%3E%3Crect x='6' y='6' width='8' height='8' rx='1.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Crect x='18' y='6' width='8' height='8' rx='1.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Crect x='6' y='18' width='8' height='8' rx='1.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M18 22h8M22 18v8' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#F6F6F3',
+            surface: '#FFFFFF',
+            subtle: '#EFEFE9',
+            hairline: '#E2E4E9',
+            ink: '#111315',
+            secondary: '#4B5262',
+            muted: '#788090',
+            emerald: {
+              editorial: '#0B5D46',
+              hover: '#084735',
+              tint: '#ECFDF5',
+            },
+            charcoal: {
+              DEFAULT: '#111315',
+              panel: '#14171A',
+              border: '#262930',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { background-color: #F6F6F3; color: #111315; overflow-x: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .squircle { border-radius: 22%; }
+    .editorial-prose h2, .editorial-prose h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 600; color: #111315;
+      margin-top: 1.5rem; margin-bottom: 0.55rem; line-height: 1.3;
+    }
+    .editorial-prose h2 { font-size: 1.45rem; }
+    .editorial-prose h3 { font-size: 1.2rem; }
+    .editorial-prose p { color: #4B5262; line-height: 1.75; margin-bottom: 1rem; font-size: 0.95rem; }
+    .editorial-prose ul, .editorial-prose ol { padding-left: 1.25rem; margin-bottom: 1rem; color: #4B5262; font-size: 0.95rem; line-height: 1.7; }
+    .editorial-prose ul { list-style-type: disc; }
+    .editorial-prose ol { list-style-type: decimal; }
+    .editorial-prose li { margin-bottom: 0.35rem; }
+    .editorial-prose strong { color: #111315; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-tint selection:text-emerald-editorial">
+
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" onclick="resetHome(event)" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+        <div class="w-8 h-8 rounded-lg bg-ink group-hover:bg-emerald-editorial transition-colors flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect>
+            <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect>
+            <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect>
+            <path d="M13.5 17.25h7.5M17.25 13.5v7.5"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span id="brandHeaderName" class="font-serif text-lg sm:text-xl font-bold tracking-tight text-ink leading-none">YonoRummyOne</span>
+          <span id="brandHeaderTag" class="text-[10px] font-semibold uppercase tracking-widest text-muted mt-0.5">Directory &amp; Desk</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-secondary">
+        <a href="#apps" class="px-3 py-2 rounded-lg hover:bg-subtle hover:text-ink transition-colors">Apps</a>
+        <a href="#compare" class="px-3 py-2 rounded-lg hover:bg-subtle hover:text-ink transition-colors">Compare</a>
+        <a href="#news" class="px-3 py-2 rounded-lg hover:bg-subtle hover:text-ink transition-colors">News</a>
+        <a href="#changelog" class="px-3 py-2 rounded-lg hover:bg-subtle hover:text-ink transition-colors">Changelog</a>
+        <a href="#guides" class="px-3 py-2 rounded-lg hover:bg-subtle hover:text-ink transition-colors">Guides</a>
+        <a href="#faq" class="px-3 py-2 rounded-lg hover:bg-subtle hover:text-ink transition-colors">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-1 lg:flex-initial justify-end max-w-xs sm:max-w-sm">
+        <div class="relative w-full">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path stroke-linecap="round" d="M20 20l-3.5-3.5"></path></svg>
+          </span>
+          <input id="globalSearch" type="text" autocomplete="off" placeholder="Search apps, news..." class="w-full pl-9 pr-8 py-2 rounded-lg border border-hairline bg-paper text-xs sm:text-sm text-ink placeholder-muted focus:outline-none focus:bg-surface focus:border-ink transition" />
+          <button id="clearSearchBtn" onclick="clearSearch()" aria-label="Clear search" class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-muted hover:text-ink">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+          <div id="searchResultsDropdown" class="hidden absolute right-0 left-0 sm:left-auto sm:w-96 mt-2 bg-surface border border-hairline rounded-xl shadow-xl overflow-hidden z-50 max-h-[70vh] overflow-y-auto"></div>
+        </div>
+
+        <button onclick="openDrawer()" aria-label="Open menu" class="p-2.5 rounded-lg border border-hairline bg-surface hover:bg-subtle text-ink shrink-0 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SLIDE-OUT MOBILE DRAWER -->
+  <div id="drawerOverlay" onclick="closeDrawer()" class="fixed inset-0 z-50 bg-ink/40 hidden opacity-0 transition-opacity duration-200"></div>
+  <aside id="mobileDrawer" class="fixed top-0 right-0 z-50 h-full w-80 max-w-[88vw] bg-surface border-l border-hairline shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="h-16 px-5 border-b border-hairline flex items-center justify-between">
+      <span class="font-serif text-lg font-bold text-ink">Navigation</span>
+      <button onclick="closeDrawer()" aria-label="Close menu" class="p-2 rounded-lg hover:bg-subtle text-muted hover:text-ink">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <div class="p-4 flex-1 overflow-y-auto space-y-1">
+      <p class="px-3 pt-1 pb-1.5 text-[11px] font-bold uppercase tracking-widest text-muted">Sections</p>
+      <a href="#apps" onclick="closeDrawer()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-subtle">Top Apps Directory</a>
+      <a href="#compare" onclick="closeDrawer()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-subtle">Side-by-Side Compare</a>
+      <a href="#news" onclick="closeDrawer()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-subtle">Editorial News &amp; Reports</a>
+      <a href="#changelog" onclick="closeDrawer()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-subtle">Live Version Changelog</a>
+      <a href="#guides" onclick="closeDrawer()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-subtle">User Handbook &amp; Safety</a>
+      <a href="#faq" onclick="closeDrawer()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-subtle">FAQ Hub</a>
+      <div id="drawerTelegramSlot"></div>
+
+      <div class="my-3 border-t border-hairline"></div>
+      <p class="px-3 pt-1 pb-1.5 text-[11px] font-bold uppercase tracking-widest text-muted">Governance &amp; Legal</p>
+      <button onclick="openPolicyModal('about')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:bg-subtle hover:text-ink">About Us</button>
+      <button onclick="openPolicyModal('contact')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:bg-subtle hover:text-ink">Contact Us</button>
+      <button onclick="openPolicyModal('editorial')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:bg-subtle hover:text-ink">Editorial Policy</button>
+      <button onclick="openPolicyModal('privacy')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:bg-subtle hover:text-ink">Privacy Policy</button>
+      <button onclick="openPolicyModal('disclaimer')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:bg-subtle hover:text-ink">Disclaimer</button>
+      <button onclick="openPolicyModal('dmca')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:bg-subtle hover:text-ink">Report / DMCA</button>
+    </div>
+
+    <div class="p-4 border-t border-hairline bg-paper">
+      <p class="text-[11px] text-muted leading-relaxed">Independent informational directory &amp; editorial portal. No real-money gaming services are hosted or operated here.</p>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-16 space-y-12">
+
+    <!-- 2. HERO BANNER / SLIDER SLOT -->
+    <section id="bannerSlot" aria-label="Featured Banner"></section>
+
+    <!-- 3. TOP APPS DIRECTORY -->
+    <section id="apps" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3.5 border-b border-hairline">
+        <div class="flex items-baseline gap-2.5 flex-wrap">
+          <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Top Apps Directory</h1>
+          <span id="liveAppCounter" class="font-mono text-xs font-medium px-2 py-0.5 rounded bg-surface border border-hairline text-secondary">0 apps</span>
+        </div>
+
+        <div id="sortAppsWrap" class="hidden items-center gap-2 self-start sm:self-auto">
+          <label for="sortAppsSelect" class="text-xs font-semibold text-muted">Sort by:</label>
+          <select id="sortAppsSelect" onchange="renderAppsDirectory()" class="text-xs sm:text-sm font-semibold text-ink bg-surface border border-hairline rounded-lg px-3 py-1.5 focus:outline-none focus:border-ink cursor-pointer">
+            <option value="featured">Featured Order</option>
+            <option value="latest">Latest Added</option>
+            <option value="size">Smallest Size</option>
+            <option value="alpha">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dynamic Category Pills (Synced with Admin Categories) -->
+      <div id="appCategoryPills" class="hidden items-center gap-2 overflow-x-auto no-scrollbar py-3.5"></div>
+
+      <!-- Apps Grid -->
+      <div id="appsContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-2.5 sm:gap-3.5 mt-4"></div>
+      <div id="appsPaginationSlot" class="mt-4 text-center hidden"></div>
+    </section>
+
+    <!-- 4A. SIDE-BY-SIDE APP COMPARATOR -->
+    <section id="compare" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3.5 border-b border-hairline mb-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-editorial">Specification Utility</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">Side-by-Side App Comparator</h2>
+        </div>
+
+        <label id="highlightDiffLabel" class="hidden inline-flex items-center gap-2.5 cursor-pointer select-none self-start sm:self-auto bg-surface border border-hairline px-3 py-1.5 rounded-lg">
+          <input id="highlightDiffToggle" type="checkbox" onchange="renderComparator()" class="w-4 h-4 accent-emerald-editorial rounded cursor-pointer" />
+          <span class="text-xs font-semibold text-ink">Highlight Differences</span>
+        </label>
+      </div>
+
+      <div id="comparatorEmptyState" class="bg-surface border border-hairline rounded-xl p-6 sm:p-8 text-center">
+        <div class="w-10 h-10 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-emerald-editorial mx-auto mb-3">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" /></svg>
+        </div>
+        <h3 class="text-sm sm:text-base font-bold text-ink">Comparator Ready for Live Listings</h3>
+        <p class="text-xs sm:text-sm text-secondary mt-1 max-w-md mx-auto">Side-by-side specification comparisons will activate automatically once at least 2 live apps are published.</p>
+      </div>
+
+      <div id="comparatorControlsWrap" class="hidden bg-surface border border-hairline rounded-xl overflow-hidden">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-subtle/60 border-b border-hairline">
+          <div>
+            <label for="compareSelect0" class="block text-[10px] font-bold uppercase tracking-wider text-muted mb-1">App 1</label>
+            <select id="compareSelect0" onchange="renderComparator()" class="w-full text-xs sm:text-sm font-semibold text-ink bg-surface border border-hairline rounded-lg px-3 py-2 focus:outline-none focus:border-ink"></select>
+          </div>
+          <div>
+            <label for="compareSelect1" class="block text-[10px] font-bold uppercase tracking-wider text-muted mb-1">App 2</label>
+            <select id="compareSelect1" onchange="renderComparator()" class="w-full text-xs sm:text-sm font-semibold text-ink bg-surface border border-hairline rounded-lg px-3 py-2 focus:outline-none focus:border-ink"></select>
+          </div>
+          <div>
+            <label for="compareSelect2" class="block text-[10px] font-bold uppercase tracking-wider text-muted mb-1">App 3 (Optional)</label>
+            <select id="compareSelect2" onchange="renderComparator()" class="w-full text-xs sm:text-sm font-semibold text-ink bg-surface border border-hairline rounded-lg px-3 py-2 focus:outline-none focus:border-ink"></select>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <tbody id="comparatorTableBody" class="divide-y divide-hairline text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4B. EDITORIAL NEWS, REPORTS & ADVISORIES (SYNCED WITH ADMIN NEWS) -->
+    <section id="news" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3.5 border-b border-hairline mb-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-editorial">Editorial Desk</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">News, Reports &amp; Version Advisories</h2>
+        </div>
+        <div id="newsCategoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div id="featuredNewsSlot" class="lg:col-span-8 flex"></div>
+        <div class="lg:col-span-4 bg-surface border border-hairline rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-hairline">
+              <h3 class="text-xs font-extrabold uppercase tracking-widest text-ink">Latest Wire</h3>
+              <span class="font-mono text-[11px] text-muted">Editorial Desk</span>
+            </div>
+            <div id="newsWireSlot" class="divide-y divide-hairline mt-1"></div>
+          </div>
+          <p class="mt-4 pt-3 border-t border-hairline text-[11px] text-muted">Select any report to read the full editorial guide.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4C. LIVE VERSION CHANGELOG -->
+    <section id="changelog" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3.5 border-b border-hairline mb-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-editorial">Build Ledger</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">Live Version Changelog</h2>
+        </div>
+
+        <div id="changelogFilterPills" class="hidden items-center gap-2 overflow-x-auto no-scrollbar">
+          <button data-cl="All Updates" onclick="selectChangelogFilter('All Updates')" class="cl-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition bg-ink text-white">All Updates</button>
+          <button data-cl="Major Builds" onclick="selectChangelogFilter('Major Builds')" class="cl-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">Major Builds</button>
+          <button data-cl="Bug Fixes" onclick="selectChangelogFilter('Bug Fixes')" class="cl-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink">Bug Fixes</button>
+        </div>
+      </div>
+
+      <div id="changelogEmptyState" class="bg-surface border border-hairline rounded-xl p-6 sm:p-8 text-center">
+        <p class="text-sm font-bold text-ink">No Version Updates Logged Yet</p>
+        <p class="text-xs sm:text-sm text-secondary mt-1 max-w-md mx-auto">Every verified APK release, MB size change, and update note will appear here automatically as apps are published.</p>
+      </div>
+
+      <div id="changelogTableWrap" class="hidden bg-surface border border-hairline rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-subtle/70 border-b border-hairline text-[11px] font-bold uppercase tracking-wider text-secondary">
+                <th class="py-3 px-4">App</th>
+                <th class="py-3 px-4">Version</th>
+                <th class="py-3 px-4">Size</th>
+                <th class="py-3 px-4 hidden md:table-cell">Release Date</th>
+                <th class="py-3 px-4">Notes</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="changelogTableBody" class="divide-y divide-hairline text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="changelogMobileCards" class="sm:hidden space-y-2.5"></div>
+    </section>
+
+    <!-- 4D. PRACTICAL USER HANDBOOK & SAFETY CHECKLIST -->
+    <section id="guides" class="scroll-mt-20">
+      <div class="pb-3.5 border-b border-hairline mb-5">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-editorial">User Handbook</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">Installation &amp; Device Safety Checklist</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="bg-surface border border-hairline rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-emerald-editorial mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path stroke-linecap="round" d="M12 18h.01"></path></svg>
+            </div>
+            <h3 class="text-base font-bold text-ink">1. Before You Install</h3>
+            <p class="text-xs text-muted mt-1">Quick compatibility check before downloading any package.</p>
+            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-secondary">
+              <li class="flex items-start gap-2"><span class="font-mono text-emerald-editorial font-bold">01</span><span>Verify your phone meets the listed minimum Android version (typically Android 7.0 or 8.0+).</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-emerald-editorial font-bold">02</span><span>Keep at least 200 MB of free internal storage for smooth unpacking and cache files.</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-emerald-editorial font-bold">03</span><span>Use a stable 4G/5G or Wi-Fi connection to prevent corrupted APK downloads.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-hairline rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-emerald-editorial mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"></path></svg>
+            </div>
+            <h3 class="text-base font-bold text-ink">2. Clean APK Setup Steps</h3>
+            <p class="text-xs text-muted mt-1">Standard Android sideloading hygiene in three steps.</p>
+            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-secondary">
+              <li class="flex items-start gap-2"><span class="font-mono text-emerald-editorial font-bold">01</span><span>Confirm the downloaded file size (MB) and version string match our directory listing.</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-emerald-editorial font-bold">02</span><span>Allow <em>Install unknown apps</em> only for your primary browser when prompted.</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-emerald-editorial font-bold">03</span><span>Turn off the browser's install permission again immediately after setup finishes.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-hairline rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-lg bg-subtle border border-hairline flex items-center justify-center text-emerald-editorial mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"></path></svg>
+            </div>
+            <h3 class="text-base font-bold text-ink">3. Device &amp; Account Safety</h3>
+            <p class="text-xs text-muted mt-1">Non-negotiable digital safety rules for every user.</p>
+            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-secondary">
+              <li class="flex items-start gap-2"><span class="font-mono text-emerald-editorial font-bold">01</span><span>Never share SMS OTPs, UPI PINs, or banking passwords with anyone claiming to be support.</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-emerald-editorial font-bold">02</span><span>Deny unnecessary permissions such as Contacts, SMS reading, or Accessibility Services.</span></li>
+              <li class="flex items-start gap-2"><span class="font-mono text-emerald-editorial font-bold">03</span><span>Verify official URLs and check your Indian state's local laws before using third-party platforms.</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4E. CATEGORIZED FAQ HUB (SYNCED WITH ADMIN FAQS) -->
+    <section id="faq" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3.5 border-b border-hairline mb-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-editorial">Support Reference</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">Frequently Asked Questions</h2>
+        </div>
+        <div id="faqFilterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+      </div>
+
+      <div id="faqAccordionList" class="space-y-2.5 max-w-4xl"></div>
+    </section>
+
+    <!-- 4F. EDITORIAL STANDARDS BAR -->
+    <section aria-label="Editorial Standards" class="bg-subtle border border-hairline rounded-xl p-5 sm:p-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-surface border border-hairline flex items-center justify-center text-emerald-editorial shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold text-ink">Manual Version Verification</h3>
+            <p class="text-[11px] text-secondary mt-0.5 leading-relaxed">Version strings, MB sizes, and Android specs are logged manually.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-surface border border-hairline flex items-center justify-center text-emerald-editorial shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold text-ink">Lightweight WebP Assets</h3>
+            <p class="text-[11px] text-secondary mt-0.5 leading-relaxed">Engineered for instant mobile loading on 4G and low-bandwidth networks.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-surface border border-hairline flex items-center justify-center text-emerald-editorial shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold text-ink">Independent Directory</h3>
+            <p class="text-[11px] text-secondary mt-0.5 leading-relaxed">Strictly informational coverage with zero paid rankings or fake star ratings.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-surface border border-hairline flex items-center justify-center text-emerald-editorial shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold text-ink">No Game Server Hosting</h3>
+            <p class="text-[11px] text-secondary mt-0.5 leading-relaxed">We do not host third-party servers, handle deposits, or operate gaming apps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. DARK CHARCOAL 4-COLUMN EDITORIAL FOOTER -->
+  <footer class="bg-charcoal text-[#E5E7EB] border-t border-charcoal-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-emerald-editorial flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect>
+                <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect>
+                <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect>
+                <path d="M13.5 17.25h7.5M17.25 13.5v7.5"></path>
+              </svg>
+            </div>
+            <span id="brandFooterName" class="font-serif text-xl font-bold text-white tracking-tight">YonoRummyOne</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">An independent Indian app information directory, APK version tracker, and editorial tech desk. We publish factual specifications, release logs, and practical device safety guides.</p>
+          <div class="pt-1">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B7280]">Editorial Desk Email</p>
+            <button onclick="copyEmailFromFooter()" id="footerEmailDisplay" class="font-mono text-xs text-[#E5E7EB] hover:text-emerald-400 transition mt-1">support@yonorummyone.com</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h3 class="text-[11px] font-bold uppercase tracking-widest text-white mb-4">Quick Links</h3>
+          <ul id="footerQuickLinks" class="space-y-2.5 text-xs sm:text-sm text-[#9CA3AF]"></ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-widest text-white mb-4">News &amp; Guides</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-[#9CA3AF]">
+            <li><a href="#news" onclick="selectNewsCategory('All Reports')" class="hover:text-white transition-colors">Latest Reports</a></li>
+            <li><a href="#guides" class="hover:text-white transition-colors">Install Handbook</a></li>
+            <li><a href="#news" onclick="selectNewsCategory('Device Safety')" class="hover:text-white transition-colors">Device Safety</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">FAQ Hub</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-widest text-white mb-4">Governance &amp; Legal</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-[#9CA3AF]">
+            <li><button onclick="openPolicyModal('about')" class="hover:text-white transition-colors">About Us</button></li>
+            <li><button onclick="openPolicyModal('contact')" class="hover:text-white transition-colors">Contact Us</button></li>
+            <li><button onclick="openPolicyModal('editorial')" class="hover:text-white transition-colors">Editorial Policy</button></li>
+            <li><button onclick="openPolicyModal('privacy')" class="hover:text-white transition-colors">Privacy Policy</button></li>
+            <li><button onclick="openPolicyModal('disclaimer')" class="hover:text-white transition-colors">Disclaimer</button></li>
+            <li><button onclick="openPolicyModal('dmca')" class="hover:text-white transition-colors">Report / DMCA</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-charcoal-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#9CA3AF]">
+        <div class="space-y-1">
+          <p>&copy; <span id="footerYear">2026</span> <span id="brandFooterCopy">YonoRummyOne</span>. All trademarks belong to their respective owners.</p>
+          <p class="text-[11px] text-[#6B7280]">Independent Informational Portal — No Real-Money Gaming Hosted.</p>
+        </div>
+
+        <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-charcoal-panel border border-charcoal-border hover:border-[#4B5262] text-xs font-semibold text-white transition shrink-0">
+          <span>Back to Top</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EDITORIAL ARTICLE READER MODAL (Fallback when article has no static page yet) -->
+  <div id="articleReaderModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-ink/55" onclick="backdropClose(event, 'articleReaderModal')">
+    <div class="bg-surface w-full sm:max-w-3xl max-h-[92vh] rounded-t-2xl sm:rounded-xl border border-hairline shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-hairline flex items-center justify-between bg-paper">
+        <span id="articleModalCrumb" class="font-mono text-xs text-muted truncate">Editorial / Report</span>
+        <div class="flex items-center gap-2">
+          <button id="copyArticleBtn" class="px-2.5 py-1.5 rounded-lg border border-hairline bg-surface hover:bg-subtle text-xs font-semibold text-ink transition">Copy Link</button>
+          <button onclick="closeModal('articleReaderModal')" aria-label="Close article" class="p-1.5 rounded-lg hover:bg-subtle text-muted hover:text-ink">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="articleModalContent" class="p-5 sm:p-8 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- POLICY & GOVERNANCE MODAL -->
+  <div id="policyModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-ink/55" onclick="backdropClose(event, 'policyModal')">
+    <div class="bg-surface w-full sm:max-w-xl max-h-[88vh] rounded-t-2xl sm:rounded-xl border border-hairline shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-hairline flex items-center justify-between bg-paper">
+        <h3 id="policyModalTitle" class="font-serif text-lg font-bold text-ink">Policy</h3>
+        <button onclick="closeModal('policyModal')" aria-label="Close policy" class="p-1.5 rounded-lg hover:bg-subtle text-muted hover:text-ink">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="policyModalContent" class="p-5 sm:p-6 overflow-y-auto text-sm text-secondary space-y-4 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastBar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-ink text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-xl border border-charcoal-border">Notification</div>
+
+  <!-- APPLICATION ENGINE (100% SYNCED WITH data.json & ADMIN PANEL) -->
+  <script>
+    let SITE_CONFIG = { siteName: "YonoRummyOne", tagline: "Directory & Desk", contactEmail: "support@yonorummyone.com", baseUrl: "", telegramUrl: "" };
+    let BANNER_FALLBACK = { enabled: true, badge: "VERIFIED DESK", text: "Independent Android APK version directory, side-by-side specs, and device safety handbook.", ctaText: "Safety Guides", linkUrl: "#guides" };
+    let BANNERS_DATA = [];
+    let CATEGORIES_DATA = ["Popular", "New Releases", "Recently Updated", "Lite Builds"];
+    let APPS_DATA = [];
+    let NEWS_DATA = [];
+    let CHANGELOG_DATA = [];
+    let FAQ_DATA = [];
+    let QUICK_LINKS = [
+      { label: "Top Apps", url: "#apps" },
+      { label: "Side-by-Side Compare", url: "#compare" },
+      { label: "Live Changelog", url: "#changelog" },
+      { label: "Install Handbook", url: "#guides" }
+    ];
+    let POLICIES_DATA = {};
+
+    let activeAppCategory = "All Apps";
+    let activeNewsCategory = "All Reports";
+    let activeChangelogFilter = "All Updates";
+    let activeFaqCategory = "All";
+    let bannerDismissed = false;
+    let currentBannerIdx = 0;
+    let bannerInterval = null;
+    let showAllApps = false;
+    const INITIAL_APP_LIMIT = 8;
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function getLiveApps() {
+      return (APPS_DATA || []).filter(a => a && a.status !== "draft");
+    }
+
+    function getLiveNews() {
+      return (NEWS_DATA || []).filter(n => n && n.status !== "draft");
+    }
+
+    function initBranding() {
+      document.title = `${SITE_CONFIG.siteName} — Verified App Directory, Version Tracker & Editorial News`;
+      document.getElementById("brandHeaderName").textContent = SITE_CONFIG.siteName;
+      document.getElementById("brandHeaderTag").textContent = SITE_CONFIG.tagline || "Directory & Desk";
+      document.getElementById("brandFooterName").textContent = SITE_CONFIG.siteName;
+      document.getElementById("brandFooterCopy").textContent = SITE_CONFIG.siteName;
+      document.getElementById("footerEmailDisplay").textContent = SITE_CONFIG.contactEmail;
+      document.getElementById("footerYear").textContent = new Date().getFullYear();
+
+      const tgSlot = document.getElementById("drawerTelegramSlot");
+      if (SITE_CONFIG.telegramUrl && SITE_CONFIG.telegramUrl.trim()) {
+        tgSlot.innerHTML = `<a href="${esc(SITE_CONFIG.telegramUrl)}" target="_blank" rel="noopener noreferrer" class="mt-2 block px-3 py-2.5 rounded-lg text-sm font-bold text-emerald-editorial bg-emerald-tint">Join Official Channel &rarr;</a>`;
+      } else {
+        tgSlot.innerHTML = "";
+      }
+
+      document.getElementById("footerQuickLinks").innerHTML = (QUICK_LINKS || []).map(l => {
+        const ext = String(l.url || "").startsWith("http");
+        return `<li><a href="${esc(l.url || '#')}" ${ext ? 'target="_blank" rel="noopener noreferrer"' : ''} class="hover:text-white transition-colors">${esc(l.label)}</a></li>`;
+      }).join("");
+    }
+
+    // HERO BANNER / SLIDER
+    function renderBanner() {
+      const slot = document.getElementById("bannerSlot");
+      if (bannerInterval) { clearInterval(bannerInterval); bannerInterval = null; }
+
+      const validBanners = (BANNERS_DATA || []).filter(b => b && b.enabled !== false && b.imageUrl && b.imageUrl.trim() !== "");
+
+      if (validBanners.length > 0) {
+        slot.classList.remove("hidden");
+        if (currentBannerIdx >= validBanners.length) currentBannerIdx = 0;
+        const b = validBanners[currentBannerIdx];
+        const href = b.linkUrl && b.linkUrl.trim() ? b.linkUrl : "#apps";
+        const isExternal = href.startsWith("http");
+
+        slot.innerHTML = `
+          <div class="relative rounded-2xl overflow-hidden border border-hairline bg-charcoal shadow-sm">
+            <a href="${esc(href)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="block relative aspect-[16/8] sm:aspect-[21/7] w-full overflow-hidden group">
+              <img src="${esc(b.imageUrl)}" alt="${esc(b.title || SITE_CONFIG.siteName)}" class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300 block" />
+              ${(b.title || b.subtitle || b.badge) ? `
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-4 sm:p-7">
+                  ${b.badge ? `<span class="self-start px-2.5 py-0.5 rounded bg-emerald-editorial text-white font-mono text-[10px] font-bold uppercase tracking-wider mb-2">${esc(b.badge)}</span>` : ''}
+                  ${b.title ? `<h2 class="font-serif text-lg sm:text-3xl font-bold text-white leading-tight">${esc(b.title)}</h2>` : ''}
+                  ${b.subtitle ? `<p class="text-xs sm:text-sm text-white/85 mt-1 max-w-xl">${esc(b.subtitle)}</p>` : ''}
+                </div>
+              ` : ''}
+            </a>
+            ${validBanners.length > 1 ? `
+              <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10">
+                ${validBanners.map((_, i) => `<button onclick="setBannerSlide(${i})" aria-label="Slide ${i + 1}" class="h-1.5 rounded-full transition-all ${i === currentBannerIdx ? 'w-6 bg-white' : 'w-2 bg-white/45 hover:bg-white/75'}"></button>`).join("")}
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        if (validBanners.length > 1) {
+          bannerInterval = setInterval(() => {
+            currentBannerIdx = (currentBannerIdx + 1) % validBanners.length;
+            renderBanner();
+          }, 5000);
+        }
+        return;
+      }
+
+      if (!BANNER_FALLBACK.enabled || bannerDismissed) {
+        slot.classList.add("hidden");
+        return;
+      }
+      slot.classList.remove("hidden");
+      slot.innerHTML = `
+        <div class="relative overflow-hidden rounded-xl bg-charcoal-panel border border-charcoal-border px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 600 120" preserveAspectRatio="xMidYMid slice">
+            <defs><pattern id="topBannerGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 L 0 0 0 28" fill="none" stroke="#9CA3AF" stroke-width="0.6"/></pattern></defs>
+            <rect width="600" height="120" fill="url(#topBannerGrid)"/>
+          </svg>
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0 pr-6 sm:pr-0">
+            <span class="self-start sm:self-auto px-2 py-0.5 rounded bg-emerald-editorial text-white font-mono text-[10px] font-semibold uppercase tracking-wider shrink-0">${esc(BANNER_FALLBACK.badge)}</span>
+            <p class="text-xs sm:text-sm font-medium text-[#F3F4F6] leading-snug">${esc(BANNER_FALLBACK.text)}</p>
+          </div>
+          <div class="relative z-10 flex items-center gap-2 self-start sm:self-auto shrink-0">
+            <a href="${esc(BANNER_FALLBACK.linkUrl || '#guides')}" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-subtle text-ink text-xs font-bold transition whitespace-nowrap">${esc(BANNER_FALLBACK.ctaText)}</a>
+            <button onclick="dismissBanner()" aria-label="Dismiss announcement" class="p-1.5 rounded-lg text-[#9CA3AF] hover:text-white hover:bg-white/10 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setBannerSlide(idx) { currentBannerIdx = idx; renderBanner(); }
+    function dismissBanner() { bannerDismissed = true; renderBanner(); }
+
+    // APP ICON
+    function getAppInitials(name) {
+      return String(name || "AP").split(" ").map(w => w[0]).join("").substring(0, 2).toUpperCase();
+    }
+
+    function renderAppIcon(app, sizeClass = "w-12 h-12") {
+      const initials = getAppInitials(app.name);
+      const svgFallback = `
+        <svg viewBox="0 0 48 48" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" fill="${app.accent || '#0B5D46'}"/>
+          <path d="M24 6 L42 24 L24 42 L6 24 Z" fill="white" fill-opacity="0.14"/>
+          <text x="24" y="29.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" letter-spacing="-0.5">${initials}</text>
+        </svg>
+      `;
+      if (app.iconUrl && app.iconUrl.trim() !== "") {
+        return `
+          <div class="${sizeClass} squircle overflow-hidden shrink-0 border border-hairline bg-paper">
+            <img src="${esc(app.iconUrl)}" alt="${esc(app.name)}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div style="display:none;" class="w-full h-full">${svgFallback}</div>
+          </div>
+        `;
+      }
+      return `<div class="${sizeClass} squircle overflow-hidden shrink-0 border border-black/10">${svgFallback}</div>`;
+    }
+
+    // TOP APPS DIRECTORY
+    function renderCategoryPills() {
+      const pillsBar = document.getElementById("appCategoryPills");
+      const cats = ["All Apps", ...(CATEGORIES_DATA || [])];
+      pillsBar.innerHTML = cats.map(c => {
+        const isActive = c === activeAppCategory;
+        return `<button data-cat="${esc(c)}" onclick="selectAppCategory('${esc(c).replace(/'/g, "\\'")}')" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs transition ${isActive ? 'font-bold bg-ink text-white' : 'font-semibold bg-surface border border-hairline text-secondary hover:text-ink'}">${esc(c)}</button>`;
+      }).join("");
+    }
+
+    function selectAppCategory(cat) {
+      activeAppCategory = cat;
+      showAllApps = false;
+      renderCategoryPills();
+      renderAppsDirectory();
+    }
+
+    function toggleShowAllApps() { showAllApps = !showAllApps; renderAppsDirectory(); }
+
+    function renderAppsDirectory() {
+      const liveApps = getLiveApps();
+      const sortMode = document.getElementById("sortAppsSelect").value;
+      const container = document.getElementById("appsContainer");
+      const paginationSlot = document.getElementById("appsPaginationSlot");
+      const pillsBar = document.getElementById("appCategoryPills");
+      const sortWrap = document.getElementById("sortAppsWrap");
+
+      if (liveApps.length === 0) {
+        pillsBar.classList.add("hidden"); pillsBar.classList.remove("flex");
+        sortWrap.classList.add("hidden"); sortWrap.classList.remove("flex");
+        paginationSlot.classList.add("hidden");
+        document.getElementById("liveAppCounter").textContent = "0 apps";
+        container.innerHTML = `
+          <div class="lg:col-span-3 bg-surface border border-hairline rounded-xl p-7 sm:p-10 text-center">
+            <div class="w-11 h-11 rounded-xl bg-emerald-tint border border-emerald-editorial/15 flex items-center justify-center text-emerald-editorial mx-auto mb-3.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </div>
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink">Verified Listings Coming Soon</h2>
+            <p class="text-xs sm:text-sm text-secondary mt-2 max-w-lg mx-auto leading-relaxed">
+              <strong>${esc(SITE_CONFIG.siteName)}</strong> is live and being populated with manually verified Android builds, accurate MB sizes, and release notes. Check back shortly or read our device safety handbook below.
+            </p>
+            <div class="mt-5 flex items-center justify-center gap-2.5 flex-wrap">
+              <a href="#guides" class="px-4 py-2 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-bold transition">Read Install Handbook</a>
+              <a href="#news" class="px-4 py-2 rounded-lg border border-hairline bg-paper hover:bg-subtle text-ink text-xs font-semibold transition">Browse Editorial Reports</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      renderCategoryPills();
+      pillsBar.classList.remove("hidden"); pillsBar.classList.add("flex");
+      sortWrap.classList.remove("hidden"); sortWrap.classList.add("flex");
+
+      let filtered = liveApps.filter(app =>
+        activeAppCategory === "All Apps" ||
+        (Array.isArray(app.tags) && app.tags.includes(activeAppCategory)) ||
+        (Array.isArray(app.extraCategories) && app.extraCategories.includes(activeAppCategory)) ||
+        app.category === activeAppCategory
+      );
+
+      if (sortMode === "featured") {
+        filtered.sort((a, b) => (Number(a.sortOrder) || 9999) - (Number(b.sortOrder) || 9999));
+      } else if (sortMode === "latest") {
+        filtered.sort((a, b) => (b.order || 0) - (a.order || 0));
+      } else if (sortMode === "size") {
+        filtered.sort((a, b) => Number(a.sizeMB || 0) - Number(b.sizeMB || 0));
+      } else if (sortMode === "alpha") {
+        filtered.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+      }
+
+      document.getElementById("liveAppCounter").textContent = `${filtered.length} ${filtered.length === 1 ? "app" : "apps"}`;
+
+      if (filtered.length === 0) {
+        paginationSlot.classList.add("hidden");
+        container.innerHTML = `
+          <div class="lg:col-span-3 bg-surface border border-hairline rounded-xl p-6 text-center">
+            <p class="text-sm font-semibold text-ink">No apps in "${esc(activeAppCategory)}" yet.</p>
+            <button onclick="selectAppCategory('All Apps')" class="mt-3 px-3.5 py-1.5 rounded-lg bg-ink text-white text-xs font-bold hover:bg-emerald-editorial transition">View All Apps</button>
+          </div>
+        `;
+        return;
+      }
+
+      const visibleList = showAllApps ? filtered : filtered.slice(0, INITIAL_APP_LIMIT);
+
+      container.innerHTML = visibleList.map(app => {
+        const pageUrl = `./app/${encodeURIComponent(app.slug)}.html`;
+        const dlUrl = app.downloadUrl || pageUrl;
+        const isExt = dlUrl.startsWith("http");
+        const isTimedLocked = app.launchTimer && !isNaN(new Date(app.launchTimer).getTime()) && new Date(app.launchTimer).getTime() > Date.now();
+        const isLocked = !!app.comingSoon || isTimedLocked;
+        const badges = [];
+        if (isLocked) badges.push(`<span class="px-1.5 py-0.5 rounded bg-subtle border border-hairline text-secondary font-mono text-[9px] font-bold uppercase">SOON</span>`);
+        if (app.badgeNew) badges.push(`<span class="px-1.5 py-0.5 rounded bg-emerald-tint text-emerald-editorial font-mono text-[9px] font-bold uppercase">NEW</span>`);
+        if (app.badgeHot) badges.push(`<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 font-mono text-[9px] font-bold uppercase">HOT</span>`);
+        if (app.verification === "caution") badges.push(`<span class="px-1.5 py-0.5 rounded bg-red-50 text-red-700 font-mono text-[9px] font-bold uppercase">CAUTION</span>`);
+
+        const mobileCta = isLocked
+          ? `<a href="${pageUrl}" class="px-3 py-1.5 rounded-lg bg-subtle border border-hairline text-secondary text-xs font-bold whitespace-nowrap">Soon</a>`
+          : `<a href="${esc(dlUrl)}" ${isExt ? 'target="_blank" rel="noopener noreferrer nofollow"' : ''} class="px-3 py-1.5 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-bold transition whitespace-nowrap">Download</a>`;
+
+        const desktopCta = isLocked
+          ? `<a href="${pageUrl}" class="py-2 px-3 rounded-lg bg-subtle border border-hairline text-secondary text-xs font-bold text-center">Coming Soon</a>`
+          : `<a href="${esc(dlUrl)}" ${isExt ? 'target="_blank" rel="noopener noreferrer nofollow"' : ''} class="py-2 px-3 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-bold text-center transition">Download</a>`;
+
+        return `
+          <article class="bg-surface border border-hairline rounded-xl p-3 sm:p-4 hover:border-[#C5C9D2] transition-colors flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-3">
+              <a href="${pageUrl}" class="flex items-center gap-3 min-w-0 flex-1 group">
+                ${renderAppIcon(app, "w-11 h-11 sm:w-12 sm:h-12")}
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <h2 class="text-sm sm:text-base font-bold text-ink group-hover:text-emerald-editorial transition-colors truncate">${esc(app.name)}</h2>
+                    ${badges.join("")}
+                  </div>
+                  <p class="text-[11px] text-muted truncate">${esc(app.developer || 'Verified')} &bull; ${esc(app.category || 'App')}</p>
+                </div>
+              </a>
+
+              <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                <a href="${pageUrl}" class="px-2.5 py-1.5 rounded-lg border border-hairline bg-paper text-ink text-xs font-semibold whitespace-nowrap">Details</a>
+                ${mobileCta}
+              </div>
+            </div>
+
+            <div class="px-2.5 py-1.5 rounded-lg bg-paper border border-hairline font-mono text-[10px] sm:text-[11px] text-secondary flex items-center flex-wrap gap-x-2 gap-y-1">
+              <span class="font-semibold text-ink">${esc(app.version || 'v1.0')}</span>
+              <span class="text-hairline">|</span>
+              <span>${Number(app.sizeMB || 0).toFixed(1)} MB</span>
+              <span class="text-hairline">|</span>
+              <span>${esc(app.minAndroid || 'Android 7.0+')}</span>
+              <span class="text-hairline hidden sm:inline">|</span>
+              <span class="text-muted hidden sm:inline">${esc(app.updated || '')}</span>
+            </div>
+
+            <div class="hidden lg:grid grid-cols-2 gap-2 pt-1">
+              <a href="${pageUrl}" class="py-2 px-3 rounded-lg border border-hairline bg-surface hover:bg-subtle text-ink text-xs font-bold text-center transition">Details</a>
+              ${desktopCta}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (filtered.length > INITIAL_APP_LIMIT) {
+        paginationSlot.classList.remove("hidden");
+        paginationSlot.innerHTML = `<button onclick="toggleShowAllApps()" class="px-5 py-2.5 rounded-lg border border-hairline bg-surface hover:bg-subtle text-xs font-bold text-ink transition">${showAllApps ? "Show Fewer Apps" : `Show All ${filtered.length} Apps`}</button>`;
+      } else {
+        paginationSlot.classList.add("hidden");
+      }
+    }
+
+    // COMPARATOR
+    function initComparatorSelects() {
+      const liveApps = getLiveApps();
+      const emptyBox = document.getElementById("comparatorEmptyState");
+      const controlsWrap = document.getElementById("comparatorControlsWrap");
+      const diffLabel = document.getElementById("highlightDiffLabel");
+
+      if (liveApps.length < 2) {
+        emptyBox.classList.remove("hidden");
+        controlsWrap.classList.add("hidden");
+        diffLabel.classList.add("hidden");
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+      controlsWrap.classList.remove("hidden");
+      diffLabel.classList.remove("hidden");
+
+      const isMobile = window.innerWidth < 640;
+      const defaults = [liveApps[0]?.slug || "", liveApps[1]?.slug || "", !isMobile && liveApps[2] ? liveApps[2].slug : ""];
+
+      [0, 1, 2].forEach(idx => {
+        const sel = document.getElementById(`compareSelect${idx}`);
+        let optionsHtml = idx === 2 ? `<option value="">— None (Compare 2) —</option>` : "";
+        optionsHtml += liveApps.map(a => `<option value="${esc(a.slug)}" ${a.slug === defaults[idx] ? "selected" : ""}>${esc(a.name)} (${esc(a.version)})</option>`).join("");
+        sel.innerHTML = optionsHtml;
+      });
+      renderComparator();
+    }
+
+    function renderComparator() {
+      const liveApps = getLiveApps();
+      if (liveApps.length < 2) return;
+      const slugs = [document.getElementById("compareSelect0").value, document.getElementById("compareSelect1").value, document.getElementById("compareSelect2").value].filter(Boolean);
+      const selectedApps = slugs.map(s => liveApps.find(a => a.slug === s)).filter(Boolean);
+      const highlightDiff = document.getElementById("highlightDiffToggle").checked;
+
+      const rows = [
+        { label: "Current Version", mono: true, get: a => a.version || "-" },
+        { label: "APK Size", mono: true, get: a => `${Number(a.sizeMB || 0).toFixed(1)} MB` },
+        { label: "Minimum Android", mono: true, get: a => a.minAndroid || "Android 7.0+" },
+        { label: "Category", mono: false, get: a => a.category || "-" },
+        { label: "Build Type", mono: false, get: a => a.buildType || "Standard APK" }
+      ];
+
+      let html = `
+        <tr class="bg-paper/60">
+          <th class="py-3.5 px-3 sm:px-4 text-[11px] font-bold uppercase tracking-wider text-muted w-32 sm:w-40">Specification</th>
+          ${selectedApps.map(a => `
+            <th class="py-3.5 px-3 sm:px-4 min-w-[130px]">
+              <div class="flex items-center gap-2">
+                ${renderAppIcon(a, "w-7 h-7 sm:w-8 sm:h-8")}
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold text-ink truncate">${esc(a.name)}</p>
+                  <p class="text-[10px] font-normal text-muted truncate">${esc(a.developer || '')}</p>
+                </div>
+              </div>
+            </th>
+          `).join("")}
+        </tr>
+      `;
+
+      rows.forEach(row => {
+        const vals = selectedApps.map(row.get);
+        const isDifferent = new Set(vals).size > 1;
+        html += `
+          <tr class="${highlightDiff && isDifferent ? 'bg-emerald-tint/80' : ''}">
+            <td class="py-3 px-3 sm:px-4 font-semibold text-secondary text-xs">${row.label}</td>
+            ${vals.map(v => `<td class="py-3 px-3 sm:px-4 ${row.mono ? 'font-mono text-xs font-medium' : 'text-xs sm:text-sm'} text-ink">${esc(v)}</td>`).join("")}
+          </tr>
+        `;
+      });
+
+      html += `
+        <tr class="bg-paper/40">
+          <td class="py-3.5 px-3 sm:px-4 font-semibold text-secondary text-xs">Inspect Build</td>
+          ${selectedApps.map(a => `<td class="py-3.5 px-3 sm:px-4"><a href="./app/${encodeURIComponent(a.slug)}.html" class="inline-block px-3 py-1.5 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-bold transition whitespace-nowrap">Open Page</a></td>`).join("")}
+        </tr>
+      `;
+      document.getElementById("comparatorTableBody").innerHTML = html;
+    }
+
+    // NEWS DESK (SYNCED WITH ADMIN NEWS)
+    function selectNewsCategory(cat) {
+      activeNewsCategory = cat;
+      renderNewsDesk();
+    }
+
+    function openNewsItem(slug) {
+      const item = getLiveNews().find(n => n.slug === slug);
+      if (!item) return;
+      if (item.hasStaticPage) {
+        window.location.href = `./news/${encodeURIComponent(item.slug)}.html`;
+      } else {
+        openArticleModal(item.slug);
+      }
+    }
+
+    function renderNewsDesk() {
+      const liveNews = getLiveNews();
+      const cats = ["All Reports", ...Array.from(new Set(liveNews.map(n => n.category).filter(Boolean)))];
+      document.getElementById("newsCategoryTabs").innerHTML = cats.map(c => {
+        const active = c === activeNewsCategory;
+        return `<button onclick="selectNewsCategory('${esc(c).replace(/'/g, "\\'")}')" class="news-tab shrink-0 px-3 py-1.5 rounded-lg text-xs transition ${active ? 'font-bold bg-ink text-white' : 'font-semibold bg-surface border border-hairline text-secondary hover:text-ink'}">${esc(c)}</button>`;
+      }).join("");
+
+      const filtered = liveNews.filter(n => activeNewsCategory === "All Reports" || n.category === activeNewsCategory);
+      const lead = filtered.find(n => n.pinned) || filtered[0];
+      const wire = filtered.filter(n => !lead || n.slug !== lead.slug);
+
+      const leadSlot = document.getElementById("featuredNewsSlot");
+      if (lead) {
+        leadSlot.innerHTML = `
+          <article onclick="openNewsItem('${esc(lead.slug)}')" class="bg-surface border border-hairline rounded-xl overflow-hidden hover:border-[#C5C9D2] transition-colors cursor-pointer flex flex-col justify-between w-full group">
+            <div class="relative bg-charcoal p-6 sm:p-7 flex flex-col justify-between min-h-[210px] overflow-hidden">
+              ${lead.imageUrl ? `<img src="${esc(lead.imageUrl)}" alt="${esc(lead.title)}" class="absolute inset-0 w-full h-full object-cover opacity-35" />` : `<svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice"><defs><pattern id="editorialGrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#9CA3AF" stroke-width="0.6"/></pattern></defs><rect width="600" height="220" fill="url(#editorialGrid)"/></svg>`}
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-emerald-editorial text-white text-[10px] font-bold uppercase tracking-wider">${esc(lead.category || 'News')}</span>
+                <span class="font-mono text-[11px] text-[#D1D5DB]">${esc(lead.date)} &bull; ${esc(lead.readTime || '3 min read')}</span>
+              </div>
+              <h3 class="relative z-10 font-serif text-2xl sm:text-3xl font-semibold text-white leading-snug mt-5 group-hover:underline decoration-emerald-400 underline-offset-4">${esc(lead.title)}</h3>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <p class="text-sm text-secondary leading-relaxed">${esc(lead.summary)}</p>
+              <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between text-xs">
+                <span class="font-semibold text-ink">${esc(lead.author || SITE_CONFIG.siteName)}</span>
+                <span class="font-bold text-emerald-editorial group-hover:underline">Read Full Report &rarr;</span>
+              </div>
+            </div>
+          </article>
+        `;
+      } else {
+        leadSlot.innerHTML = `<div class="p-6 bg-surface border border-hairline rounded-xl text-sm text-muted w-full text-center">No editorial reports published yet.</div>`;
+      }
+
+      document.getElementById("newsWireSlot").innerHTML = wire.length
+        ? wire.slice(0, 6).map(item => `
+            <article onclick="openNewsItem('${esc(item.slug)}')" class="py-3 first:pt-2 last:pb-1 cursor-pointer group flex items-start gap-3">
+              ${item.imageUrl ? `<img src="${esc(item.imageUrl)}" alt="" class="w-12 h-12 rounded-lg object-cover shrink-0 border border-hairline mt-0.5" />` : ''}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-editorial">${esc(item.category || 'News')}</span>
+                  <span class="font-mono text-[10px] text-muted">${esc(item.date)}</span>
+                </div>
+                <h4 class="text-xs sm:text-sm font-bold text-ink leading-snug group-hover:text-emerald-editorial transition-colors line-clamp-2">${esc(item.title)}</h4>
+              </div>
+            </article>
+          `).join("")
+        : `<p class="py-4 text-xs text-muted">More reports will appear here as they are published.</p>`;
+    }
+
+    // CHANGELOG
+    function selectChangelogFilter(filter) {
+      activeChangelogFilter = filter;
+      document.querySelectorAll(".cl-pill").forEach(btn => {
+        const isActive = btn.dataset.cl === filter;
+        btn.className = isActive ? "cl-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition bg-ink text-white" : "cl-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-surface border border-hairline text-secondary hover:text-ink";
+      });
+      renderChangelogTable();
+    }
+
+    function renderChangelogTable() {
+      const pills = document.getElementById("changelogFilterPills");
+      const emptyBox = document.getElementById("changelogEmptyState");
+      const tableWrap = document.getElementById("changelogTableWrap");
+      const mobileCards = document.getElementById("changelogMobileCards");
+
+      if (!CHANGELOG_DATA || CHANGELOG_DATA.length === 0) {
+        pills.classList.add("hidden"); pills.classList.remove("flex");
+        emptyBox.classList.remove("hidden"); tableWrap.classList.add("hidden"); mobileCards.innerHTML = "";
+        return;
+      }
+
+      pills.classList.remove("hidden"); pills.classList.add("flex");
+      const rows = CHANGELOG_DATA.filter(item => activeChangelogFilter === "All Updates" || item.type === activeChangelogFilter);
+      if (rows.length === 0) {
+        emptyBox.classList.remove("hidden"); tableWrap.classList.add("hidden"); mobileCards.innerHTML = "";
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+      tableWrap.classList.remove("hidden"); tableWrap.classList.add("hidden", "sm:block");
+
+      document.getElementById("changelogTableBody").innerHTML = rows.map(item => `
+        <tr class="hover:bg-paper/70 transition-colors">
+          <td class="py-3 px-4 font-bold text-ink whitespace-nowrap">${esc(item.appName)}</td>
+          <td class="py-3 px-4 font-mono text-xs whitespace-nowrap font-semibold text-emerald-editorial">${item.from ? `<span class="text-muted font-normal">${esc(item.from)} &rarr; </span>` : ''}${esc(item.version)}</td>
+          <td class="py-3 px-4 font-mono text-xs text-secondary whitespace-nowrap">${esc(item.size)}</td>
+          <td class="py-3 px-4 font-mono text-xs text-muted whitespace-nowrap hidden md:table-cell">${esc(item.date)}</td>
+          <td class="py-3 px-4 text-xs text-secondary min-w-[200px]">${esc(item.note)}</td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">${item.slug ? `<a href="./app/${encodeURIComponent(item.slug)}.html" class="text-xs font-bold text-emerald-editorial hover:underline">Inspect</a>` : '—'}</td>
+        </tr>
+      `).join("");
+
+      mobileCards.innerHTML = rows.map(item => `
+        <div class="bg-surface border border-hairline rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-ink">${esc(item.appName)}</span>
+            ${item.slug ? `<a href="./app/${encodeURIComponent(item.slug)}.html" class="px-2.5 py-1 rounded-lg bg-emerald-tint text-emerald-editorial text-xs font-bold whitespace-nowrap">Inspect</a>` : ''}
+          </div>
+          <div class="flex items-center flex-wrap gap-2 font-mono text-[11px]">
+            <span class="font-semibold text-emerald-editorial">${item.from ? `${esc(item.from)} &rarr; ` : ''}${esc(item.version)}</span>
+            <span class="text-hairline">|</span><span class="text-secondary">${esc(item.size)}</span>
+            <span class="text-hairline">|</span><span class="text-muted">${esc(item.date)}</span>
+          </div>
+          <p class="text-xs text-secondary leading-relaxed">${esc(item.note)}</p>
+        </div>
+      `).join("");
+    }
+
+    // FAQ HUB (SYNCED WITH ADMIN FAQS + DYNAMIC JSON-LD SCHEMA)
+    function selectFaqCategory(cat) { activeFaqCategory = cat; renderFaqHub(); }
+
+    function renderFaqHub() {
+      const cats = ["All", ...Array.from(new Set((FAQ_DATA || []).map(f => f.category).filter(Boolean)))];
+      document.getElementById("faqFilterPills").innerHTML = cats.map(c => {
+        const active = c === activeFaqCategory;
+        return `<button onclick="selectFaqCategory('${esc(c).replace(/'/g, "\\'")}')" class="faq-pill shrink-0 px-3 py-1.5 rounded-lg text-xs transition ${active ? 'font-bold bg-ink text-white' : 'font-semibold bg-surface border border-hairline text-secondary hover:text-ink'}">${esc(c)}</button>`;
+      }).join("");
+
+      const list = (FAQ_DATA || []).filter(f => activeFaqCategory === "All" || f.category === activeFaqCategory);
+      document.getElementById("faqAccordionList").innerHTML = list.map(faq => `
+        <div class="bg-surface border border-hairline rounded-xl overflow-hidden">
+          <button type="button" onclick="toggleAccordion(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-paper/60 transition-colors">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-editorial block mb-0.5">${esc(faq.category || 'General')}</span>
+              <span class="text-xs sm:text-sm font-bold text-ink">${esc(faq.q)}</span>
+            </div>
+            <svg class="w-4 h-4 text-muted shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="hidden px-5 pb-4 pt-2 text-xs sm:text-sm text-secondary leading-relaxed border-t border-hairline bg-paper/40">${esc(faq.a)}</div>
+        </div>
+      `).join("");
+
+      // Inject dynamic FAQPage JSON-LD
+      const oldLd = document.getElementById("dynamicFaqLd");
+      if (oldLd) oldLd.remove();
+      if (FAQ_DATA && FAQ_DATA.length) {
+        const s = document.createElement("script");
+        s.type = "application/ld+json";
+        s.id = "dynamicFaqLd";
+        s.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": FAQ_DATA.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+        });
+        document.head.appendChild(s);
+      }
+    }
+
+    function toggleAccordion(btn) {
+      const panel = btn.nextElementSibling;
+      const icon = btn.querySelector("svg");
+      const open = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !open);
+      icon.style.transform = open ? "rotate(180deg)" : "rotate(0deg)";
+    }
+
+    // LIVE SEARCH
+    const searchInput = document.getElementById("globalSearch");
+    const searchDropdown = document.getElementById("searchResultsDropdown");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle("hidden", !q);
+      if (!q) { searchDropdown.classList.add("hidden"); return; }
+
+      const matchedApps = getLiveApps().filter(a =>
+        String(a.name).toLowerCase().includes(q) || String(a.version || "").toLowerCase().includes(q) || String(a.category || "").toLowerCase().includes(q) || (Array.isArray(a.extraCategories) && a.extraCategories.join(" ").toLowerCase().includes(q))
+      ).slice(0, 5);
+      const matchedNews = getLiveNews().filter(n =>
+        String(n.title).toLowerCase().includes(q) || String(n.category || "").toLowerCase().includes(q)
+      ).slice(0, 3);
+
+      if (!matchedApps.length && !matchedNews.length) {
+        searchDropdown.innerHTML = `<div class="p-4 text-xs text-muted text-center">No matches for "<strong>${esc(q)}</strong>".</div>`;
+      } else {
+        let html = "";
+        if (matchedApps.length) {
+          html += `<div class="px-3 py-2 bg-paper border-b border-hairline text-[10px] font-bold uppercase tracking-wider text-muted">Apps</div>`;
+          html += matchedApps.map(a => `
+            <a href="./app/${encodeURIComponent(a.slug)}.html" class="w-full px-3 py-2.5 text-left hover:bg-paper flex items-center justify-between gap-2 border-b border-hairline last:border-b-0">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${renderAppIcon(a, "w-7 h-7")}
+                <div class="truncate">
+                  <p class="text-xs font-bold text-ink truncate">${esc(a.name)}</p>
+                  <p class="font-mono text-[10px] text-muted">${esc(a.version)} &bull; ${Number(a.sizeMB || 0).toFixed(1)} MB</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold text-emerald-editorial shrink-0">Open</span>
+            </a>
+          `).join("");
+        }
+        if (matchedNews.length) {
+          html += `<div class="px-3 py-2 bg-paper border-b border-hairline text-[10px] font-bold uppercase tracking-wider text-muted">Editorial Reports</div>`;
+          html += matchedNews.map(n => `
+            <button onclick="openNewsItem('${esc(n.slug)}'); hideSearch();" class="w-full px-3 py-2.5 text-left hover:bg-paper border-b border-hairline last:border-b-0">
+              <p class="text-[10px] font-bold uppercase text-emerald-editorial">${esc(n.category)}</p>
+              <p class="text-xs font-semibold text-ink line-clamp-1 mt-0.5">${esc(n.title)}</p>
+            </button>
+          `).join("");
+        }
+        searchDropdown.innerHTML = html;
+      }
+      searchDropdown.classList.remove("hidden");
+    });
+
+    function clearSearch() { searchInput.value = ""; clearSearchBtn.classList.add("hidden"); searchDropdown.classList.add("hidden"); }
+    function hideSearch() { searchDropdown.classList.add("hidden"); }
+    document.addEventListener("click", (e) => { if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) hideSearch(); });
+
+    // ARTICLE READER MODAL
+    function openArticleModal(slug) {
+      const article = getLiveNews().find(n => n.slug === slug);
+      if (!article) return;
+      const related = getLiveNews().filter(n => n.slug !== article.slug).slice(0, 2);
+      document.getElementById("articleModalCrumb").textContent = `Editorial / ${article.category || 'News'}`;
+      document.getElementById("copyArticleBtn").onclick = () => copyToClipboard(`${window.location.origin}${window.location.pathname}#${article.slug}`, "Report link copied!");
+      document.getElementById("articleModalContent").innerHTML = `
+        <div class="max-w-2xl mx-auto">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded bg-emerald-tint text-emerald-editorial text-[10px] font-bold uppercase tracking-wider">${esc(article.category || 'News')}</span>
+            <span class="font-mono text-xs text-muted">${esc(article.readTime || '3 min read')}</span>
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-tight">${esc(article.title)}</h1>
+          <p class="mt-3 text-sm sm:text-base text-secondary leading-relaxed">${esc(article.summary)}</p>
+          <div class="mt-4 pb-4 border-b border-hairline flex items-center justify-between text-xs text-muted">
+            <span class="font-bold text-ink">By ${esc(article.author || SITE_CONFIG.siteName)}</span>
+            <span class="font-mono">${esc(article.date)}</span>
+          </div>
+          ${article.takeaways && article.takeaways.length ? `
+            <div class="my-6 p-4 rounded-lg bg-paper border-l-4 border-emerald-editorial">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-editorial mb-2">Key Takeaways</p>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-ink list-disc pl-4">${article.takeaways.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+            </div>
+          ` : ''}
+          <div class="editorial-prose mt-5">${article.bodyHtml || ''}</div>
+          ${related.length ? `
+            <div class="mt-8 pt-6 border-t border-hairline">
+              <h4 class="text-[11px] font-bold uppercase tracking-widest text-muted mb-3">Related Reports</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${related.map(rel => `
+                  <button onclick="openNewsItem('${esc(rel.slug)}')" class="p-3.5 rounded-lg bg-paper border border-hairline hover:border-[#C5C9D2] text-left transition">
+                    <span class="text-[10px] font-bold uppercase text-emerald-editorial">${esc(rel.category)}</span>
+                    <p class="text-xs font-bold text-ink mt-1 line-clamp-2">${esc(rel.title)}</p>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+      openModal("articleReaderModal");
+    }
+
+    // POLICY MODAL (SYNCED WITH ADMIN POLICIES)
+    function openPolicyModal(key) {
+      closeDrawer();
+      const n = SITE_CONFIG.siteName;
+      const em = SITE_CONFIG.contactEmail;
+      const titles = { about: "About Us", contact: "Contact Us", editorial: "Editorial Policy", privacy: "Privacy Policy", disclaimer: "Disclaimer", dmca: "Report / DMCA" };
+      document.getElementById("policyModalTitle").textContent = titles[key] || "Policy";
+
+      let body = "";
+      if (key === "contact" || key === "dmca") {
+        const extra = POLICIES_DATA[key] ? `<p>${esc(POLICIES_DATA[key])}</p>` : (key === "contact" ? `<p>Spotted an outdated version number, broken link, or have a report tip? Contact our editorial desk:</p>` : `<p>Official developers or authorized representatives may request listing corrections or removal by emailing:</p>`);
+        body = `${extra}<div class="p-3.5 rounded-lg bg-paper border border-hairline flex items-center justify-between gap-3"><div><p class="text-[10px] font-bold uppercase tracking-widest text-muted">Desk Email</p><p class="font-mono text-sm font-semibold text-ink mt-0.5">${esc(em)}</p></div><button onclick="copyToClipboard('${esc(em)}', 'Email copied!')" class="px-3 py-1.5 rounded-lg bg-ink hover:bg-emerald-editorial text-white text-xs font-semibold transition">Copy</button></div>`;
+      } else {
+        const txt = POLICIES_DATA[key] || `${n} is an independent informational app directory and editorial tech portal. We do not host game servers or operate real-money gaming services.`;
+        body = `<p>${esc(txt)}</p>`;
+      }
+      document.getElementById("policyModalContent").innerHTML = body;
+      openModal("policyModal");
+    }
+
+    function openModal(id) { const m = document.getElementById(id); m.classList.remove("hidden"); m.classList.add("flex"); document.body.style.overflow = "hidden"; }
+    function closeModal(id) { const m = document.getElementById(id); m.classList.add("hidden"); m.classList.remove("flex"); document.body.style.overflow = ""; }
+    function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
+
+    function openDrawer() {
+      const overlay = document.getElementById("drawerOverlay");
+      const drawer = document.getElementById("mobileDrawer");
+      overlay.classList.remove("hidden");
+      requestAnimationFrame(() => { overlay.classList.remove("opacity-0"); drawer.classList.remove("translate-x-full"); });
+      document.body.style.overflow = "hidden";
+    }
+    function closeDrawer() {
+      const overlay = document.getElementById("drawerOverlay");
+      const drawer = document.getElementById("mobileDrawer");
+      overlay.classList.add("opacity-0");
+      drawer.classList.add("translate-x-full");
+      setTimeout(() => { overlay.classList.add("hidden"); document.body.style.overflow = ""; }, 200);
+    }
+
+    function resetHome(e) { if (e) e.preventDefault(); selectAppCategory("All Apps"); selectNewsCategory("All Reports"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    function copyEmailFromFooter() { copyToClipboard(SITE_CONFIG.contactEmail, "Editorial email copied!"); }
+    function copyToClipboard(text, message) {
+      const input = document.createElement("input"); input.value = text;
+      document.body.appendChild(input); input.select();
+      try { document.execCommand("copy"); showToast(message || "Copied!"); } catch (err) { showToast(text); }
+      document.body.removeChild(input);
+    }
+    function showToast(msg) {
+      const bar = document.getElementById("toastBar"); bar.textContent = msg; bar.classList.remove("hidden");
+      clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => bar.classList.add("hidden"), 2500);
+    }
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeModal("articleReaderModal"); closeModal("policyModal"); closeDrawer(); } });
+
+    async function bootSite() {
+      try {
+        const res = await fetch(`./data.json?v=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.site) SITE_CONFIG = { ...SITE_CONFIG, ...data.site };
+          if (data.bannerFallback) BANNER_FALLBACK = { ...BANNER_FALLBACK, ...data.bannerFallback };
+          if (Array.isArray(data.banners)) BANNERS_DATA = data.banners;
+          if (Array.isArray(data.categories) && data.categories.length) CATEGORIES_DATA = data.categories;
+          if (Array.isArray(data.apps)) APPS_DATA = data.apps;
+          if (Array.isArray(data.news)) NEWS_DATA = data.news;
+          if (Array.isArray(data.changelog)) CHANGELOG_DATA = data.changelog;
+          if (Array.isArray(data.faqs)) FAQ_DATA = data.faqs;
+          if (Array.isArray(data.quickLinks) && data.quickLinks.length) QUICK_LINKS = data.quickLinks;
+          if (data.policies) POLICIES_DATA = data.policies;
+        }
+      } catch (e) {}
+      initBranding();
+      renderBanner();
+      renderAppsDirectory();
+      initComparatorSelects();
+      renderNewsDesk();
+      renderChangelogTable();
+      renderFaqHub();
+    }
+    bootSite();
+  </script>
+</body>
+</html>
